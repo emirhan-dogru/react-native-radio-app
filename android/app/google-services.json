@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1080509573104",
+    "project_id": "radioapp-bbf71",
+    "storage_bucket": "radioapp-bbf71.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080509573104:android:fd08b25552d963f1f39f35",
+        "android_client_info": {
+          "package_name": "com.radioapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDP-VjPhiy8cWAtrFEVNR2hhxmf9wNPNXI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
