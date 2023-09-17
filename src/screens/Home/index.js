@@ -603,9 +603,6 @@ const Home = props => {
 
 const style = StyleSheet.create({
   content: {
-    flex: 1,
-  },
-  content: {
     backgroundColor: '#121212',
     flex: 1,
   },
