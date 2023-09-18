@@ -13,12 +13,18 @@ const HomeStackOptions = {
 };
 
 import HomeIndex from '../screens/Home/index';
+import SearchIndex from '../screens/Search/index';
 export const HomeStack = () => {
   return (
     <Stack.Navigator initalRouteName={'HomeIndex'}>
       <Stack.Screen
         name="HomeIndex"
         component={HomeIndex}
+        options={HomeStackOptions}
+      />
+      <Stack.Screen
+        name="SearchIndex"
+        component={SearchIndex}
         options={HomeStackOptions}
       />
     </Stack.Navigator>

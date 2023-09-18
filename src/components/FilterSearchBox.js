@@ -12,8 +12,10 @@ import {Formik} from 'formik';
 import * as Yup from 'yup';
 import {firebase} from '@react-native-firebase/database';
 import Icon from 'react-native-vector-icons/FontAwesome5';
+import {useNavigation} from '@react-navigation/native';
 
-const Header = () => {
+const FilterSearchBox = () => {
+  const navigation = useNavigation();
   return (
     <>
       <View style={style.header}>
@@ -21,7 +23,9 @@ const Header = () => {
           <Text style={style.name}>Ara</Text>
         </View>
         <View style={style.searchContent}>
-          <TouchableOpacity onPress={() => alert('')} style={style.search_btn}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('SearchIndex')}
+            style={style.search_btn}>
             <Text style={style.search_placeholder}> Radyo arayın?</Text>
           </TouchableOpacity>
           <Icon
@@ -74,4 +78,4 @@ const style = StyleSheet.create({
   },
 });
 
-export default Header;
+export default FilterSearchBox;

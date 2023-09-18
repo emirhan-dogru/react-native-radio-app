@@ -11,9 +11,9 @@ import {
 } from 'react-native';
 import {firebase} from '@react-native-firebase/database';
 import {observer, inject} from 'mobx-react';
-import SearchBox from '../../components/SearchBox';
+import SearchBox from '../../components/FilterSearchBox';
 
-const Home = props => {
+const Index = props => {
   const [data, setData] = useState([]);
 
   const reference = firebase
@@ -402,4 +402,4 @@ const style = StyleSheet.create({
   },
 });
 
-export default inject('PlayerStore')(observer(Home));
+export default inject('PlayerStore')(observer(Index));
