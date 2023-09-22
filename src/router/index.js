@@ -1,19 +1,21 @@
 import React from 'react';
-import {NavigationContainer} from '@react-navigation/native';
+import {
+  NavigationContainer,
+  getFocusedRouteNameFromRoute,
+} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/FontAwesome5';
-import LinearGradient from 'react-native-linear-gradient';
+import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 
 const Stack = createNativeStackNavigator();
-const Tab = createBottomTabNavigator();
-
+const Bottom = createBottomTabNavigator();
+const Tab = createMaterialTopTabNavigator();
 const HomeStackOptions = {
   headerShown: false,
 };
 
 import HomeIndex from '../screens/Home/index';
-import SearchIndex from '../screens/Search/index';
 export const HomeStack = () => {
   return (
     <Stack.Navigator initalRouteName={'HomeIndex'}>
@@ -22,9 +24,20 @@ export const HomeStack = () => {
         component={HomeIndex}
         options={HomeStackOptions}
       />
+    </Stack.Navigator>
+  );
+};
+
+import FilterIndex from '../screens/Filter';
+import FilterDetail from '../screens/Filter/Detail';
+import SearchIndex from '../screens/Search/index';
+
+export const FilterStack = () => {
+  return (
+    <Stack.Navigator initalRouteName={'FilterIndex'}>
       <Stack.Screen
-        name="SearchIndex"
-        component={SearchIndex}
+        name="FilterIndex"
+        component={FilterIndex}
         options={HomeStackOptions}
       />
     </Stack.Navigator>
@@ -46,54 +59,30 @@ export const AuthStack = () => {
     </Stack.Navigator>
   );
 };
-
-import Filter from '../screens/Filter';
+import TabBar from '../components/shared/Tabbar';
 const BottomNavigator = () => {
   return (
     <Tab.Navigator
       initialRouteName={'HomeIndex'}
-      screenOptions={{
-        tabBarActiveTintColor: '#fff',
-        tabBarStyle: {
-          backgroundColor: '#000',
-          opacity: 0.8,
-          position: 'absolute',
-          borderTopWidth: 0,
-          elevation: 0,
-          height: 60,
-          paddingHorizontal: 30,
-        },
-        headerShown: false,
-        // tabBarBackground: () => (
-        //   <View style={{flex: 1}}>
-        //     <LinearGradient
-        //       start={{x: 1, y: 0}}
-        //       end={{x: 1, y: 1}}
-        //       locations={[0, 0.5, 0.6]}
-        //       colors={['#1212', '#001']}
-        //       style={{height: '100%'}}
-        //     />
-        //   </View>
-        // ),
-      }}>
+      tabBar={props => <TabBar {...props} />}>
       <Tab.Screen
         name={'HomeIndex'}
         component={HomeStack}
-        options={{
-          tabBarLabel: 'Ana sayfa',
-          tabBarIcon: ({color, size}) => (
-            <Icon
-              name="home"
-              color={color}
-              size={size}
-              style={{marginTop: 10}}
-            />
-          ),
-        }}
+        // options={{
+        //   tabBarLabel: 'Ana sayfa',
+        //   tabBarIcon: ({color, size}) => (
+        //     <Icon
+        //       name="home"
+        //       color={color}
+        //       size={size}
+        //       style={{marginTop: 10}}
+        //     />
+        //   ),
+        // }}
       />
       <Tab.Screen
         name={'Search'}
-        component={Filter}
+        component={FilterStack}
         options={{
           tabBarLabel: 'Ara',
 
@@ -127,13 +116,94 @@ const BottomNavigator = () => {
   );
 };
 
-import AuthMiddleware from '../middlewares/Auth';
-import {Text, View} from 'react-native';
+// const BottomNavigator = () => {
+//   return (
+//     <Tab.Navigator
+//       initialRouteName={'HomeIndex'}
+//       screenOptions={{
+//         tabBarActiveTintColor: '#fff',
+//         tabBarStyle: {
+//           backgroundColor: '#000',
+//           opacity: 0.8,
+//           position: 'absolute',
+//           borderTopWidth: 0,
+//           elevation: 0,
+//           height: 60,
+//           paddingHorizontal: 30,
+//         },
+//         headerShown: false,
+//       }}>
+//       <Tab.Screen
+//         name={'HomeIndex'}
+//         component={HomeStack}
+//         options={{
+//           tabBarLabel: 'Ana sayfa',
+//           tabBarIcon: ({color, size}) => (
+//             <Icon
+//               name="home"
+//               color={color}
+//               size={size}
+//               style={{marginTop: 10}}
+//             />
+//           ),
+//         }}
+//       />
+//       <Tab.Screen
+//         name={'Search'}
+//         component={FilterStack}
+//         options={{
+//           tabBarLabel: 'Ara',
+
+//           tabBarIcon: ({color, size}) => (
+//             <Icon
+//               name="search"
+//               color={color}
+//               size={size}
+//               style={{marginTop: 10}}
+//             />
+//           ),
+//         }}
+//       />
+//       <Tab.Screen
+//         name={'Favorite'}
+//         component={AuthStack}
+//         options={{
+//           tabBarLabel: 'Favoriler',
+
+//           tabBarIcon: ({color, size}) => (
+//             <Icon
+//               name="heart"
+//               color={color}
+//               size={size}
+//               style={{marginTop: 10}}
+//             />
+//           ),
+//         }}
+//       />
+//     </Tab.Navigator>
+//   );
+// };
 
 const AppNavigationContainer = () => {
   return (
     <NavigationContainer>
-      <BottomNavigator />
+      <Stack.Navigator>
+        <Stack.Screen
+          name="Home"
+          component={BottomNavigator}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="SearchIndex"
+          component={SearchIndex}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="FilterDetail"
+          component={FilterDetail}
+          options={HomeStackOptions}
+        />
+      </Stack.Navigator>
     </NavigationContainer>
   );
 };

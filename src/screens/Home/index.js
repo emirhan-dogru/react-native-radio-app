@@ -9,26 +9,35 @@ import {
   Image,
   ScrollView,
 } from 'react-native';
-import {firebase} from '@react-native-firebase/database';
 import {observer, inject} from 'mobx-react';
-import Header from '../../components/Header';
+import Icon from 'react-native-vector-icons/FontAwesome';
+import Db from '../../config/Db';
+import {convertFirstLetterToUpperCase} from '../../helpers';
 
 const Home = props => {
-  const [data, setData] = useState([]);
-
-  const reference = firebase
-    .app()
-    .database(
-      'https://radioapp-bbf71-default-rtdb.europe-west1.firebasedatabase.app/',
-    );
+  const [chanells, setChanells] = useState([]);
+  const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    reference.ref('/data').on('value', snapshot => {
-      var data = [];
-      snapshot.forEach(item => {
-        data.push(item.val());
+    Db.ref('/chanells').on('value', snapshot => {
+      var chanell = [];
+      snapshot.forEach(items => {
+        items.forEach(item => {
+          chanell.push(item.val());
+        });
       });
-      setData(data);
+
+      setChanells(chanell);
+    });
+
+    Db.ref('/categories').on('value', snapshot => {
+      var category = [];
+
+      snapshot.forEach(c_item => {
+        category.push({...c_item.val(), id: c_item.key});
+      });
+
+      setCategories(category);
     });
   }, []);
 
@@ -46,554 +55,51 @@ const Home = props => {
     );
   };
 
+  const renderChanells = ({item}) => {
+    return (
+      <TouchableOpacity style={style.section_item}>
+        <View style={style.left}>
+          <View>
+            <Image
+              style={style.content_image}
+              source={{
+                uri: item.image,
+              }}
+            />
+          </View>
+          <View style={style.description_area}>
+            <Text style={style.description_title}>{item.title}</Text>
+            <Text style={style.description_subtitle}>
+              {categories
+                .filter(c => c.id === item.category_id)
+                .map(c => (
+                  <Text key={c.id}>
+                    {convertFirstLetterToUpperCase(c.title)} ⋅{' '}
+                    {c.country.toUpperCase()}
+                  </Text>
+                ))}
+            </Text>
+          </View>
+        </View>
+        <View style={style.right}>
+          <Icon name="heart-o" color={'#6b6d6a'} size={20} />
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
   return (
     <View style={style.content}>
-      <View style={style.container}>
-        <Header />
-      </View>
-
       <ScrollView
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}>
         <View style={style.container}>
-          <View style={style.ItemTopContainer}>
-            <FlatList data={data} renderItem={renderItem} numColumns={2} />
-          </View>
-        </View>
-        <View style={style.section}>
-          <View style={style.section_header}>
-            <Text style={style.section_title}>Pop</Text>
-          </View>
-
-          <View style={style.section_content}>
-            <ScrollView
-              horizontal={true}
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}>
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>TR</Text>
-                </View>
+          <View>
+            <View style={style.section}>
+              <View style={style.section_content}>
+                <FlatList data={chanells} renderItem={renderChanells} />
               </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-            </ScrollView>
-          </View>
-        </View>
-
-        <View style={style.section}>
-          <View style={style.section_header}>
-            <Text style={style.section_title}>Kaldığın yerden devam et</Text>
-          </View>
-
-          <View style={style.section_content}>
-            <ScrollView
-              horizontal={true}
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}>
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>TR</Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.recent_list_section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-            </ScrollView>
-          </View>
-        </View>
-
-        <View style={style.section}>
-          <View style={style.section_header}>
-            <Text style={style.section_title}>En çok dinlenenler</Text>
-          </View>
-
-          <View style={style.section_content}>
-            <ScrollView
-              horizontal={true}
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}>
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>TR</Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>TR</Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={style.section_content_image}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-            </ScrollView>
-          </View>
-        </View>
-
-        <View style={style.section}>
-          <View style={style.section_header}>
-            <Text style={style.section_title}>Senin için önerilenler</Text>
-          </View>
-
-          <View style={style.section_content}>
-            <ScrollView
-              horizontal={true}
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}>
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={[
-                    style.section_content_image,
-                    style.recommend_you_section_content_image,
-                  ]}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_category_title}>
-                    Müzik
-                  </Text>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>TR</Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={[
-                    style.section_content_image,
-                    style.recommend_you_section_content_image,
-                  ]}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_category_title}>
-                    Hayat Tarzı ve Sağlık
-                  </Text>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={[
-                    style.section_content_image,
-                    style.recommend_you_section_content_image,
-                  ]}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_category_title}>
-                    Müzik
-                  </Text>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={[
-                    style.section_content_image,
-                    style.recommend_you_section_content_image,
-                  ]}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_category_title}>
-                    Müzik
-                  </Text>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={[
-                    style.section_content_image,
-                    style.recommend_you_section_content_image,
-                  ]}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_category_title}>
-                    Müzik
-                  </Text>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>TR</Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={[
-                    style.section_content_image,
-                    style.recommend_you_section_content_image,
-                  ]}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_category_title}>
-                    Müzik
-                  </Text>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={[
-                    style.section_content_image,
-                    style.recommend_you_section_content_image,
-                  ]}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_category_title}>
-                    Müzik
-                  </Text>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-
-              <View style={style.section_content_item}>
-                <Image
-                  source={{
-                    uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                  }}
-                  style={[
-                    style.section_content_image,
-                    style.recommend_you_section_content_image,
-                  ]}
-                />
-                <View style={style.section_content_info}>
-                  <Text style={style.section_content_item_category_title}>
-                    Müzik
-                  </Text>
-                  <Text style={style.section_content_item_title}>Kral Pop</Text>
-                  <Text style={style.section_content_item_description}>
-                    Turkey
-                  </Text>
-                </View>
-              </View>
-            </ScrollView>
+            </View>
           </View>
         </View>
       </ScrollView>
@@ -603,40 +109,38 @@ const Home = props => {
 
 const style = StyleSheet.create({
   content: {
-    backgroundColor: '#121212',
+    backgroundColor: '#CFD8DC',
     flex: 1,
   },
   container: {
+    // paddingHorizontal: 10,
+  },
+  header: {
+    paddingVertical: 20,
+    backgroundColor: 'purple',
     paddingHorizontal: 10,
   },
+  header_top: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  header_content: {
+    paddingTop: 100,
 
-  ItemTopContainer: {
-    marginTop: 30,
+    paddingHorizontal: 10,
+    paddingBottom: 5,
   },
-  ItemContainer: {
-    flex: 1,
-    marginBottom: 10,
-    borderWidth: 0,
-    marginHorizontal: 4,
-    paddingVertical: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 7,
-    backgroundColor: '#434748',
-  },
-  item: {
+  header_title: {
+    fontSize: 45,
     color: '#fff',
-    textAlign: 'center',
-    fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '900',
   },
-
   section: {
-    paddingVertical: 20,
+    marginTop: 10,
   },
   section_header: {
     paddingBottom: 20,
-    paddingLeft: 20,
+    paddingHorizontal: 5,
   },
   section_title: {
     color: '#fff',
@@ -644,43 +148,39 @@ const style = StyleSheet.create({
     fontWeight: '900',
   },
 
-  section_content: {
+  section_content: {},
+  section_item: {
+    flexDirection: 'row',
+    marginBottom: 20,
+    paddingHorizontal: 10,
+  },
+  left: {
+    flex: 1,
     flexDirection: 'row',
   },
-  section_content_item: {
-    paddingLeft: 17,
+  content_image: {
+    height: 50,
+    width: 50,
+    borderRadius: 200,
   },
-  section_content_info: {
-    paddingVertical: 10,
+  description_area: {
+    marginLeft: 15,
+    justifyContent: 'center',
   },
-  section_content_item_title: {
-    color: '#fff',
-    fontWeight: '900',
-    fontSize: 13,
-  },
-
-  section_content_item_description: {
-    color: '#6a6a6a',
+  description_title: {
+    color: '#000',
+    fontSize: 17,
     fontWeight: '700',
-    fontSize: 13,
   },
-  section_content_image: {
-    width: 140,
-    height: 140,
-  },
-
-  recent_list_section_content_image: {
-    width: 115,
-    height: 115,
-  },
-  recommend_you_section_content_image: {
-    borderRadius: 20,
-  },
-  section_content_item_category_title: {
-    color: '#1FDF64',
-    paddingBottom: 3,
-    fontWeight: '500',
+  description_subtitle: {
+    color: '#6b6d6a',
     fontSize: 11,
+    fontWeight: '700',
+    marginTop: 2,
+  },
+  right: {
+    justifyContent: 'center',
+    paddingRight: 5,
   },
 });
 

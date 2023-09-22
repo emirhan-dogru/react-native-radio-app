@@ -1,0 +1,124 @@
+import React, {useEffect, useState} from 'react';
+import {
+  Animated,
+  View,
+  TouchableOpacity,
+  StyleSheet,
+  Dimensions,
+} from 'react-native';
+import Header from './Header';
+const {width} = Dimensions.get('window');
+const tab_item_width = width * 0.34;
+
+const TabBarIndicator = ({state}) => {
+  const [translateValue, setTranslateValue] = useState(
+    new Animated.Value(tab_item_width),
+  );
+
+  const [itemWidth, setItemWidth] = useState(tab_item_width);
+
+  useEffect(() => {
+    slide();
+  }, [state]);
+
+  const slide = () => {
+    setItemWidth(tab_item_width);
+    const toValue = state.index * tab_item_width;
+    Animated.timing(translateValue, {
+      toValue: toValue,
+      duration: 300,
+      useNativeDriver: true,
+    }).start();
+  };
+  return (
+    <Animated.View
+      style={{
+        position: 'absolute',
+        width: itemWidth,
+        borderBottomColor: 'white',
+        borderBottomWidth: 3,
+        bottom: 0,
+        transform: [{translateX: translateValue}],
+      }}
+    />
+  );
+};
+
+const TabBar = ({state, descriptors, navigation, position}) => {
+  return (
+    <>
+      <Header />
+      <View style={{flexDirection: 'row'}}>
+        {state.routes.map((route, index) => {
+          const {options} = descriptors[route.key];
+          const label =
+            options.tabBarLabel !== undefined
+              ? options.tabBarLabel
+              : options.title !== undefined
+              ? options.title
+              : route.name;
+
+          const isFocused = state.index === index;
+          console.log(route.name);
+          const onPress = () => {
+            const event = navigation.emit({
+              type: 'tabPress',
+              target: route.key,
+              canPreventDefault: true,
+            });
+
+            if (!isFocused && !event.defaultPrevented) {
+              // The `merge: true` option makes sure that the params inside the tab screen are preserved
+              navigation.navigate({name: route.name, merge: true});
+            }
+          };
+
+          const onLongPress = () => {
+            navigation.emit({
+              type: 'tabLongPress',
+              target: route.key,
+            });
+          };
+
+          const inputRange = state.routes.map((_, i) => i);
+          const opacity = position.interpolate({
+            inputRange,
+            outputRange: inputRange.map(i => (i === index ? 1 : 0)),
+          });
+
+          return (
+            <TouchableOpacity
+              key={route.name}
+              accessibilityRole="button"
+              accessibilityState={isFocused ? {selected: true} : {}}
+              accessibilityLabel={options.tabBarAccessibilityLabel}
+              testID={options.tabBarTestID}
+              onPress={onPress}
+              onLongPress={onLongPress}
+              style={style.btn}>
+              <Animated.Text style={style.text}>{label}</Animated.Text>
+            </TouchableOpacity>
+          );
+        })}
+        <TabBarIndicator state={state} />
+      </View>
+    </>
+  );
+};
+
+const style = StyleSheet.create({
+  btn: {
+    width: tab_item_width,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingBottom: 5,
+    height: 40,
+    backgroundColor: '#2962FF',
+  },
+  text: {
+    color: 'white',
+    fontWeight: 'bold',
+  },
+});
+
+export default TabBar;

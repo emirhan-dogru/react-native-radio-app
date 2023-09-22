@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {SafeAreaView} from 'react-native';
+import {SafeAreaView, View} from 'react-native';
 import auth from '@react-native-firebase/auth';
 import {HomeStack, AuthStack} from '../router';
 
@@ -17,9 +17,7 @@ const AuthMiddleware = () => {
   }, []);
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      {isSignedIn ? <HomeStack /> : <AuthStack />}
-    </SafeAreaView>
+    <View style={{flex: 1}}>{isSignedIn ? <HomeStack /> : <AuthStack />}</View>
   );
 };
 

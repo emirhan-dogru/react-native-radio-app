@@ -12,9 +12,11 @@ import {
 import {firebase} from '@react-native-firebase/database';
 import {observer, inject} from 'mobx-react';
 import SearchBox from '../../components/FilterSearchBox';
+import {convertFirstLetterToUpperCase} from '../../helpers';
 
 const Index = props => {
   const [data, setData] = useState([]);
+  const [category, setCategory] = useState([]);
 
   const reference = firebase
     .app()
@@ -23,17 +25,39 @@ const Index = props => {
     );
 
   useEffect(() => {
-    reference.ref('/data').on('value', snapshot => {
+    reference.ref('/categories').on('value', snapshot => {
       var data = [];
       snapshot.forEach(item => {
-        data.push(item.val());
+        data.push({...item.val(), id: item.key});
+        console.log(item);
       });
-      setData(data);
+      // console.log(data);
+      setCategory(data);
     });
   }, []);
 
   const openStream = item => {
     props.PlayerStore.savePlayer(item.name, item.url);
+  };
+
+  const categoryRenderItem = ({item}) => {
+    return (
+      <View style={style.section_content_item}>
+        <TouchableOpacity
+          onPress={() =>
+            props.navigation.navigate('FilterDetail', {
+              ...item,
+            })
+          }
+          style={[style.category_btn, {backgroundColor: item.color}]}>
+          <View style={style.category_content}>
+            <Text style={style.section_content_item_title}>
+              {convertFirstLetterToUpperCase(item.title)}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      </View>
+    );
   };
 
   return (
@@ -49,13 +73,18 @@ const Index = props => {
               <Text style={style.section_title}>Hepsine Gözat</Text>
             </View>
 
-            <View style={style.section_content}>
+            <FlatList
+              data={category}
+              renderItem={categoryRenderItem}
+              numColumns={2}
+            />
+            {/* <View style={style.section_content}>
               <View style={style.section_content_item}>
                 <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'tomato'}]}>
+                  style={[style.category_btn, {backgroundColor: 'red'}]}>
                   <View style={style.category_content}>
                     <Text style={style.section_content_item_title}>
-                      Kral Pop
+                      asd Pop
                     </Text>
                   </View>
                 </TouchableOpacity>
@@ -63,23 +92,10 @@ const Index = props => {
 
               <View style={style.section_content_item}>
                 <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'blue'}]}>
+                  style={[style.category_btn, {backgroundColor: 'red'}]}>
                   <View style={style.category_content}>
                     <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
+                      asd Pop
                     </Text>
                   </View>
                 </TouchableOpacity>
@@ -87,231 +103,15 @@ const Index = props => {
 
               <View style={style.section_content_item}>
                 <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
+                  style={[style.category_btn, {backgroundColor: 'red'}]}>
                   <View style={style.category_content}>
                     <Text style={style.section_content_item_title}>
-                      Kral Pop
+                      asd Pop
                     </Text>
                   </View>
                 </TouchableOpacity>
               </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'green'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'orange'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      Kral Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
+            </View> */}
           </View>
         </ScrollView>
       </View>
@@ -321,7 +121,7 @@ const Index = props => {
 
 const style = StyleSheet.create({
   content: {
-    backgroundColor: '#121212',
+    backgroundColor: '#CFD8DC',
     flex: 1,
   },
   container: {
@@ -329,14 +129,14 @@ const style = StyleSheet.create({
   },
 
   section: {
-    //paddingVertical: 20,
+    paddingVertical: 20,
   },
   section_header: {
     paddingBottom: 20,
     paddingHorizontal: 5,
   },
   section_title: {
-    color: '#fff',
+    color: '#000',
     fontSize: 20,
     fontWeight: '900',
   },
@@ -349,6 +149,7 @@ const style = StyleSheet.create({
     paddingHorizontal: 5,
     flex: 1,
     width: '100%',
+    paddingVertical: 5,
   },
   category_btn: {
     borderRadius: 5,

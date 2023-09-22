@@ -53,19 +53,19 @@ const Header = () => {
     <>
       <View style={style.header}>
         <View style={style.left}>
-          <Text style={style.name}>Günaydın</Text>
+          <Text style={style.name}>Sheps</Text>
         </View>
         <View style={style.right}>
           <TouchableOpacity
             style={style.header_btn}
             onPress={() => setVisiable(true)}>
-            <Icon name="bell" size={20} color="#fff" />
+            <Icon name="bell" size={15} color="#fff" />
           </TouchableOpacity>
           <TouchableOpacity style={style.header_btn} onPress={logout}>
-            <Icon name="history" size={20} color="#fff" />
+            <Icon name="history" size={15} color="#fff" />
           </TouchableOpacity>
           <TouchableOpacity style={style.header_btn} onPress={logout}>
-            <Icon name="cog" size={20} color="#fff" />
+            <Icon name="cog" size={15} color="#fff" />
           </TouchableOpacity>
         </View>
       </View>
@@ -162,8 +162,10 @@ const style = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 5,
-    paddingTop: 50,
+    paddingTop: 20,
+    paddingHorizontal: 15,
     paddingBottom: 20,
+    backgroundColor: '#2962FF',
   },
   right: {
     flexDirection: 'row',
