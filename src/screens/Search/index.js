@@ -9,14 +9,18 @@ import {
   Image,
   ScrollView,
 } from 'react-native';
-import {firebase} from '@react-native-firebase/database';
 import {observer, inject} from 'mobx-react';
 import SearchBar from '../../components/SearchBar';
 import Icon from 'react-native-vector-icons/FontAwesome5';
+import Db from '../../config/Db';
+import SearchedRenderItem from '../../components/search/SearchedRenderItem';
+import {convertFirstLetterToUpperCase} from '../../helpers';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const style = StyleSheet.create({
   content: {
     backgroundColor: '#121212',
+    //backgroundColor: '#CFD8DC',
     flex: 1,
   },
   container: {
@@ -82,35 +86,199 @@ const style = StyleSheet.create({
     fontSize: 19,
     marginBottom: 10,
     fontWeight: 'bold',
+    paddingHorizontal: 30,
+    textAlign: 'center',
   },
   notRecentSubtitle: {
     color: '#ccc',
     fontSize: 13,
+    paddingHorizontal: 30,
+    textAlign: 'center',
   },
 });
 
 const Index = props => {
-  const [data, setData] = useState([]);
+  const [searchedData, setSearchedData] = useState([]);
   const [recentSearches, setrecentSearches] = useState([]);
+  const [searchInput, setSearchInput] = useState('');
+  const [categories, setCategories] = useState([]);
 
-  const reference = firebase
-    .app()
-    .database(
-      'https://radioapp-bbf71-default-rtdb.europe-west1.firebasedatabase.app/',
-    );
+  useEffect(() => {
+    Db.ref('/categories').on('value', snapshot => {
+      var category = [];
 
-  useEffect(() => {}, []);
+      snapshot.forEach(c_item => {
+        category.push({...c_item.val(), id: c_item.key});
+      });
+
+      setCategories(category);
+    });
+
+    getRecentSearchesStorage();
+  }, []);
+
+  const getRecentSearchesStorage = async () => {
+    const value = await AsyncStorage.getItem('recent-searches');
+
+    const recentSearched = JSON.parse(value) || [];
+    setrecentSearches(recentSearched);
+    console.log(recentSearched);
+  };
+
+  const searchRadio = data => {
+    Db.ref('/chanells')
+      .once('value')
+      .then(snapshot => {
+        const result = [];
+        snapshot.forEach(channelSnapshot => {
+          channelSnapshot.forEach(item => {
+            const channelData = item.val();
+            const channelKey = item.key;
+            if (channelData.title && channelData.title.includes(data)) {
+              result.push({...channelData, id: channelKey});
+            }
+          });
+        });
+        console.log('Arama Sonuçları:', result);
+        setSearchedData(result);
+      })
+      .catch(error => {
+        console.error('Sorgu hatası:', error);
+      });
+  };
+
+  const inputData = data => {
+    setSearchInput(data);
+
+    if (data.length > 1) {
+      searchRadio(data);
+    } else {
+      getRecentSearchesStorage();
+    }
+  };
+
+  const searchedRenderItem = ({item}) => {
+    return <SearchedRenderItem item={item} />;
+  };
+
+  const removeItem = item => {
+    const index = recentSearches.findIndex(channel => channel.id === item.id);
+
+    if (index !== -1) {
+      const data = [...recentSearches];
+      data.splice(index, 1);
+      addRecentSearchesStorage(data);
+      getRecentSearchesStorage();
+    }
+  };
+
+  const addRecentSearchesStorage = async value => {
+    try {
+      const jsonValue = JSON.stringify(value);
+      await AsyncStorage.setItem('recent-searches', jsonValue);
+    } catch (e) {
+      // saving error
+      console.log(e.message);
+    }
+  };
 
   const openStream = item => {
-    props.PlayerStore.savePlayer(item.name, item.url);
+    props.PlayerStore.savePlayer({item});
+
+    const index = recentSearches.findIndex(channel => channel.id === item.id);
+
+    if (index !== -1) {
+      const data = [...recentSearches];
+      data.splice(index, 1);
+      const updatedSearchesData = [...data, item];
+      addRecentSearchesStorage(updatedSearchesData);
+    }
+  };
+
+  const recentSearchedRenderItem = ({item}) => {
+    let categoryData = {
+      categoryName: '',
+      country: '',
+      color: '',
+    };
+    {
+      categories
+        .filter(c => c.id === item.category_id)
+        .map(
+          c =>
+            (categoryData = {
+              categoryName: c.title,
+              country: c.country,
+              color: c.color,
+            }),
+        );
+    }
+    const data = {...item, ...categoryData};
+
+    return (
+      <TouchableOpacity
+        style={style.section_item}
+        onPress={() => openStream(data)}>
+        <View style={style.left}>
+          <View>
+            <Image
+              style={style.content_image}
+              source={{
+                uri: item.image,
+              }}
+            />
+          </View>
+          <View style={style.description_area}>
+            <Text style={style.description_title}>{item.title}</Text>
+            <Text style={style.description_subtitle}>
+              <Text key={categoryData.id}>
+                {convertFirstLetterToUpperCase(categoryData.categoryName)} ⋅
+                {categoryData.country.toUpperCase()}
+              </Text>
+            </Text>
+          </View>
+        </View>
+        <TouchableOpacity style={style.right} onPress={() => removeItem(data)}>
+          <Icon
+            name="times"
+            color={'#6b6d6a'}
+            size={20}
+            style={style.close_icon}
+          />
+        </TouchableOpacity>
+      </TouchableOpacity>
+    );
   };
 
   return (
     <View style={style.content}>
+      <SearchBar inputData={inputData} />
       <View style={style.container}>
-        <SearchBar />
-
-        {recentSearches.length > 0 ? (
+        {searchInput !== '' && searchedData.length == 0 ? (
+          <View style={style.notRecentContent}>
+            <Text style={style.notRecentTitle}>
+              Couldn't find "{searchInput}"
+            </Text>
+            <Text style={style.notRecentSubtitle}>
+              Try searching again using a different spelling or keyword.
+            </Text>
+          </View>
+        ) : searchInput !== '' && searchedData.length > 0 ? (
+          <View>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}>
+              <View style={style.section}>
+                <View style={style.section_content}>
+                  <FlatList
+                    data={searchedData}
+                    renderItem={searchedRenderItem}
+                  />
+                </View>
+              </View>
+            </ScrollView>
+          </View>
+        ) : recentSearches.length > 0 ? (
           <View>
             <ScrollView
               showsVerticalScrollIndicator={false}
@@ -121,79 +289,10 @@ const Index = props => {
                 </View>
 
                 <View style={style.section_content}>
-                  <View style={style.section_item}>
-                    <View style={style.left}>
-                      <View>
-                        <Image
-                          style={style.content_image}
-                          source={{
-                            uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                          }}
-                        />
-                      </View>
-                      <View style={style.description_area}>
-                        <Text style={style.description_title}>Kral Pop</Text>
-                        <Text style={style.description_subtitle}>Pop ⋅ TR</Text>
-                      </View>
-                    </View>
-                    <View style={style.right}>
-                      <Icon
-                        name="times"
-                        color={'#6b6d6a'}
-                        size={20}
-                        style={style.close_icon}
-                      />
-                    </View>
-                  </View>
-                  <View style={style.section_item}>
-                    <View style={style.left}>
-                      <View>
-                        <Image
-                          style={style.content_image}
-                          source={{
-                            uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                          }}
-                        />
-                      </View>
-                      <View style={style.description_area}>
-                        <Text style={style.description_title}>Kral Pop</Text>
-                        <Text style={style.description_subtitle}>Pop ⋅ TR</Text>
-                      </View>
-                    </View>
-                    <View style={style.right}>
-                      <Icon
-                        name="times"
-                        color={'#6b6d6a'}
-                        size={20}
-                        style={style.close_icon}
-                      />
-                    </View>
-                  </View>
-
-                  <View style={style.section_item}>
-                    <View style={style.left}>
-                      <View>
-                        <Image
-                          style={style.content_image}
-                          source={{
-                            uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-                          }}
-                        />
-                      </View>
-                      <View style={style.description_area}>
-                        <Text style={style.description_title}>Kral Pop</Text>
-                        <Text style={style.description_subtitle}>Pop ⋅ TR</Text>
-                      </View>
-                    </View>
-                    <View style={style.right}>
-                      <Icon
-                        name="times"
-                        color={'#6b6d6a'}
-                        size={20}
-                        style={style.close_icon}
-                      />
-                    </View>
-                  </View>
+                  <FlatList
+                    data={recentSearches}
+                    renderItem={recentSearchedRenderItem}
+                  />
                 </View>
               </View>
             </ScrollView>

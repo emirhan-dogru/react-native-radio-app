@@ -15,6 +15,7 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import Db from '../../../config/Db';
 import {convertFirstLetterToUpperCase} from '../../../helpers';
 import LinearGradient from 'react-native-linear-gradient';
+import RadioList from '../../../components/radioList';
 
 const style = StyleSheet.create({
   content: {
@@ -98,37 +99,36 @@ const Index = props => {
     Db.ref('/chanells/' + id).on('value', snapshot => {
       var chanell = [];
       snapshot.forEach(item => {
-        chanell.push(item.val());
+        chanell.push({...item.val(), id: item.key});
       });
       setChanells(chanell);
     });
   }, []);
 
   const renderChanell = ({item}) => {
-    return (
-      <TouchableOpacity style={style.section_item}>
-        <View style={style.left}>
-          <View>
-            <Image
-              style={style.content_image}
-              source={{
-                uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
-              }}
-            />
-          </View>
-          <View style={style.description_area}>
-            <Text style={style.description_title}>{item.title}</Text>
-            <Text style={style.description_subtitle}>
-              {' '}
-              {convertFirstLetterToUpperCase(title)} ⋅ {country.toUpperCase()}
-            </Text>
-          </View>
-        </View>
-        <View style={style.right}>
-          <Icon name="heart-o" color={'#6b6d6a'} size={20} />
-        </View>
-      </TouchableOpacity>
-    );
+    return <RadioList item={item} />;
+    // <TouchableOpacity style={style.section_item}>
+    //   <View style={style.left}>
+    //     <View>
+    //       <Image
+    //         style={style.content_image}
+    //         source={{
+    //           uri: 'https://pbs.twimg.com/media/EleinqXWkAA4wMh.jpg',
+    //         }}
+    //       />
+    //     </View>
+    //     <View style={style.description_area}>
+    //       <Text style={style.description_title}>{item.title}</Text>
+    //       <Text style={style.description_subtitle}>
+    //         {' '}
+    //         {convertFirstLetterToUpperCase(title)} ⋅ {country.toUpperCase()}
+    //       </Text>
+    //     </View>
+    //   </View>
+    //   <View style={style.right}>
+    //     <Icon name="heart-o" color={'#6b6d6a'} size={20} />
+    //   </View>
+    // </TouchableOpacity>
   };
 
   return (

@@ -16,8 +16,8 @@ class PlayerStore {
     return this.player;
   };
 
-  savePlayer = (name, url) => {
-    this.player = {name, url};
+  savePlayer = ({item}) => {
+    this.player = {...item};
   };
 
   closePlayer = () => {

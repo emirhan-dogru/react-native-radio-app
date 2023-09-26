@@ -10,7 +10,9 @@ const App = () => {
     <View style={{flex: 1}}>
       <Provider {...Store}>
         <Router />
-        <Player />
+        <View style={{backgroundColor: '#CFD8DC'}}>
+          <Player />
+        </View>
       </Provider>
     </View>
   );

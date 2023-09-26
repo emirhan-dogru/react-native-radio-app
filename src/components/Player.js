@@ -6,25 +6,24 @@ import Controls from './Controls';
 import {observer, inject} from 'mobx-react';
 
 const Player = props => {
-  console.log(props);
-  const [pause, setPause] = useState(true);
+  const [pause, setPause] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    MusicControl.enableBackgroundMode(true);
-    MusicControl.enableControl('play', false);
-    MusicControl.enableControl('pause', false);
-    MusicControl.enableControl('nextTrack', false);
-    MusicControl.on('play', onPlay);
-    MusicControl.on('pause', onPause);
+    // MusicControl.enableBackgroundMode(true);
+    // MusicControl.enableControl('play', false);
+    // MusicControl.enableControl('pause', false);
+    // MusicControl.enableControl('nextTrack', false);
+    // MusicControl.on('play', onPlay);
+    // MusicControl.on('pause', onPause);
   }, []);
 
   const onPlay = () => {
-    MusicControl.setNowPlaying({
-      title: 'Süper FM',
-    });
-    MusicControl.enableControl('play', false);
-    MusicControl.enableControl('pause', true);
+    // MusicControl.setNowPlaying({
+    //   title: 'Süper FM',
+    // });
+    // MusicControl.enableControl('play', false);
+    // MusicControl.enableControl('pause', true);
     setPause(false);
   };
 
@@ -57,7 +56,10 @@ const Player = props => {
       <Controls
         loading={loading}
         paused={pause}
-        title={props.PlayerStore.player?.name}
+        title={props.PlayerStore.player?.title}
+        categoryName={props.PlayerStore.player?.categoryName}
+        image={props.PlayerStore.player?.image}
+        categoryCountry={props.PlayerStore.player?.country}
         onPressPlay={onPlay}
         onPressPause={onPause}
       />
@@ -76,8 +78,11 @@ const Player = props => {
 const style = StyleSheet.create({
   container: {
     backgroundColor: '#272727',
-    padding: 20,
+    padding: 10,
     justifyContent: 'center',
+    margin: 10,
+    marginBottom: 20,
+    borderRadius: 5,
   },
 });
 

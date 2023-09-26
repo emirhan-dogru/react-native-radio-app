@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -7,11 +7,12 @@ import {
   TextInput,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome5';
+import {useNavigation} from '@react-navigation/native';
 
 const style = StyleSheet.create({
   header: {
-    marginTop: 15,
-    paddingBottom: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 15,
   },
   searchContent: {
     flexDirection: 'row',
@@ -29,21 +30,35 @@ const style = StyleSheet.create({
     paddingLeft: 10,
     fontSize: 15,
     fontWeight: '600',
+    color: '#fff',
   },
 });
 
-const SearchFilter = () => {
+const SearchFilter = props => {
+  const navigation = useNavigation();
+  const [inputData, setInputData] = useState('');
+
+  const handleSendData = data => {
+    // Input alanından alınan veriyi parent componente iletiyoruz
+    setInputData(data);
+    props.inputData(data);
+  };
+
   return (
     <View style={style.header}>
       <View style={style.searchContent}>
-        <Icon
-          name="arrow-left"
-          color={'#fff'}
-          style={style.search_icon}
-          size={20}
-        />
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Icon
+            name="arrow-left"
+            color={'#fff'}
+            style={style.search_icon}
+            size={20}
+          />
+        </TouchableOpacity>
 
         <TextInput
+          value={inputData}
+          onChangeText={data => handleSendData(data)}
           style={style.input}
           placeholder="What do you want to listen to?"
           placeholderTextColor={'#ccc'}

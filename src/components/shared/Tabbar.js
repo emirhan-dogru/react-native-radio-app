@@ -59,7 +59,6 @@ const TabBar = ({state, descriptors, navigation, position}) => {
               : route.name;
 
           const isFocused = state.index === index;
-          console.log(route.name);
           const onPress = () => {
             const event = navigation.emit({
               type: 'tabPress',

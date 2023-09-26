@@ -44,21 +44,34 @@ export const FilterStack = () => {
   );
 };
 
-import Login from '../screens/Auth/login';
-import Register from '../screens/Auth/register';
-
-export const AuthStack = () => {
+import FavoriteIndex from '../screens/Favorite/';
+export const FavoriteStack = () => {
   return (
-    <Stack.Navigator initalRouteName={'Login'}>
-      <Stack.Screen name="Login" component={Login} options={HomeStackOptions} />
+    <Stack.Navigator initalRouteName={'FavoriteIndex'}>
       <Stack.Screen
-        name="Register"
-        component={Register}
+        name="FavoriteIndex"
+        component={FavoriteIndex}
         options={HomeStackOptions}
       />
     </Stack.Navigator>
   );
 };
+
+// import Login from '../screens/Auth/login';
+// import Register from '../screens/Auth/register';
+
+// export const AuthStack = () => {
+//   return (
+//     <Stack.Navigator initalRouteName={'Login'}>
+//       <Stack.Screen name="Login" component={Login} options={HomeStackOptions} />
+//       <Stack.Screen
+//         name="Register"
+//         component={Register}
+//         options={HomeStackOptions}
+//       />
+//     </Stack.Navigator>
+//   );
+// };
 import TabBar from '../components/shared/Tabbar';
 const BottomNavigator = () => {
   return (
@@ -98,7 +111,7 @@ const BottomNavigator = () => {
       />
       <Tab.Screen
         name={'Favorite'}
-        component={AuthStack}
+        component={FavoriteStack}
         options={{
           tabBarLabel: 'Favoriler',
 

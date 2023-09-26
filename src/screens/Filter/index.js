@@ -29,7 +29,6 @@ const Index = props => {
       var data = [];
       snapshot.forEach(item => {
         data.push({...item.val(), id: item.key});
-        console.log(item);
       });
       // console.log(data);
       setCategory(data);

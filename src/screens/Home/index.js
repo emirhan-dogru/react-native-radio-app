@@ -10,82 +10,37 @@ import {
   ScrollView,
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
-import Icon from 'react-native-vector-icons/FontAwesome';
 import Db from '../../config/Db';
-import {convertFirstLetterToUpperCase} from '../../helpers';
+import RadioList from '../../components/radioList';
 
 const Home = props => {
   const [chanells, setChanells] = useState([]);
-  const [categories, setCategories] = useState([]);
 
   useEffect(() => {
     Db.ref('/chanells').on('value', snapshot => {
       var chanell = [];
       snapshot.forEach(items => {
         items.forEach(item => {
-          chanell.push(item.val());
+          chanell.push({...item.val(), id: item.key});
         });
       });
 
       setChanells(chanell);
     });
-
-    Db.ref('/categories').on('value', snapshot => {
-      var category = [];
-
-      snapshot.forEach(c_item => {
-        category.push({...c_item.val(), id: c_item.key});
-      });
-
-      setCategories(category);
-    });
   }, []);
 
-  const openStream = item => {
-    props.PlayerStore.savePlayer(item.name, item.url);
-  };
-
-  const renderItem = ({item}) => {
-    return (
-      <TouchableOpacity
-        style={style.ItemContainer}
-        onPress={() => openStream(item)}>
-        <Text style={style.item}>{item.name}</Text>
-      </TouchableOpacity>
-    );
-  };
+  // const renderItem = ({item}) => {
+  //   return (
+  //     <TouchableOpacity
+  //       style={style.ItemContainer}
+  //       onPress={() => openStream(item)}>
+  //       <Text style={style.item}>{item.name}</Text>
+  //     </TouchableOpacity>
+  //   );
+  // };
 
   const renderChanells = ({item}) => {
-    return (
-      <TouchableOpacity style={style.section_item}>
-        <View style={style.left}>
-          <View>
-            <Image
-              style={style.content_image}
-              source={{
-                uri: item.image,
-              }}
-            />
-          </View>
-          <View style={style.description_area}>
-            <Text style={style.description_title}>{item.title}</Text>
-            <Text style={style.description_subtitle}>
-              {categories
-                .filter(c => c.id === item.category_id)
-                .map(c => (
-                  <Text key={c.id}>
-                    {convertFirstLetterToUpperCase(c.title)} ⋅{' '}
-                    {c.country.toUpperCase()}
-                  </Text>
-                ))}
-            </Text>
-          </View>
-        </View>
-        <View style={style.right}>
-          <Icon name="heart-o" color={'#6b6d6a'} size={20} />
-        </View>
-      </TouchableOpacity>
-    );
+    return <RadioList item={item} />;
   };
 
   return (
