@@ -12,10 +12,11 @@ import {Formik} from 'formik';
 import * as Yup from 'yup';
 import {firebase} from '@react-native-firebase/database';
 import Icon from 'react-native-vector-icons/FontAwesome5';
+import {useNavigation} from '@react-navigation/native';
 
 const Header = () => {
   const [visiable, setVisiable] = useState(false);
-
+  const navigation = useNavigation();
   const reference = firebase
     .app()
     .database(
@@ -64,7 +65,9 @@ const Header = () => {
           <TouchableOpacity style={style.header_btn} onPress={logout}>
             <Icon name="history" size={15} color="#fff" />
           </TouchableOpacity>
-          <TouchableOpacity style={style.header_btn} onPress={logout}>
+          <TouchableOpacity
+            style={style.header_btn}
+            onPress={() => navigation.navigate('SettingIndex')}>
             <Icon name="cog" size={15} color="#fff" />
           </TouchableOpacity>
         </View>

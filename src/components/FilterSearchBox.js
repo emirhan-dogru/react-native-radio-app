@@ -13,6 +13,7 @@ import * as Yup from 'yup';
 import {firebase} from '@react-native-firebase/database';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
+import {language} from '../config/Settings';
 
 const FilterSearchBox = () => {
   const navigation = useNavigation();
@@ -20,7 +21,7 @@ const FilterSearchBox = () => {
     <>
       <View style={style.header}>
         <View style={style.left}>
-          <Text style={style.name}>Ara</Text>
+          <Text style={style.name}>{language('searchLabel')}</Text>
         </View>
         <View style={style.searchContent}>
           <TouchableOpacity

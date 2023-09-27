@@ -57,6 +57,19 @@ export const FavoriteStack = () => {
   );
 };
 
+import SettingIndex from '../screens/Setting';
+export const SettingStack = () => {
+  return (
+    <Stack.Navigator initalRouteName={'SettingIndex'}>
+      <Stack.Screen
+        name="SettingIndex"
+        component={SettingIndex}
+        options={HomeStackOptions}
+      />
+    </Stack.Navigator>
+  );
+};
+
 // import Login from '../screens/Auth/login';
 // import Register from '../screens/Auth/register';
 
@@ -214,6 +227,11 @@ const AppNavigationContainer = () => {
         <Stack.Screen
           name="FilterDetail"
           component={FilterDetail}
+          options={HomeStackOptions}
+        />
+        <Stack.Screen
+          name="SettingIndex"
+          component={SettingIndex}
           options={HomeStackOptions}
         />
       </Stack.Navigator>
