@@ -1,5 +1,36 @@
 {
-  "welcome": "Hoş geldiniz",
-  "buttonLabel": "Tıkla",
-  "searchLabel": "Ara"
+  "filter": {
+    "searchLabel": "Ara",
+    "searchBtnText": "Radyo arayın?",
+    "categoryLabel": "Hepsine Gözat"
+  },
+  "search": {
+    "inputPlaceholder": "Ne dinlemek istiyorsun?",
+    "notFoundTitle": "Bulunamadı",
+    "notFoundDescription": "Farklı bir yazım veya anahtar kelime kullanarak tekrar aramayı deneyin.",
+    "RecentSearchesLabel": "Son aramalar",
+    "emptyContentTitle": "Sevdiğiniz radyoyu dinleyin",
+    "emptyContentDescription": "Radyo adını ve daha fazlasını arayın."
+  },
+  "setting": {
+    "title": "Ayarlar",
+    "darkModeBtn": "Karanalık Modu",
+    "languageModeBtn": "Uygulama Dili",
+    "contact": {
+      "title": "İletişim",
+      "contactUsLabel": "Bize Yazın",
+      "contactUsDescription": "İletişim , reklam & sponsorluk için",
+      "instagramTitle": "Instagram",
+      "instagramDescription": "Instagram'da bizi takip edin",
+      "termsTitle": "Kullanım Şartları",
+      "termsDescription": "Kullanım Şartlarına göz atın",
+      "privacyTitle": "Gizlilik Politikası",
+      "privacyDescription": "Gizlilik Politikasına göz atın"
+    },
+    "app": {
+      "title": "Uygulama bilgileri",
+      "versionTitle": "Sürüm Bilgileri",
+      "versionDescription": "0.0.1 - Radio FM Andorid"
+    }
+  }
 }

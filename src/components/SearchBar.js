@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
+import {useTranslation} from 'react-i18next';
 
 const style = StyleSheet.create({
   header: {
@@ -35,6 +36,7 @@ const style = StyleSheet.create({
 });
 
 const SearchFilter = props => {
+  const {t} = useTranslation();
   const navigation = useNavigation();
   const [inputData, setInputData] = useState('');
 
@@ -60,7 +62,7 @@ const SearchFilter = props => {
           value={inputData}
           onChangeText={data => handleSendData(data)}
           style={style.input}
-          placeholder="What do you want to listen to?"
+          placeholder={t('search.inputPlaceholder')}
           placeholderTextColor={'#ccc'}
         />
       </View>

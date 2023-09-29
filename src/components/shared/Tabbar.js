@@ -7,6 +7,7 @@ import {
   Dimensions,
 } from 'react-native';
 import Header from './Header';
+import {currentLanguage} from '../../helpers';
 const {width} = Dimensions.get('window');
 const tab_item_width = width * 0.34;
 
@@ -45,6 +46,18 @@ const TabBarIndicator = ({state}) => {
 };
 
 const TabBar = ({state, descriptors, navigation, position}) => {
+  const [language, setLanguage] = useState('tr');
+
+  useEffect(() => {
+    currentLanguage()
+      .then(language => {
+        setLanguage(language);
+      })
+      .catch(error => {
+        console.error('Dil alınırken bir hata oluştu:', error);
+      });
+  }, []);
+
   return (
     <>
       <Header />
@@ -85,6 +98,24 @@ const TabBar = ({state, descriptors, navigation, position}) => {
             outputRange: inputRange.map(i => (i === index ? 1 : 0)),
           });
 
+          let currentName = '';
+
+          if (route.name === 'HomeIndex') {
+            language === 'tr'
+              ? (currentName = 'Ana sayfa')
+              : (currentName = 'Homepage');
+          }
+          if (route.name === 'Search') {
+            language === 'tr'
+              ? (currentName = 'Ara')
+              : (currentName = 'Search');
+          }
+          if (route.name === 'Favorite') {
+            language === 'tr'
+              ? (currentName = 'Favoriler')
+              : (currentName = 'Favorites');
+          }
+
           return (
             <TouchableOpacity
               key={route.name}
@@ -95,7 +126,7 @@ const TabBar = ({state, descriptors, navigation, position}) => {
               onPress={onPress}
               onLongPress={onLongPress}
               style={style.btn}>
-              <Animated.Text style={style.text}>{label}</Animated.Text>
+              <Animated.Text style={style.text}>{currentName}</Animated.Text>
             </TouchableOpacity>
           );
         })}

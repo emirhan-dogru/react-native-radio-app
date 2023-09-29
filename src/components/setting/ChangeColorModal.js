@@ -45,7 +45,6 @@ const styles = StyleSheet.create({
 
 const ChangeColorModal = ({isOpen, closeModal}) => {
   const [currentMode, setCurrentMode] = useState('first');
-  const [visiable, setVisiable] = useState(true);
 
   useEffect(() => {
     AsyncStorage.getItem('theme').then(theme => {
@@ -58,7 +57,7 @@ const ChangeColorModal = ({isOpen, closeModal}) => {
   }, []);
 
   useEffect(() => {
-    console.log('mode değişti : ' + currentMode);
+    // console.log('mode değişti : ' + currentMode);
     if (currentMode === 'default') {
       AsyncStorage.removeItem('theme');
     } else {

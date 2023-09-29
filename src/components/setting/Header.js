@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
+import {useTranslation} from 'react-i18next';
 
 const style = StyleSheet.create({
   header: {
@@ -35,6 +36,7 @@ const style = StyleSheet.create({
 });
 
 const SearchFilter = props => {
+  const {t} = useTranslation();
   const navigation = useNavigation();
 
   return (
@@ -46,7 +48,7 @@ const SearchFilter = props => {
           <Icon name="arrow-left" color={'#fff'} size={20} />
         </TouchableOpacity>
 
-        <Text style={style.title}>Ayarlar</Text>
+        <Text style={style.title}>{t('setting.title')}</Text>
       </View>
     </View>
   );

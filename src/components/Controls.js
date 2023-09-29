@@ -79,7 +79,6 @@ const style = StyleSheet.create({
   desc_content: {
     paddingLeft: 15,
     justifyContent: 'center',
-    alignItems: 'center',
   },
   title: {
     color: '#fff',

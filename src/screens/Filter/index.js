@@ -13,8 +13,10 @@ import {firebase} from '@react-native-firebase/database';
 import {observer, inject} from 'mobx-react';
 import SearchBox from '../../components/FilterSearchBox';
 import {convertFirstLetterToUpperCase} from '../../helpers';
+import {useTranslation} from 'react-i18next';
 
 const Index = props => {
+  const {t, i18n} = useTranslation();
   const [data, setData] = useState([]);
   const [category, setCategory] = useState([]);
 
@@ -46,12 +48,13 @@ const Index = props => {
           onPress={() =>
             props.navigation.navigate('FilterDetail', {
               ...item,
+              title: item.title[i18n.language],
             })
           }
           style={[style.category_btn, {backgroundColor: item.color}]}>
           <View style={style.category_content}>
             <Text style={style.section_content_item_title}>
-              {convertFirstLetterToUpperCase(item.title)}
+              {convertFirstLetterToUpperCase(item.title[i18n.language])}
             </Text>
           </View>
         </TouchableOpacity>
@@ -69,7 +72,9 @@ const Index = props => {
           showsHorizontalScrollIndicator={false}>
           <View style={style.section}>
             <View style={style.section_header}>
-              <Text style={style.section_title}>Hepsine Gözat</Text>
+              <Text style={style.section_title}>
+                {t('filter.categoryLabel')}
+              </Text>
             </View>
 
             <FlatList

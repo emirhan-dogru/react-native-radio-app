@@ -6,8 +6,10 @@ import {observer, inject} from 'mobx-react';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import Db from '../../config/Db';
 import {useFocusEffect} from '@react-navigation/native';
+import {useTranslation} from 'react-i18next';
 
 const searchedRenderItem = props => {
+  const {i18n} = useTranslation();
   const {item} = props;
   const [categories, setCategories] = useState([]);
   const [favoriteChanells, setFavoriteChanells] = useState([]);
@@ -101,7 +103,6 @@ const searchedRenderItem = props => {
 
   let categoryData = {
     categoryName: '',
-    country: '',
     color: '',
   };
   {
@@ -110,8 +111,7 @@ const searchedRenderItem = props => {
       .map(
         c =>
           (categoryData = {
-            categoryName: c.title,
-            country: c.country,
+            categoryName: c.title[i18n.language],
             color: c.color,
           }),
       );
@@ -137,8 +137,8 @@ const searchedRenderItem = props => {
           <Text style={style.description_title}>{item.title}</Text>
           <Text style={style.description_subtitle}>
             <Text key={categoryData.id}>
-              {convertFirstLetterToUpperCase(categoryData.categoryName)} ⋅
-              {categoryData.country.toUpperCase()}
+              {convertFirstLetterToUpperCase(data.categoryName)} ⋅
+              {data.country.toUpperCase()}
             </Text>
           </Text>
         </View>

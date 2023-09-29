@@ -15,11 +15,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {convertFirstLetterToUpperCase} from '../../helpers';
 import {useFocusEffect} from '@react-navigation/native';
+import {useTranslation} from 'react-i18next';
 
 const Index = props => {
   const [chanells, setChanells] = useState([]);
   const [categories, setCategories] = useState([]);
   const [favoriteChanells, setFavoriteChanells] = useState([]);
+  const {i18n} = useTranslation();
 
   useEffect(() => {
     Db.ref('/categories').on('value', snapshot => {
@@ -91,8 +93,7 @@ const Index = props => {
         .map(
           c =>
             (categoryData = {
-              categoryName: c.title,
-              country: c.country,
+              categoryName: c.title[i18n.language],
               color: c.color,
             }),
         );
@@ -118,8 +119,8 @@ const Index = props => {
             <Text style={style.description_title}>{item.title}</Text>
             <Text style={style.description_subtitle}>
               <Text key={categoryData.id}>
-                {convertFirstLetterToUpperCase(categoryData.categoryName)} ⋅
-                {categoryData.country.toUpperCase()}
+                {convertFirstLetterToUpperCase(data.categoryName)} ⋅
+                {data.country.toUpperCase()}
               </Text>
             </Text>
           </View>

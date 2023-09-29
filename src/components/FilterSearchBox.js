@@ -6,28 +6,27 @@ import {
   TouchableOpacity,
   TextInput,
 } from 'react-native';
-import auth from '@react-native-firebase/auth';
-import Modal from 'react-native-modal';
-import {Formik} from 'formik';
-import * as Yup from 'yup';
-import {firebase} from '@react-native-firebase/database';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
-import {language} from '../config/Settings';
+import {useTranslation} from 'react-i18next';
 
-const FilterSearchBox = () => {
+const FilterSearchBox = props => {
+  const {t} = useTranslation();
   const navigation = useNavigation();
   return (
     <>
       <View style={style.header}>
         <View style={style.left}>
-          <Text style={style.name}>{language('searchLabel')}</Text>
+          <Text style={style.name}>{t('filter.searchLabel')}</Text>
         </View>
         <View style={style.searchContent}>
           <TouchableOpacity
             onPress={() => navigation.navigate('SearchIndex')}
             style={style.search_btn}>
-            <Text style={style.search_placeholder}> Radyo arayın?</Text>
+            <Text style={style.search_placeholder}>
+              {' '}
+              {t('filter.searchBtnText')}
+            </Text>
           </TouchableOpacity>
           <Icon
             name="search"
@@ -69,7 +68,7 @@ const style = StyleSheet.create({
   search_placeholder: {
     fontSize: 17,
     fontWeight: '600',
-    color: '#00001',
+    color: '#000',
   },
   search_icon: {
     fontWeight: '100',

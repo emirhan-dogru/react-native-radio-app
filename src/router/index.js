@@ -1,11 +1,7 @@
-import React from 'react';
-import {
-  NavigationContainer,
-  getFocusedRouteNameFromRoute,
-} from '@react-navigation/native';
+import React, {useEffect} from 'react';
+import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import Icon from 'react-native-vector-icons/FontAwesome5';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 
 const Stack = createNativeStackNavigator();
@@ -85,59 +81,17 @@ export const SettingStack = () => {
 //     </Stack.Navigator>
 //   );
 // };
+
 import TabBar from '../components/shared/Tabbar';
+
 const BottomNavigator = () => {
   return (
     <Tab.Navigator
       initialRouteName={'HomeIndex'}
       tabBar={props => <TabBar {...props} />}>
-      <Tab.Screen
-        name={'HomeIndex'}
-        component={HomeStack}
-        // options={{
-        //   tabBarLabel: 'Ana sayfa',
-        //   tabBarIcon: ({color, size}) => (
-        //     <Icon
-        //       name="home"
-        //       color={color}
-        //       size={size}
-        //       style={{marginTop: 10}}
-        //     />
-        //   ),
-        // }}
-      />
-      <Tab.Screen
-        name={'Search'}
-        component={FilterStack}
-        options={{
-          tabBarLabel: 'Ara',
-
-          tabBarIcon: ({color, size}) => (
-            <Icon
-              name="search"
-              color={color}
-              size={size}
-              style={{marginTop: 10}}
-            />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name={'Favorite'}
-        component={FavoriteStack}
-        options={{
-          tabBarLabel: 'Favoriler',
-
-          tabBarIcon: ({color, size}) => (
-            <Icon
-              name="heart"
-              color={color}
-              size={size}
-              style={{marginTop: 10}}
-            />
-          ),
-        }}
-      />
+      <Tab.Screen name={'HomeIndex'} component={HomeStack} />
+      <Tab.Screen name={'Search'} component={FilterStack} />
+      <Tab.Screen name={'Favorite'} component={FavoriteStack} />
     </Tab.Navigator>
   );
 };

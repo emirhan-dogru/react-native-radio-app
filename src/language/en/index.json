@@ -1,5 +1,36 @@
 {
-  "welcome": "Welcome",
-  "buttonLabel": "Click",
-  "searchLabel": "Search"
+  "filter": {
+    "searchLabel": "Search",
+    "searchBtnText": "Search for radio?",
+    "categoryLabel": "Browse All"
+  },
+  "search": {
+    "inputPlaceholder": "What do you want to listen to?",
+    "notFoundTitle": "Couldn't find",
+    "notFoundDescription": "Try searching again using a different spelling or keyword.",
+    "RecentSearchesLabel": "Recent searches",
+    "emptyContentTitle": "Play what you love",
+    "emptyContentDescription": "Search for radio name and more."
+  },
+  "setting": {
+    "title": "Settings",
+    "darkModeBtn": "Dark Mode",
+    "languageModeBtn": "Application Language",
+    "contact": {
+      "title": "Contact",
+      "contactUsLabel": "Contact Us",
+      "contactUsDescription": "For communication, advertising & sponsorship",
+      "instagramTitle": "Instagram",
+      "instagramDescription": "Follow us on Instagram",
+      "termsTitle": "Terms of Use",
+      "termsDescription": "Check out the terms of use",
+      "privacyTitle": "Privacy Policy",
+      "privacyDescription": "Check out our privacy policy"
+    },
+    "app": {
+      "title": "Application Information",
+      "versionTitle": "Version",
+      "versionDescription": "0.0.1 - Radio FM Andorid"
+    }
+  }
 }

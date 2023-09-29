@@ -16,6 +16,7 @@ import Db from '../../config/Db';
 import SearchedRenderItem from '../../components/search/SearchedRenderItem';
 import {convertFirstLetterToUpperCase} from '../../helpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useTranslation} from 'react-i18next';
 
 const style = StyleSheet.create({
   content: {
@@ -98,6 +99,7 @@ const style = StyleSheet.create({
 });
 
 const Index = props => {
+  const {t, i18n} = useTranslation();
   const [searchedData, setSearchedData] = useState([]);
   const [recentSearches, setrecentSearches] = useState([]);
   const [searchInput, setSearchInput] = useState('');
@@ -110,7 +112,6 @@ const Index = props => {
       snapshot.forEach(c_item => {
         category.push({...c_item.val(), id: c_item.key});
       });
-
       setCategories(category);
     });
 
@@ -198,7 +199,6 @@ const Index = props => {
   const recentSearchedRenderItem = ({item}) => {
     let categoryData = {
       categoryName: '',
-      country: '',
       color: '',
     };
     {
@@ -207,13 +207,13 @@ const Index = props => {
         .map(
           c =>
             (categoryData = {
-              categoryName: c.title,
-              country: c.country,
+              categoryName: c.title[i18n.language],
               color: c.color,
             }),
         );
     }
     const data = {...item, ...categoryData};
+    console.log('data : ' + data);
 
     return (
       <TouchableOpacity
@@ -232,8 +232,8 @@ const Index = props => {
             <Text style={style.description_title}>{item.title}</Text>
             <Text style={style.description_subtitle}>
               <Text key={categoryData.id}>
-                {convertFirstLetterToUpperCase(categoryData.categoryName)} ⋅
-                {categoryData.country.toUpperCase()}
+                {convertFirstLetterToUpperCase(data.categoryName)} ⋅
+                {data.country.toUpperCase()}
               </Text>
             </Text>
           </View>
@@ -257,10 +257,10 @@ const Index = props => {
         {searchInput !== '' && searchedData.length == 0 ? (
           <View style={style.notRecentContent}>
             <Text style={style.notRecentTitle}>
-              Couldn't find "{searchInput}"
+              {t('search.notFoundTitle')} "{searchInput}"
             </Text>
             <Text style={style.notRecentSubtitle}>
-              Try searching again using a different spelling or keyword.
+              {t('search.notFoundDescription')}
             </Text>
           </View>
         ) : searchInput !== '' && searchedData.length > 0 ? (
@@ -285,7 +285,9 @@ const Index = props => {
               showsHorizontalScrollIndicator={false}>
               <View style={style.section}>
                 <View style={style.section_header}>
-                  <Text style={style.section_title}>Recent searches</Text>
+                  <Text style={style.section_title}>
+                    {t('search.RecentSearchesLabel')}
+                  </Text>
                 </View>
 
                 <View style={style.section_content}>
@@ -299,9 +301,11 @@ const Index = props => {
           </View>
         ) : (
           <View style={style.notRecentContent}>
-            <Text style={style.notRecentTitle}>Play what you love</Text>
+            <Text style={style.notRecentTitle}>
+              {t('search.emptyContentTitle')}
+            </Text>
             <Text style={style.notRecentSubtitle}>
-              Search for radio name and more.
+              {t('search.emptyContentDescription')}
             </Text>
           </View>
         )}
