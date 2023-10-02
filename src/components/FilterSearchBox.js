@@ -9,10 +9,53 @@ import {
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
+import {observer, inject} from 'mobx-react';
 
-const FilterSearchBox = props => {
+const FilterSearchBox = ({ThemeStore}) => {
+  const theme = ThemeStore.currentMode;
   const {t} = useTranslation();
   const navigation = useNavigation();
+
+  const style = StyleSheet.create({
+    header: {
+      justifyContent: 'space-between',
+      flexDirection: 'column',
+      paddingHorizontal: 5,
+      paddingTop: 30,
+    },
+    name: {
+      color: theme === 'light' ? '#111b21' : '#d1d7db',
+      fontWeight: '900',
+      fontSize: 20,
+    },
+    searchContent: {
+      paddingTop: 10,
+      width: '100%',
+      paddingVertical: 30,
+    },
+    search_btn: {
+      backgroundColor: theme === 'light' ? '#f0f2f5' : '#222E35',
+      padding: 10,
+      borderRadius: 5,
+      color: '#00001',
+      width: '100%',
+      paddingLeft: 40,
+    },
+    search_placeholder: {
+      fontSize: 17,
+      fontWeight: 'normal',
+      color: theme === 'light' ? '#667781' : '#8696a0',
+    },
+    search_icon: {
+      fontWeight: '100',
+      position: 'absolute',
+      top: 23,
+      left: 12,
+      color: theme === 'light' ? '#000' : '#8696a0',
+      fontSize: 17,
+    },
+  });
+
   return (
     <>
       <View style={style.header}>
@@ -28,54 +71,11 @@ const FilterSearchBox = props => {
               {t('filter.searchBtnText')}
             </Text>
           </TouchableOpacity>
-          <Icon
-            name="search"
-            color={'#000'}
-            style={style.search_icon}
-            size={20}
-          />
+          <Icon name="search" style={style.search_icon} />
         </View>
       </View>
     </>
   );
 };
 
-const style = StyleSheet.create({
-  header: {
-    justifyContent: 'space-between',
-    flexDirection: 'column',
-    paddingHorizontal: 5,
-    paddingTop: 30,
-  },
-  name: {
-    color: 'white',
-    fontWeight: '900',
-    fontSize: 20,
-  },
-  searchContent: {
-    paddingTop: 10,
-    width: '100%',
-    paddingVertical: 30,
-  },
-  search_btn: {
-    backgroundColor: '#fff',
-    padding: 10,
-    borderRadius: 5,
-    color: '#00001',
-    width: '100%',
-    paddingLeft: 35,
-  },
-  search_placeholder: {
-    fontSize: 17,
-    fontWeight: '600',
-    color: '#000',
-  },
-  search_icon: {
-    fontWeight: '100',
-    position: 'absolute',
-    top: 22,
-    left: 9,
-  },
-});
-
-export default FilterSearchBox;
+export default inject('ThemeStore')(observer(FilterSearchBox));

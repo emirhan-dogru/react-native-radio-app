@@ -9,67 +9,59 @@ import {
 } from 'react-native';
 import Modal from 'react-native-modal';
 import {RadioButton} from 'react-native-paper';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {observer, inject} from 'mobx-react';
+import {useTranslation} from 'react-i18next';
 
-const styles = StyleSheet.create({
-  modalContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalContent: {
-    backgroundColor: 'white',
-    width: Dimensions.get('window').width - 40, // Modal genişliğini ayarlayabilirsiniz
-    paddingHorizontal: 20,
-    paddingVertical: 20,
-    borderRadius: 10,
-  },
-  header: {
-    marginBottom: 10,
-  },
-  headerTitle: {
-    fontSize: 17,
-    color: '#000',
-    fontWeight: '600',
-  },
-  modalRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-  contentTitle: {
-    marginLeft: 10,
-    fontSize: 17,
-  },
-});
-
-const ChangeColorModal = ({isOpen, closeModal}) => {
-  const [currentMode, setCurrentMode] = useState('first');
+const ChangeColorModal = ({isOpen, closeModal, ThemeStore}) => {
+  const {currentMode} = ThemeStore;
+  const [activeMode, setActiveMode] = useState('');
+  const {t} = useTranslation();
 
   useEffect(() => {
-    AsyncStorage.getItem('theme').then(theme => {
-      if (theme) {
-        setCurrentMode(theme);
-      } else {
-        setCurrentMode('default');
-      }
-    });
+    setActiveMode(currentMode);
   }, []);
 
   useEffect(() => {
-    // console.log('mode değişti : ' + currentMode);
-    if (currentMode === 'default') {
-      AsyncStorage.removeItem('theme');
-    } else {
-      AsyncStorage.setItem('theme', currentMode);
-    }
+    ThemeStore.updateTheme(activeMode);
     closeModal();
-  }, [currentMode]);
+  }, [activeMode]);
+
+  const styles = StyleSheet.create({
+    modalContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    modalContent: {
+      backgroundColor: currentMode === 'light' ? '#fff' : '#3B4A54',
+      width: Dimensions.get('window').width - 40, // Modal genişliğini ayarlayabilirsiniz
+      paddingHorizontal: 20,
+      paddingVertical: 20,
+      borderRadius: 10,
+    },
+    header: {
+      marginBottom: 10,
+    },
+    headerTitle: {
+      fontSize: 17,
+      color: currentMode === 'light' ? '#000' : '#fff',
+      fontWeight: '600',
+    },
+    modalRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 10,
+    },
+    contentTitle: {
+      marginLeft: 10,
+      fontSize: 17,
+      color: currentMode === 'light' ? '#000' : '#fff',
+    },
+  });
 
   return (
     <Modal
       isVisible={isOpen}
-      onModalShow={() => setChecked('first')} // Modal içeriğine tıklanınca seçili değeri sıfırlar
       onTouchOutside={closeModal} // Şeffaf kısma tıklanınca modalı kapatır
       animationIn="slideInUp"
       animationOut="slideOutDown"
@@ -79,37 +71,37 @@ const ChangeColorModal = ({isOpen, closeModal}) => {
       <View style={styles.modalContainer}>
         <View style={styles.modalContent}>
           <View style={styles.header}>
-            <Text style={styles.headerTitle}>Karanlık modu</Text>
+            <Text style={styles.headerTitle}>
+              {t('setting.darkModeModal.title')}
+            </Text>
           </View>
 
           <TouchableOpacity
             style={styles.modalRow}
-            onPress={() => setCurrentMode('dark')}>
-            <RadioButton
-              value="dark"
-              status={currentMode === 'dark' ? 'checked' : 'unchecked'}
-            />
-            <Text style={styles.contentTitle}>Açık</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.modalRow}
-            onPress={() => setCurrentMode('light')}>
+            onPress={() => setActiveMode('light')}>
             <RadioButton
               value="light"
-              status={currentMode === 'light' ? 'checked' : 'unchecked'}
+              status={activeMode === 'light' ? 'checked' : 'unchecked'}
+              color="#FF8F00"
+              uncheckedColor={currentMode === 'light' ? '#000' : '#fff'}
             />
-            <Text style={styles.contentTitle}>Kapalı</Text>
+            <Text style={styles.contentTitle}>
+              {t('setting.darkModeModal.radioLight')}
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.modalRow}
-            onPress={() => setCurrentMode('default')}>
+            onPress={() => setActiveMode('dark')}>
             <RadioButton
-              value="default"
-              status={currentMode === 'default' ? 'checked' : 'unchecked'}
+              value="dark"
+              status={activeMode === 'dark' ? 'checked' : 'unchecked'}
+              color="#FF8F00"
+              uncheckedColor={currentMode === 'light' ? '#000' : '#fff'}
             />
-            <Text style={styles.contentTitle}>Sistem Varsayılanı</Text>
+            <Text style={styles.contentTitle}>
+              {t('setting.darkModeModal.radioDark')}
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -117,4 +109,4 @@ const ChangeColorModal = ({isOpen, closeModal}) => {
   );
 };
 
-export default ChangeColorModal;
+export default inject('ThemeStore')(observer(ChangeColorModal));

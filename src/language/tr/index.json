@@ -1,4 +1,6 @@
 {
+  "networkEtitle": "Hata Kodu : -105",
+  "networkEDescription": "Sunucuya bağlanılamıyor , sunucu çevrimdışı veya internete bağlı değilsiniz.",
   "filter": {
     "searchLabel": "Ara",
     "searchBtnText": "Radyo arayın?",
@@ -12,10 +14,33 @@
     "emptyContentTitle": "Sevdiğiniz radyoyu dinleyin",
     "emptyContentDescription": "Radyo adını ve daha fazlasını arayın."
   },
+  "favorite": {
+    "notFoundTitle": "Henüz hiç favoriniz yok.",
+    "notFoundDescription": "Listedeki kalp ikonlarını kullanarak istediğiniz radyoları favorilere ekleyebilir, buradan kolayca ulaşabilirsin."
+  },
   "setting": {
     "title": "Ayarlar",
-    "darkModeBtn": "Karanalık Modu",
+    "darkModeBtn": "Tema",
+    "darkModeBtnDescription": {
+      "descriptionLight": "Açık",
+      "descriptionDark": "Koyu"
+    },
+    "darkModeModal": {
+      "title": "Tema seç",
+      "radioLight": "Açık",
+      "radioDark": "Koyu"
+    },
     "languageModeBtn": "Uygulama Dili",
+    "languageModeBtnDescription": {
+      "default": "Türkçe (cihaz dili)",
+      "title": "Türkçe"
+    },
+    "languageModeModal": {
+      "title": "Uygulama dili",
+      "radioTurkish": "Türkçe",
+      "radioEnglish": "İngilizce",
+      "radioDefault": "Sistem Varsayılanı"
+    },
     "contact": {
       "title": "İletişim",
       "contactUsLabel": "Bize Yazın",
@@ -24,8 +49,14 @@
       "instagramDescription": "Instagram'da bizi takip edin",
       "termsTitle": "Kullanım Şartları",
       "termsDescription": "Kullanım Şartlarına göz atın",
+      "termsModal": {
+        "title": "Kullanım şartları"
+      },
       "privacyTitle": "Gizlilik Politikası",
-      "privacyDescription": "Gizlilik Politikasına göz atın"
+      "privacyDescription": "Gizlilik Politikasına göz atın",
+      "privacyModal": {
+        "title": "Gizlilik politikası"
+      }
     },
     "app": {
       "title": "Uygulama bilgileri",

@@ -13,8 +13,10 @@ import * as Yup from 'yup';
 import {firebase} from '@react-native-firebase/database';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
+import {observer, inject} from 'mobx-react';
 
-const Header = () => {
+const Header = ({ThemeStore}) => {
+  const {currentMode} = ThemeStore;
   const [visiable, setVisiable] = useState(false);
   const navigation = useNavigation();
   const reference = firebase
@@ -50,11 +52,100 @@ const Header = () => {
       .then(() => console.log('User signed out!'));
   };
 
+  const style = StyleSheet.create({
+    header: {
+      justifyContent: 'space-between',
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 5,
+      paddingTop: 20,
+      paddingHorizontal: 15,
+      paddingBottom: 20,
+      backgroundColor: currentMode === 'light' ? '#FF8F00' : '#222E35',
+    },
+    right: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    name: {
+      color: 'white',
+      fontWeight: '900',
+      fontSize: 20,
+    },
+    logout_btn: {
+      marginLeft: 10,
+    },
+    logout_text: {
+      color: 'white',
+      fontWeight: '500',
+      fontSize: 17,
+    },
+    header_btn: {
+      marginLeft: 20,
+    },
+
+    inputContainer: {
+      marginBottom: 20,
+      justifyContent: 'center',
+      alignItems: 'flex-end',
+    },
+    formContainer: {
+      width: '100%',
+      paddingHorizontal: 30,
+      justifyContent: 'center',
+      paddingVertical: 30,
+    },
+    input: {
+      backgroundColor: '#161616',
+      width: '100%',
+      padding: 10,
+      borderRadius: 8,
+      color: '#ddd',
+    },
+    btn: {
+      paddingHorizontal: 5,
+      paddingVertical: 10,
+      backgroundColor: '#08d657',
+      justifyContent: 'center',
+      alignItems: 'center',
+      width: 100,
+      borderRadius: 5,
+    },
+    btn_text: {
+      color: 'white',
+      fontSize: 17,
+      fontWeight: '700',
+    },
+    error: {
+      fontSize: 13,
+      color: 'orange',
+    },
+    closeContainer: {
+      marginBottom: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    close_btn: {
+      marginBottom: -150,
+      borderWidth: 1,
+      borderColor: 'white',
+      borderRadius: 100,
+      paddingVertical: 5,
+      paddingHorizontal: 15,
+    },
+    closebtn_text: {
+      fontSize: 21,
+      color: '#fff',
+      fontSize: 25,
+      fontWeight: '700',
+    },
+  });
+
   return (
     <>
       <View style={style.header}>
         <View style={style.left}>
-          <Text style={style.name}>Sheps</Text>
+          <Text style={style.name}>RadioFm</Text>
         </View>
         <View style={style.right}>
           <TouchableOpacity
@@ -159,93 +250,4 @@ const Header = () => {
   );
 };
 
-const style = StyleSheet.create({
-  header: {
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 5,
-    paddingTop: 20,
-    paddingHorizontal: 15,
-    paddingBottom: 20,
-    backgroundColor: '#2962FF',
-  },
-  right: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  name: {
-    color: 'white',
-    fontWeight: '900',
-    fontSize: 20,
-  },
-  logout_btn: {
-    marginLeft: 10,
-  },
-  logout_text: {
-    color: 'white',
-    fontWeight: '500',
-    fontSize: 17,
-  },
-  header_btn: {
-    marginLeft: 20,
-  },
-
-  inputContainer: {
-    marginBottom: 20,
-    justifyContent: 'center',
-    alignItems: 'flex-end',
-  },
-  formContainer: {
-    width: '100%',
-    paddingHorizontal: 30,
-    justifyContent: 'center',
-    paddingVertical: 30,
-  },
-  input: {
-    backgroundColor: '#161616',
-    width: '100%',
-    padding: 10,
-    borderRadius: 8,
-    color: '#ddd',
-  },
-  btn: {
-    paddingHorizontal: 5,
-    paddingVertical: 10,
-    backgroundColor: '#08d657',
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 100,
-    borderRadius: 5,
-  },
-  btn_text: {
-    color: 'white',
-    fontSize: 17,
-    fontWeight: '700',
-  },
-  error: {
-    fontSize: 13,
-    color: 'orange',
-  },
-  closeContainer: {
-    marginBottom: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  close_btn: {
-    marginBottom: -150,
-    borderWidth: 1,
-    borderColor: 'white',
-    borderRadius: 100,
-    paddingVertical: 5,
-    paddingHorizontal: 15,
-  },
-  closebtn_text: {
-    fontSize: 21,
-    color: '#fff',
-    fontSize: 25,
-    fontWeight: '700',
-  },
-});
-
-export default Header;
+export default inject('ThemeStore')(observer(Header));

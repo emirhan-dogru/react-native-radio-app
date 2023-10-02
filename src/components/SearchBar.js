@@ -9,33 +9,10 @@ import {
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
-
-const style = StyleSheet.create({
-  header: {
-    paddingHorizontal: 10,
-    paddingVertical: 15,
-  },
-  searchContent: {
-    flexDirection: 'row',
-  },
-  search_icon: {
-    paddingRight: 15,
-    alignItems: 'center',
-    paddingTop: 10,
-  },
-  input: {
-    backgroundColor: '#474A45',
-    flex: 1,
-    height: 40,
-    borderRadius: 10,
-    paddingLeft: 10,
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#fff',
-  },
-});
+import {observer, inject} from 'mobx-react';
 
 const SearchFilter = props => {
+  const theme = props.ThemeStore.currentMode;
   const {t} = useTranslation();
   const navigation = useNavigation();
   const [inputData, setInputData] = useState('');
@@ -46,13 +23,38 @@ const SearchFilter = props => {
     props.inputData(data);
   };
 
+  const style = StyleSheet.create({
+    header: {
+      paddingHorizontal: 10,
+      paddingVertical: 15,
+    },
+    searchContent: {
+      flexDirection: 'row',
+    },
+    search_icon: {
+      paddingRight: 15,
+      alignItems: 'center',
+      paddingTop: 10,
+    },
+    input: {
+      backgroundColor: theme === 'light' ? '#f0f2f5' : '#222E35',
+      flex: 1,
+      height: 40,
+      borderRadius: 10,
+      paddingLeft: 10,
+      fontSize: 15,
+      fontWeight: 'normal',
+      color: theme === 'light' ? '#000' : '#fff',
+    },
+  });
+
   return (
     <View style={style.header}>
       <View style={style.searchContent}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Icon
             name="arrow-left"
-            color={'#fff'}
+            color={theme === 'light' ? '#111b21' : '#fff'}
             style={style.search_icon}
             size={20}
           />
@@ -63,11 +65,11 @@ const SearchFilter = props => {
           onChangeText={data => handleSendData(data)}
           style={style.input}
           placeholder={t('search.inputPlaceholder')}
-          placeholderTextColor={'#ccc'}
+          placeholderTextColor={theme === 'light' ? '#667781' : '#8696a0'}
         />
       </View>
     </View>
   );
 };
 
-export default SearchFilter;
+export default inject('ThemeStore')(observer(SearchFilter));

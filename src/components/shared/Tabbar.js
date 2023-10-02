@@ -8,10 +8,11 @@ import {
 } from 'react-native';
 import Header from './Header';
 import {currentLanguage} from '../../helpers';
+import {observer, inject} from 'mobx-react';
 const {width} = Dimensions.get('window');
 const tab_item_width = width * 0.34;
 
-const TabBarIndicator = ({state}) => {
+const TabBarIndicator = ({state, style}) => {
   const [translateValue, setTranslateValue] = useState(
     new Animated.Value(tab_item_width),
   );
@@ -33,21 +34,17 @@ const TabBarIndicator = ({state}) => {
   };
   return (
     <Animated.View
-      style={{
-        position: 'absolute',
-        width: itemWidth,
-        borderBottomColor: 'white',
-        borderBottomWidth: 3,
-        bottom: 0,
-        transform: [{translateX: translateValue}],
-      }}
+      style={[
+        style.tabBarIndicator,
+        {width: itemWidth, transform: [{translateX: translateValue}]},
+      ]}
     />
   );
 };
 
-const TabBar = ({state, descriptors, navigation, position}) => {
+const TabBar = ({state, descriptors, navigation, position, ThemeStore}) => {
   const [language, setLanguage] = useState('tr');
-
+  const {currentMode} = ThemeStore;
   useEffect(() => {
     currentLanguage()
       .then(language => {
@@ -57,6 +54,27 @@ const TabBar = ({state, descriptors, navigation, position}) => {
         console.error('Dil alınırken bir hata oluştu:', error);
       });
   }, []);
+
+  const style = StyleSheet.create({
+    btn: {
+      width: tab_item_width,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingBottom: 5,
+      height: 40,
+      backgroundColor: currentMode === 'light' ? '#FF8F00' : '#222E35',
+    },
+    text: {
+      color: currentMode === 'light' ? 'white' : '#FF8F00',
+      fontWeight: 'bold',
+    },
+    tabBarIndicator: {
+      position: 'absolute',
+      borderBottomColor: currentMode === 'light' ? 'white' : '#FF8F00',
+      borderBottomWidth: 3,
+      bottom: 0,
+    },
+  });
 
   return (
     <>
@@ -130,25 +148,10 @@ const TabBar = ({state, descriptors, navigation, position}) => {
             </TouchableOpacity>
           );
         })}
-        <TabBarIndicator state={state} />
+        <TabBarIndicator state={state} style={style} />
       </View>
     </>
   );
 };
 
-const style = StyleSheet.create({
-  btn: {
-    width: tab_item_width,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingBottom: 5,
-    height: 40,
-    backgroundColor: '#2962FF',
-  },
-  text: {
-    color: 'white',
-    fontWeight: 'bold',
-  },
-});
-
-export default TabBar;
+export default inject('ThemeStore')(observer(TabBar));

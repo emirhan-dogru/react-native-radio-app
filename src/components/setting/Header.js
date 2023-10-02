@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -9,35 +9,37 @@ import {
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
+import {observer, inject} from 'mobx-react';
 
-const style = StyleSheet.create({
-  header: {
-    paddingHorizontal: 10,
-    paddingVertical: 20,
-    backgroundColor: '#000',
-  },
-  content: {
-    flexDirection: 'row',
-  },
-  search_icon: {
-    paddingRight: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    flex: 1,
-    // height: 40,
-    paddingLeft: 15,
-
-    fontSize: 21,
-    fontWeight: '600',
-    color: '#fff',
-  },
-});
-
-const SearchFilter = props => {
+const SearchFilter = ({ThemeStore}) => {
   const {t} = useTranslation();
   const navigation = useNavigation();
+  const theme = ThemeStore.currentMode;
+
+  const style = StyleSheet.create({
+    header: {
+      paddingHorizontal: 10,
+      paddingVertical: 20,
+      backgroundColor: theme === 'light' ? '#FF8F00' : '#222E35',
+    },
+    content: {
+      flexDirection: 'row',
+    },
+    search_icon: {
+      paddingRight: 15,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    title: {
+      flex: 1,
+      // height: 40,
+      paddingLeft: 15,
+
+      fontSize: 21,
+      fontWeight: '600',
+      color: theme === 'light' ? '#fff' : '#d1d7db',
+    },
+  });
 
   return (
     <View style={style.header}>
@@ -45,7 +47,11 @@ const SearchFilter = props => {
         <TouchableOpacity
           style={style.search_icon}
           onPress={() => navigation.goBack()}>
-          <Icon name="arrow-left" color={'#fff'} size={20} />
+          <Icon
+            name="arrow-left"
+            color={theme === 'light' ? '#fff' : '#d1d7db'}
+            size={20}
+          />
         </TouchableOpacity>
 
         <Text style={style.title}>{t('setting.title')}</Text>
@@ -54,4 +60,4 @@ const SearchFilter = props => {
   );
 };
 
-export default SearchFilter;
+export default inject('ThemeStore')(observer(SearchFilter));

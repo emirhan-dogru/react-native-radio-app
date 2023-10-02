@@ -9,44 +9,113 @@ import {
   Image,
   ScrollView,
 } from 'react-native';
-import {firebase} from '@react-native-firebase/database';
 import {observer, inject} from 'mobx-react';
 import SearchBox from '../../components/FilterSearchBox';
 import {convertFirstLetterToUpperCase} from '../../helpers';
 import {useTranslation} from 'react-i18next';
+import Db from '../../config/Db';
 
-const Index = props => {
+const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore}) => {
+  const theme = ThemeStore.currentMode;
   const {t, i18n} = useTranslation();
   const [data, setData] = useState([]);
   const [category, setCategory] = useState([]);
 
-  const reference = firebase
-    .app()
-    .database(
-      'https://radioapp-bbf71-default-rtdb.europe-west1.firebasedatabase.app/',
-    );
-
   useEffect(() => {
-    reference.ref('/categories').on('value', snapshot => {
-      var data = [];
-      snapshot.forEach(item => {
-        data.push({...item.val(), id: item.key});
+    Db.ref('/categories')
+      .once('value')
+      .then(snapshot => {
+        var data = [];
+        snapshot.forEach(item => {
+          data.push({...item.val(), id: item.key});
+        });
+
+        setCategory(data);
+      })
+      .then(() => {
+        ConfigStore.filterLoadingComplated();
       });
-      // console.log(data);
-      setCategory(data);
-    });
   }, []);
 
   const openStream = item => {
-    props.PlayerStore.savePlayer(item.name, item.url);
+    PlayerStore.savePlayer(item.name, item.url);
   };
+
+  const style = StyleSheet.create({
+    content: {
+      backgroundColor: theme === 'light' ? '#fff' : '#111B21',
+      flex: 1,
+    },
+    container: {
+      paddingHorizontal: 10,
+    },
+
+    section: {
+      paddingVertical: 20,
+    },
+    section_header: {
+      paddingBottom: 20,
+      paddingHorizontal: 5,
+    },
+    section_title: {
+      color: theme === 'light' ? '#111b21' : '#d1d7db',
+      fontSize: 20,
+      fontWeight: '900',
+    },
+
+    section_content: {
+      flexDirection: 'row',
+      marginBottom: 10,
+    },
+    section_content_item: {
+      paddingHorizontal: 5,
+      flex: 1,
+      width: '100%',
+      paddingVertical: 5,
+    },
+    category_btn: {
+      borderRadius: 5,
+      height: 70,
+    },
+    category_content: {
+      flexDirection: 'row',
+      height: '100%',
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+
+    section_content_info: {
+      paddingVertical: 10,
+    },
+    section_content_item_title: {
+      color: '#fff',
+      fontWeight: '900',
+      fontSize: 21,
+    },
+
+    section_content_item_description: {
+      color: '#6a6a6a',
+      fontWeight: '700',
+      fontSize: 13,
+    },
+
+    recommend_you_section_content_image: {
+      borderRadius: 20,
+    },
+    section_content_item_category_title: {
+      color: '#1FDF64',
+      paddingBottom: 3,
+      fontWeight: '500',
+      fontSize: 11,
+    },
+  });
 
   const categoryRenderItem = ({item}) => {
     return (
       <View style={style.section_content_item}>
         <TouchableOpacity
           onPress={() =>
-            props.navigation.navigate('FilterDetail', {
+            navigation.navigate('FilterDetail', {
               ...item,
               title: item.title[i18n.language],
             })
@@ -123,88 +192,8 @@ const Index = props => {
   );
 };
 
-const style = StyleSheet.create({
-  content: {
-    backgroundColor: '#CFD8DC',
-    flex: 1,
-  },
-  container: {
-    paddingHorizontal: 10,
-  },
-
-  section: {
-    paddingVertical: 20,
-  },
-  section_header: {
-    paddingBottom: 20,
-    paddingHorizontal: 5,
-  },
-  section_title: {
-    color: '#000',
-    fontSize: 20,
-    fontWeight: '900',
-  },
-
-  section_content: {
-    flexDirection: 'row',
-    marginBottom: 10,
-  },
-  section_content_item: {
-    paddingHorizontal: 5,
-    flex: 1,
-    width: '100%',
-    paddingVertical: 5,
-  },
-  category_btn: {
-    borderRadius: 5,
-    height: 70,
-  },
-  category_content: {
-    flexDirection: 'row',
-    height: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  // left: {
-  //   flex: 1.8,
-  //   alignItems: 'flex-start',
-  //   justifyContent: 'flex-start',
-  //   //
-  // },
-
-  // right: {
-  //   flex: 2,
-  //   alignItems: 'flex-start',
-  //   justifyContent: 'flex-start',
-  //   //   backgroundColor: 'blue',
-  //   paddingTop: 10,
-  //   paddingLeft: 10,
-  // },
-
-  section_content_info: {
-    paddingVertical: 10,
-  },
-  section_content_item_title: {
-    color: '#fff',
-    fontWeight: '900',
-    fontSize: 21,
-  },
-
-  section_content_item_description: {
-    color: '#6a6a6a',
-    fontWeight: '700',
-    fontSize: 13,
-  },
-
-  recommend_you_section_content_image: {
-    borderRadius: 20,
-  },
-  section_content_item_category_title: {
-    color: '#1FDF64',
-    paddingBottom: 3,
-    fontWeight: '500',
-    fontSize: 11,
-  },
-});
-
-export default inject('PlayerStore')(observer(Index));
+export default inject(
+  'ConfigStore',
+  'PlayerStore',
+  'ThemeStore',
+)(observer(Index));

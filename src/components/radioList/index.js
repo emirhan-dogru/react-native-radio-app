@@ -8,11 +8,50 @@ import Db from '../../config/Db';
 import {useFocusEffect} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 
-const Index = props => {
-  const {item} = props;
+const Index = ({item, PlayerStore, ThemeStore}) => {
+  const theme = ThemeStore.currentMode;
   const [categories, setCategories] = useState([]);
   const [favoriteChanells, setFavoriteChanells] = useState([]);
   const {i18n} = useTranslation();
+
+  const style = StyleSheet.create({
+    section_item: {
+      flexDirection: 'row',
+      marginBottom: 20,
+      paddingHorizontal: 10,
+    },
+    left: {
+      flex: 1,
+      flexDirection: 'row',
+    },
+    content_image: {
+      height: 45,
+      width: 45,
+      borderRadius: 200,
+    },
+    description_area: {
+      marginLeft: 15,
+      justifyContent: 'center',
+    },
+    description_title: {
+      color: theme === 'light' ? '#111b21' : '#e9edef',
+      fontSize: 17,
+      fontWeight: '700',
+    },
+    description_subtitle: {
+      color: theme === 'light' ? '#3b4a54' : '#8696a0',
+      fontSize: 11,
+      fontWeight: 'normal',
+      marginTop: 2,
+    },
+    right: {
+      justifyContent: 'center',
+      paddingRight: 5,
+    },
+    icon: {
+      color: theme === 'light' ? '#3b4a54' : '#8696a0',
+    },
+  });
 
   useEffect(() => {
     Db.ref('/categories').on('value', snapshot => {
@@ -53,7 +92,7 @@ const Index = props => {
 
   const openStream = item => {
     // console.log(item);
-    props.PlayerStore.savePlayer({item});
+    PlayerStore.savePlayer({item});
   };
 
   const likeOrDislike = item => {
@@ -125,7 +164,7 @@ const Index = props => {
       <TouchableOpacity style={style.right} onPress={() => likeOrDislike(data)}>
         <Icon
           name={index !== -1 ? 'heart' : 'heart-o'}
-          color={'#6b6d6a'}
+          style={style.icon}
           size={20}
         />
       </TouchableOpacity>
@@ -133,40 +172,4 @@ const Index = props => {
   );
 };
 
-const style = StyleSheet.create({
-  section_item: {
-    flexDirection: 'row',
-    marginBottom: 20,
-    paddingHorizontal: 10,
-  },
-  left: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-  content_image: {
-    height: 50,
-    width: 50,
-    borderRadius: 200,
-  },
-  description_area: {
-    marginLeft: 15,
-    justifyContent: 'center',
-  },
-  description_title: {
-    color: '#000',
-    fontSize: 17,
-    fontWeight: '700',
-  },
-  description_subtitle: {
-    color: '#6b6d6a',
-    fontSize: 11,
-    fontWeight: '700',
-    marginTop: 2,
-  },
-  right: {
-    justifyContent: 'center',
-    paddingRight: 5,
-  },
-});
-
-export default inject('PlayerStore')(observer(Index));
+export default inject('PlayerStore', 'ThemeStore')(observer(Index));

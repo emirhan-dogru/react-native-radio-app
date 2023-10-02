@@ -8,9 +8,9 @@ import Db from '../../config/Db';
 import {useFocusEffect} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 
-const searchedRenderItem = props => {
+const searchedRenderItem = ({PlayerStore, item, ThemeStore}) => {
+  const theme = ThemeStore.currentMode;
   const {i18n} = useTranslation();
-  const {item} = props;
   const [categories, setCategories] = useState([]);
   const [favoriteChanells, setFavoriteChanells] = useState([]);
   const [recentSearches, setrecentSearches] = useState([]);
@@ -35,6 +35,43 @@ const searchedRenderItem = props => {
     }, []),
   );
 
+  const style = StyleSheet.create({
+    section_item: {
+      flexDirection: 'row',
+      marginBottom: 10,
+    },
+    left: {
+      flex: 1,
+      flexDirection: 'row',
+    },
+    content_image: {
+      height: 45,
+      width: 45,
+      borderRadius: 200,
+    },
+    description_area: {
+      marginLeft: 10,
+      justifyContent: 'center',
+    },
+    description_title: {
+      color: theme === 'light' ? '#111b21' : '#e9edef',
+      fontSize: 17,
+      fontWeight: '700',
+    },
+    description_subtitle: {
+      color: theme === 'light' ? '#3b4a54' : '#8696a0',
+      fontSize: 11,
+      fontWeight: 'normal',
+      marginTop: 2,
+    },
+    right: {
+      justifyContent: 'center',
+    },
+    icon: {
+      color: theme === 'light' ? '#3b4a54' : '#8696a0',
+    },
+  });
+
   const getFavoriteStorage = async () => {
     const value = await AsyncStorage.getItem('favorite-chanell');
 
@@ -43,7 +80,7 @@ const searchedRenderItem = props => {
   };
 
   const openStream = item => {
-    props.PlayerStore.savePlayer({item});
+    PlayerStore.savePlayer({item});
 
     const index = recentSearches.findIndex(channel => channel.id === item.id);
 
@@ -146,7 +183,7 @@ const searchedRenderItem = props => {
       <TouchableOpacity style={style.right} onPress={() => likeOrDislike(data)}>
         <Icon
           name={index !== -1 ? 'heart' : 'heart-o'}
-          color={'#6b6d6a'}
+          style={style.icon}
           size={20}
         />
       </TouchableOpacity>
@@ -154,60 +191,7 @@ const searchedRenderItem = props => {
   );
 };
 
-const style = StyleSheet.create({
-  section_item: {
-    flexDirection: 'row',
-    marginBottom: 10,
-  },
-  left: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-  content_image: {
-    height: 55,
-    width: 55,
-  },
-  description_area: {
-    marginLeft: 10,
-    justifyContent: 'center',
-  },
-  description_title: {
-    color: '#fff',
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  description_subtitle: {
-    color: '#6b6d6a',
-    fontSize: 11,
-    fontWeight: '700',
-    marginTop: 2,
-  },
-  right: {
-    justifyContent: 'center',
-  },
-  close_icon: {
-    fontSize: 20,
-  },
-
-  notRecentContent: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: '88%',
-  },
-  notRecentTitle: {
-    color: '#fff',
-    fontSize: 19,
-    marginBottom: 10,
-    fontWeight: 'bold',
-    paddingHorizontal: 30,
-    textAlign: 'center',
-  },
-  notRecentSubtitle: {
-    color: '#ccc',
-    fontSize: 13,
-    paddingHorizontal: 30,
-    textAlign: 'center',
-  },
-});
-
-export default inject('PlayerStore')(observer(searchedRenderItem));
+export default inject(
+  'PlayerStore',
+  'ThemeStore',
+)(observer(searchedRenderItem));

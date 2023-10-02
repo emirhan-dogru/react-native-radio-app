@@ -11,52 +11,23 @@ import Modal from 'react-native-modal';
 import {RadioButton} from 'react-native-paper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useTranslation} from 'react-i18next';
+import {observer, inject} from 'mobx-react';
 
 import * as RNLocalize from 'react-native-localize';
 
-const styles = StyleSheet.create({
-  modalContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalContent: {
-    backgroundColor: 'white',
-    width: Dimensions.get('window').width - 40, // Modal genişliğini ayarlayabilirsiniz
-    paddingHorizontal: 20,
-    paddingVertical: 20,
-    borderRadius: 10,
-  },
-  header: {
-    marginBottom: 10,
-  },
-  headerTitle: {
-    fontSize: 17,
-    color: '#000',
-    fontWeight: '600',
-  },
-  modalRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-  contentTitle: {
-    marginLeft: 10,
-    fontSize: 17,
-    color: '#000',
-  },
-});
-
-const ChangeLanguageModal = ({isOpen, closeModal}) => {
-  const {i18n} = useTranslation();
+const ChangeLanguageModal = ({isOpen, closeModal, ThemeStore, setLanguage}) => {
+  const {currentMode} = ThemeStore;
+  const {t, i18n} = useTranslation();
   const [currentLanguage, setCurrentLanguage] = useState('');
 
   useEffect(() => {
     AsyncStorage.getItem('language').then(language => {
       if (language) {
         setCurrentLanguage(language);
+        setLanguage(language);
       } else {
         setCurrentLanguage('default');
+        setLanguage('default');
       }
     });
   }, []);
@@ -72,12 +43,47 @@ const ChangeLanguageModal = ({isOpen, closeModal}) => {
         currentLanguage = 'en';
       }
       i18n.changeLanguage(currentLanguage);
+      setLanguage('default');
     } else {
       AsyncStorage.setItem('language', currentLanguage);
       i18n.changeLanguage(currentLanguage);
+      setLanguage(currentLanguage);
     }
     closeModal();
   }, [currentLanguage]);
+
+  const styles = StyleSheet.create({
+    modalContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    modalContent: {
+      backgroundColor: currentMode === 'light' ? '#fff' : '#3B4A54',
+      width: Dimensions.get('window').width - 40, // Modal genişliğini ayarlayabilirsiniz
+      paddingHorizontal: 20,
+      paddingVertical: 20,
+      borderRadius: 10,
+    },
+    header: {
+      marginBottom: 10,
+    },
+    headerTitle: {
+      fontSize: 17,
+      color: currentMode === 'light' ? '#000' : '#fff',
+      fontWeight: '600',
+    },
+    modalRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 10,
+    },
+    contentTitle: {
+      marginLeft: 10,
+      fontSize: 17,
+      color: currentMode === 'light' ? '#000' : '#fff',
+    },
+  });
 
   return (
     <Modal
@@ -91,7 +97,9 @@ const ChangeLanguageModal = ({isOpen, closeModal}) => {
       <View style={styles.modalContainer}>
         <View style={styles.modalContent}>
           <View style={styles.header}>
-            <Text style={styles.headerTitle}>Uygulama dili</Text>
+            <Text style={styles.headerTitle}>
+              {t('setting.languageModeModal.title')}
+            </Text>
           </View>
 
           <TouchableOpacity
@@ -100,8 +108,12 @@ const ChangeLanguageModal = ({isOpen, closeModal}) => {
             <RadioButton
               value="tr"
               status={currentLanguage === 'tr' ? 'checked' : 'unchecked'}
+              color="#FF8F00"
+              uncheckedColor={currentMode === 'light' ? '#000' : '#fff'}
             />
-            <Text style={styles.contentTitle}>Türkçe</Text>
+            <Text style={styles.contentTitle}>
+              {t('setting.languageModeModal.radioTurkish')}
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -110,8 +122,12 @@ const ChangeLanguageModal = ({isOpen, closeModal}) => {
             <RadioButton
               value="en"
               status={currentLanguage === 'en' ? 'checked' : 'unchecked'}
+              color="#FF8F00"
+              uncheckedColor={currentMode === 'light' ? '#000' : '#fff'}
             />
-            <Text style={styles.contentTitle}>İngilizce</Text>
+            <Text style={styles.contentTitle}>
+              {t('setting.languageModeModal.radioEnglish')}
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -120,8 +136,12 @@ const ChangeLanguageModal = ({isOpen, closeModal}) => {
             <RadioButton
               value="default"
               status={currentLanguage === 'default' ? 'checked' : 'unchecked'}
+              color="#FF8F00"
+              uncheckedColor={currentMode === 'light' ? '#000' : '#fff'}
             />
-            <Text style={styles.contentTitle}>Sistem Varsayılanı</Text>
+            <Text style={styles.contentTitle}>
+              {t('setting.languageModeModal.radioDefault')}
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -129,4 +149,4 @@ const ChangeLanguageModal = ({isOpen, closeModal}) => {
   );
 };
 
-export default ChangeLanguageModal;
+export default inject('ThemeStore')(observer(ChangeLanguageModal));

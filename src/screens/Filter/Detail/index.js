@@ -9,7 +9,6 @@ import {
   Image,
   ScrollView,
 } from 'react-native';
-import {firebase} from '@react-native-firebase/database';
 import {observer, inject} from 'mobx-react';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import Db from '../../../config/Db';
@@ -17,83 +16,10 @@ import {convertFirstLetterToUpperCase} from '../../../helpers';
 import LinearGradient from 'react-native-linear-gradient';
 import RadioList from '../../../components/radioList';
 
-const style = StyleSheet.create({
-  content: {
-    backgroundColor: '#CFD8DC',
-    flex: 1,
-  },
-  container: {
-    paddingHorizontal: 10,
-  },
-  header: {
-    paddingVertical: 20,
-    paddingHorizontal: 10,
-  },
-  header_top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  header_content: {
-    paddingTop: 100,
-    paddingHorizontal: 10,
-    paddingBottom: 5,
-  },
-  header_title: {
-    fontSize: 45,
-    color: '#000',
-    fontWeight: '900',
-  },
-  section: {
-    marginTop: 30,
-    marginBottom: 120,
-  },
-  section_header: {
-    paddingBottom: 20,
-    paddingHorizontal: 5,
-  },
-  section_title: {
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: '900',
-  },
-
-  section_content: {},
-  section_item: {
-    flexDirection: 'row',
-    marginBottom: 10,
-  },
-  left: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-  content_image: {
-    height: 55,
-    width: 55,
-  },
-  description_area: {
-    marginLeft: 10,
-    justifyContent: 'center',
-  },
-  description_title: {
-    color: '#000',
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  description_subtitle: {
-    color: '#6b6d6a',
-    fontSize: 11,
-    fontWeight: '700',
-    marginTop: 2,
-  },
-  right: {
-    justifyContent: 'center',
-    paddingRight: 5,
-  },
-});
-
-const Index = props => {
+const Index = ({route, ThemeStore, navigation}) => {
   const [chanells, setChanells] = useState([]);
-  const {id, title, country, color} = props.route.params;
+  const {id, title, country, color} = route.params;
+  const theme = ThemeStore.currentMode;
 
   useEffect(() => {
     Db.ref('/chanells/' + id).on('value', snapshot => {
@@ -104,6 +30,38 @@ const Index = props => {
       setChanells(chanell);
     });
   }, []);
+
+  const style = StyleSheet.create({
+    content: {
+      backgroundColor: theme === 'light' ? '#fff' : '#111B21',
+      flex: 1,
+    },
+    container: {
+      paddingHorizontal: 10,
+    },
+    header: {
+      paddingVertical: 20,
+      paddingHorizontal: 10,
+    },
+    header_top: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+    },
+    header_content: {
+      paddingTop: 100,
+      paddingHorizontal: 10,
+      paddingBottom: 5,
+    },
+    header_title: {
+      fontSize: 45,
+      color: theme === 'light' ? '#111b21' : '#d1d7db',
+      fontWeight: '900',
+    },
+    section: {
+      marginTop: 30,
+      marginBottom: 120,
+    },
+  });
 
   const renderChanell = ({item}) => {
     return <RadioList item={item} />;
@@ -135,12 +93,14 @@ const Index = props => {
     <View style={style.content}>
       <View style={[style.header, {backgroundColor: color}]}>
         <View style={style.header_top}>
-          <Icon
-            name="arrow-left"
-            color={'#fff'}
-            style={style.search_icon}
-            size={20}
-          />
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Icon
+              name="arrow-left"
+              color={'#fff'}
+              style={style.search_icon}
+              size={20}
+            />
+          </TouchableOpacity>
           <Icon
             name="share-alt"
             color={'#fff'}
@@ -155,7 +115,7 @@ const Index = props => {
         <LinearGradient
           start={{x: 0, y: 0}}
           end={{x: 0, y: 1}}
-          colors={[color, '#fff']}>
+          colors={[color, theme === 'light' ? '#f0f2f5' : '#222E35']}>
           <View
             style={[style.header_content, {backgroundColor: 'transparent'}]}>
             <Text style={style.header_title}>
@@ -177,4 +137,4 @@ const Index = props => {
   );
 };
 
-export default inject('PlayerStore')(observer(Index));
+export default inject('PlayerStore', 'ThemeStore')(observer(Index));

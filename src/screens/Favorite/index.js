@@ -17,11 +17,12 @@ import {convertFirstLetterToUpperCase} from '../../helpers';
 import {useFocusEffect} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 
-const Index = props => {
+const Index = ({ConfigStore, PlayerStore, ThemeStore}) => {
   const [chanells, setChanells] = useState([]);
   const [categories, setCategories] = useState([]);
   const [favoriteChanells, setFavoriteChanells] = useState([]);
-  const {i18n} = useTranslation();
+  const {t, i18n} = useTranslation();
+  const theme = ThemeStore.currentMode;
 
   useEffect(() => {
     Db.ref('/categories').on('value', snapshot => {
@@ -32,6 +33,7 @@ const Index = props => {
       });
 
       setCategories(category);
+      ConfigStore.favoriteLoadingComplated();
     });
     getFavoriteStorage();
   }, []);
@@ -52,7 +54,7 @@ const Index = props => {
 
   const openStream = item => {
     // console.log(item);
-    props.PlayerStore.savePlayer({item});
+    PlayerStore.savePlayer({item});
   };
 
   const likeOrDislike = item => {
@@ -80,6 +82,86 @@ const Index = props => {
       console.log(e.message);
     }
   };
+
+  const style = StyleSheet.create({
+    content: {
+      backgroundColor: theme === 'light' ? '#fff' : '#111B21',
+      flex: 1,
+    },
+
+    section: {
+      marginTop: 10,
+    },
+    section_header: {
+      paddingBottom: 20,
+      paddingHorizontal: 5,
+    },
+    section_title: {
+      color: '#fff',
+      fontSize: 20,
+      fontWeight: '900',
+    },
+
+    section_content: {},
+    section_item: {
+      flexDirection: 'row',
+      marginBottom: 20,
+      paddingHorizontal: 10,
+    },
+    left: {
+      flex: 1,
+      flexDirection: 'row',
+    },
+    content_image: {
+      height: 45,
+      width: 45,
+      borderRadius: 200,
+    },
+    description_area: {
+      marginLeft: 15,
+      justifyContent: 'center',
+    },
+    description_title: {
+      color: theme === 'light' ? '#111b21' : '#e9edef',
+      fontSize: 17,
+      fontWeight: '700',
+    },
+    description_subtitle: {
+      color: theme === 'light' ? '#3b4a54' : '#8696a0',
+      fontSize: 11,
+      fontWeight: 'normal',
+      marginTop: 2,
+    },
+    right: {
+      justifyContent: 'center',
+      paddingRight: 5,
+    },
+    icon: {
+      color: theme === 'light' ? '#3b4a54' : '#8696a0',
+    },
+    notFavoriteContent: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: '88%',
+    },
+    notFavoriteTitle: {
+      color: theme === 'light' ? '#41525d' : '#d1d7db',
+      fontSize: 19,
+      marginBottom: 10,
+      fontWeight: 'bold',
+      paddingHorizontal: 30,
+      textAlign: 'center',
+    },
+    notFavoriteSubtitle: {
+      color: theme === 'light' ? '#667781' : '#8696a0',
+      fontSize: 13,
+      paddingHorizontal: 30,
+      textAlign: 'center',
+    },
+    notFavoriteIcon: {
+      color: theme === 'light' ? '#41525d' : '#d1d7db',
+    },
+  });
 
   const renderChanells = ({item}) => {
     let categoryData = {
@@ -130,7 +212,7 @@ const Index = props => {
           onPress={() => likeOrDislike(data)}>
           <Icon
             name={index !== -1 ? 'heart' : 'heart-o'}
-            color={'#6b6d6a'}
+            style={style.icon}
             size={20}
           />
         </TouchableOpacity>
@@ -140,98 +222,37 @@ const Index = props => {
 
   return (
     <View style={style.content}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}>
-        <View style={style.container}>
-          <View>
-            <View style={style.section}>
-              <View style={style.section_content}>
-                <FlatList data={chanells} renderItem={renderChanells} />
+      {chanells.length > 0 ? (
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}>
+          <View style={style.container}>
+            <View>
+              <View style={style.section}>
+                <View style={style.section_content}>
+                  <FlatList data={chanells} renderItem={renderChanells} />
+                </View>
               </View>
             </View>
           </View>
+        </ScrollView>
+      ) : (
+        <View style={style.notFavoriteContent}>
+          <Icon name="heart-o" size={30} style={style.notFavoriteIcon} />
+          <Text style={style.notFavoriteTitle}>
+            {t('favorite.notFoundTitle')}
+          </Text>
+          <Text style={style.notFavoriteSubtitle}>
+            {t('favorite.notFoundDescription')}
+          </Text>
         </View>
-      </ScrollView>
+      )}
     </View>
   );
 };
 
-const style = StyleSheet.create({
-  content: {
-    backgroundColor: '#CFD8DC',
-    flex: 1,
-  },
-  container: {
-    // paddingHorizontal: 10,
-  },
-  header: {
-    paddingVertical: 20,
-    backgroundColor: 'purple',
-    paddingHorizontal: 10,
-  },
-  header_top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  header_content: {
-    paddingTop: 100,
-
-    paddingHorizontal: 10,
-    paddingBottom: 5,
-  },
-  header_title: {
-    fontSize: 45,
-    color: '#fff',
-    fontWeight: '900',
-  },
-  section: {
-    marginTop: 10,
-  },
-  section_header: {
-    paddingBottom: 20,
-    paddingHorizontal: 5,
-  },
-  section_title: {
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: '900',
-  },
-
-  section_content: {},
-  section_item: {
-    flexDirection: 'row',
-    marginBottom: 20,
-    paddingHorizontal: 10,
-  },
-  left: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-  content_image: {
-    height: 50,
-    width: 50,
-    borderRadius: 200,
-  },
-  description_area: {
-    marginLeft: 15,
-    justifyContent: 'center',
-  },
-  description_title: {
-    color: '#000',
-    fontSize: 17,
-    fontWeight: '700',
-  },
-  description_subtitle: {
-    color: '#6b6d6a',
-    fontSize: 11,
-    fontWeight: '700',
-    marginTop: 2,
-  },
-  right: {
-    justifyContent: 'center',
-    paddingRight: 5,
-  },
-});
-
-export default inject('PlayerStore')(observer(Index));
+export default inject(
+  'ConfigStore',
+  'PlayerStore',
+  'ThemeStore',
+)(observer(Index));

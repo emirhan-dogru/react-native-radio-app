@@ -1,4 +1,6 @@
 {
+  "networkEtitle": "Error Code: -105",
+  "networkEDescription": "Cannot connect to the server, the server is offline or you are not connected to the internet.",
   "filter": {
     "searchLabel": "Search",
     "searchBtnText": "Search for radio?",
@@ -12,10 +14,33 @@
     "emptyContentTitle": "Play what you love",
     "emptyContentDescription": "Search for radio name and more."
   },
+  "favorite": {
+    "notFoundTitle": "You don't have any favorites yet.",
+    "notFoundDescription": "You can add the desired radio stations to favorites using the heart icons in the list, and easily access them from here."
+  },
   "setting": {
     "title": "Settings",
-    "darkModeBtn": "Dark Mode",
+    "darkModeBtn": "Theme",
+    "darkModeBtnDescription": {
+      "descriptionLight": "Light",
+      "descriptionDark": "Dark"
+    },
+    "darkModeModal": {
+      "title": "Choose theme",
+      "radioLight": "Light",
+      "radioDark": "Dark"
+    },
     "languageModeBtn": "Application Language",
+    "languageModeBtnDescription": {
+      "default": "English (device's language)",
+      "title": "English"
+    },
+    "languageModeModal": {
+      "title": "Application language",
+      "radioTurkish": "Turkish",
+      "radioEnglish": "English",
+      "radioDefault": "System Default"
+    },
     "contact": {
       "title": "Contact",
       "contactUsLabel": "Contact Us",
@@ -24,8 +49,14 @@
       "instagramDescription": "Follow us on Instagram",
       "termsTitle": "Terms of Use",
       "termsDescription": "Check out the terms of use",
+      "termsModal": {
+        "title": "Terms of use"
+      },
       "privacyTitle": "Privacy Policy",
-      "privacyDescription": "Check out our privacy policy"
+      "privacyDescription": "Check out our privacy policy",
+      "privacyModal": {
+        "title": "Privacy policy"
+      }
     },
     "app": {
       "title": "Application Information",

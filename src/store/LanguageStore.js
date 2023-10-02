@@ -1,35 +1,30 @@
-import * as RNLocalize from 'react-native-localize';
 import i18n from 'i18next';
 import {initReactI18next} from 'react-i18next';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import en from '../language/en';
 import tr from '../language/tr';
 import {observable, action, makeAutoObservable} from 'mobx';
+import {currentLanguage} from '../helpers';
 
 class LanguageStore {
   currentLanguage = null;
 
   constructor() {
     makeAutoObservable(this, {
-      player: observable,
+      currentLanguage: observable,
       savePlayer: action,
       getPlayer: action,
+      selectedLanguage: action,
     });
   }
 
-  async Bootstraper() {
-    const language = await AsyncStorage.getItem('language');
-    if (language) {
-      this.currentLanguage = language;
-    } else {
-      // AsyncStorage'de dil yoksa telefonun dilini al
-      const preferredLocale = RNLocalize.getLocales()[0];
-      if (preferredLocale.languageCode === 'tr') {
-        this.currentLanguage = 'tr';
-      } else {
-        this.currentLanguage = 'en';
-      }
-    }
+  Bootstraper() {
+    currentLanguage()
+      .then(language => {
+        this.currentLanguage = language;
+      })
+      .catch(error => {
+        console.error('Dil alınırken bir hata oluştu:', error);
+      });
 
     // Dil ayarı güncellendikten sonra i18n yapılandırması yapılır
     i18n.use(initReactI18next).init({

@@ -18,87 +18,8 @@ import {convertFirstLetterToUpperCase} from '../../helpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useTranslation} from 'react-i18next';
 
-const style = StyleSheet.create({
-  content: {
-    backgroundColor: '#121212',
-    //backgroundColor: '#CFD8DC',
-    flex: 1,
-  },
-  container: {
-    paddingHorizontal: 10,
-  },
-
-  section: {
-    marginTop: 30,
-    marginBottom: 120,
-  },
-  section_header: {
-    paddingBottom: 20,
-    paddingHorizontal: 5,
-  },
-  section_title: {
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: '900',
-  },
-
-  section_content: {},
-  section_item: {
-    flexDirection: 'row',
-    marginBottom: 10,
-  },
-  left: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-  content_image: {
-    height: 55,
-    width: 55,
-  },
-  description_area: {
-    marginLeft: 10,
-    justifyContent: 'center',
-  },
-  description_title: {
-    color: '#fff',
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  description_subtitle: {
-    color: '#6b6d6a',
-    fontSize: 11,
-    fontWeight: '700',
-    marginTop: 2,
-  },
-  right: {
-    justifyContent: 'center',
-  },
-  close_icon: {
-    fontSize: 20,
-  },
-
-  notRecentContent: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: '88%',
-  },
-  notRecentTitle: {
-    color: '#fff',
-    fontSize: 19,
-    marginBottom: 10,
-    fontWeight: 'bold',
-    paddingHorizontal: 30,
-    textAlign: 'center',
-  },
-  notRecentSubtitle: {
-    color: '#ccc',
-    fontSize: 13,
-    paddingHorizontal: 30,
-    textAlign: 'center',
-  },
-});
-
-const Index = props => {
+const Index = ({PlayerStore, ThemeStore}) => {
+  const theme = ThemeStore.currentMode;
   const {t, i18n} = useTranslation();
   const [searchedData, setSearchedData] = useState([]);
   const [recentSearches, setrecentSearches] = useState([]);
@@ -184,7 +105,7 @@ const Index = props => {
   };
 
   const openStream = item => {
-    props.PlayerStore.savePlayer({item});
+    PlayerStore.savePlayer({item});
 
     const index = recentSearches.findIndex(channel => channel.id === item.id);
 
@@ -195,6 +116,88 @@ const Index = props => {
       addRecentSearchesStorage(updatedSearchesData);
     }
   };
+
+  const style = StyleSheet.create({
+    content: {
+      backgroundColor: theme === 'light' ? '#fff' : '#111B21',
+      //backgroundColor: '#CFD8DC',
+      flex: 1,
+    },
+    container: {
+      paddingHorizontal: 10,
+    },
+
+    section: {
+      marginTop: 30,
+      marginBottom: 120,
+    },
+    section_header: {
+      paddingBottom: 20,
+      //paddingHorizontal: 5,
+    },
+    section_title: {
+      color: theme === 'light' ? '#111b21' : '#d1d7db',
+      fontSize: 20,
+      fontWeight: '900',
+    },
+
+    section_content: {},
+    section_item: {
+      flexDirection: 'row',
+      marginBottom: 10,
+    },
+    left: {
+      flex: 1,
+      flexDirection: 'row',
+    },
+    content_image: {
+      height: 45,
+      width: 45,
+      borderRadius: 200,
+    },
+    description_area: {
+      marginLeft: 10,
+      justifyContent: 'center',
+    },
+    description_title: {
+      color: theme === 'light' ? '#111b21' : '#e9edef',
+      fontSize: 17,
+      fontWeight: '700',
+    },
+    description_subtitle: {
+      color: theme === 'light' ? '#3b4a54' : '#8696a0',
+      fontSize: 11,
+      fontWeight: 'normal',
+      marginTop: 2,
+    },
+    right: {
+      justifyContent: 'center',
+    },
+    close_icon: {
+      fontSize: 20,
+      color: theme === 'light' ? '#3b4a54' : '#d1d7db',
+    },
+
+    notRecentContent: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: '88%',
+    },
+    notRecentTitle: {
+      color: theme === 'light' ? '#41525d' : '#d1d7db',
+      fontSize: 19,
+      marginBottom: 10,
+      fontWeight: 'bold',
+      paddingHorizontal: 30,
+      textAlign: 'center',
+    },
+    notRecentSubtitle: {
+      color: theme === 'light' ? '#667781' : '#8696a0',
+      fontSize: 13,
+      paddingHorizontal: 30,
+      textAlign: 'center',
+    },
+  });
 
   const recentSearchedRenderItem = ({item}) => {
     let categoryData = {
@@ -213,7 +216,6 @@ const Index = props => {
         );
     }
     const data = {...item, ...categoryData};
-    console.log('data : ' + data);
 
     return (
       <TouchableOpacity
@@ -239,12 +241,7 @@ const Index = props => {
           </View>
         </View>
         <TouchableOpacity style={style.right} onPress={() => removeItem(data)}>
-          <Icon
-            name="times"
-            color={'#6b6d6a'}
-            size={20}
-            style={style.close_icon}
-          />
+          <Icon name="times" size={20} style={style.close_icon} />
         </TouchableOpacity>
       </TouchableOpacity>
     );
@@ -314,4 +311,4 @@ const Index = props => {
   );
 };
 
-export default inject('PlayerStore')(observer(Index));
+export default inject('PlayerStore', 'ThemeStore')(observer(Index));
