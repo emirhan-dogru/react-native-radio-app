@@ -8,6 +8,7 @@ import {
   TextInput,
   Image,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
 import SearchBox from '../../components/FilterSearchBox';
@@ -20,6 +21,7 @@ const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore}) => {
   const {t, i18n} = useTranslation();
   const [data, setData] = useState([]);
   const [category, setCategory] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Db.ref('/categories')
@@ -34,6 +36,7 @@ const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore}) => {
       })
       .then(() => {
         ConfigStore.filterLoadingComplated();
+        setLoading(false);
       });
   }, []);
 
@@ -108,26 +111,39 @@ const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore}) => {
       fontWeight: '500',
       fontSize: 11,
     },
+    loadingContent: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
   });
 
   const categoryRenderItem = ({item}) => {
     return (
-      <View style={style.section_content_item}>
-        <TouchableOpacity
-          onPress={() =>
-            navigation.navigate('FilterDetail', {
-              ...item,
-              title: item.title[i18n.language],
-            })
-          }
-          style={[style.category_btn, {backgroundColor: item.color}]}>
-          <View style={style.category_content}>
-            <Text style={style.section_content_item_title}>
-              {convertFirstLetterToUpperCase(item.title[i18n.language])}
-            </Text>
+      <>
+        {loading ? (
+          <View style={style.loadingContent}>
+            <ActivityIndicator size={50} color={'#FF8F00'} />
           </View>
-        </TouchableOpacity>
-      </View>
+        ) : (
+          <View style={style.section_content_item}>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('FilterDetail', {
+                  ...item,
+                  title: item.title[i18n.language],
+                })
+              }
+              style={[style.category_btn, {backgroundColor: item.color}]}>
+              <View style={style.category_content}>
+                <Text style={style.section_content_item_title}>
+                  {convertFirstLetterToUpperCase(item.title[i18n.language])}
+                </Text>
+              </View>
+            </TouchableOpacity>
+          </View>
+        )}
+      </>
     );
   };
 

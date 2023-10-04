@@ -8,6 +8,7 @@ import {
   TextInput,
   Image,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -20,15 +21,29 @@ const Index = ({route, ThemeStore, navigation}) => {
   const [chanells, setChanells] = useState([]);
   const {id, title, country, color} = route.params;
   const theme = ThemeStore.currentMode;
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Db.ref('/chanells/' + id).on('value', snapshot => {
-      var chanell = [];
-      snapshot.forEach(item => {
-        chanell.push({...item.val(), id: item.key});
+    // Db.ref('/chanells/' + id).on('value', snapshot => {
+    //   var chanell = [];
+    //   snapshot.forEach(item => {
+    //     chanell.push({...item.val(), id: item.key});
+    //   });
+    //   setChanells(chanell);
+    // });
+
+    Db.ref('/chanells/' + id)
+      .once('value')
+      .then(snapshot => {
+        var chanell = [];
+        snapshot.forEach(item => {
+          chanell.push({...item.val(), id: item.key});
+        });
+        setChanells(chanell);
+      })
+      .then(() => {
+        setLoading(false);
       });
-      setChanells(chanell);
-    });
   }, []);
 
   const style = StyleSheet.create({
@@ -61,6 +76,11 @@ const Index = ({route, ThemeStore, navigation}) => {
       marginTop: 30,
       marginBottom: 120,
     },
+    loadingContent: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
   });
 
   const renderChanell = ({item}) => {
@@ -91,48 +111,59 @@ const Index = ({route, ThemeStore, navigation}) => {
 
   return (
     <View style={style.content}>
-      <View style={[style.header, {backgroundColor: color}]}>
-        <View style={style.header_top}>
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Icon
-              name="arrow-left"
-              color={'#fff'}
-              style={style.search_icon}
-              size={20}
-            />
-          </TouchableOpacity>
-          <Icon
-            name="share-alt"
-            color={'#fff'}
-            style={style.search_icon}
-            size={20}
-          />
+      {loading ? (
+        <View style={style.loadingContent}>
+          <ActivityIndicator size={50} color={'#FF8F00'} />
         </View>
-      </View>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}>
-        <LinearGradient
-          start={{x: 0, y: 0}}
-          end={{x: 0, y: 1}}
-          colors={[color, theme === 'light' ? '#f0f2f5' : '#222E35']}>
-          <View
-            style={[style.header_content, {backgroundColor: 'transparent'}]}>
-            <Text style={style.header_title}>
-              {convertFirstLetterToUpperCase(title)}
-            </Text>
-          </View>
-        </LinearGradient>
-        <View style={style.container}>
-          <View>
-            <View style={style.section}>
-              <View style={style.section_content}>
-                <FlatList data={chanells} renderItem={renderChanell} />
-              </View>
+      ) : (
+        <>
+          <View style={[style.header, {backgroundColor: color}]}>
+            <View style={style.header_top}>
+              <TouchableOpacity onPress={() => navigation.goBack()}>
+                <Icon
+                  name="arrow-left"
+                  color={'#fff'}
+                  style={style.search_icon}
+                  size={20}
+                />
+              </TouchableOpacity>
+              <Icon
+                name="share-alt"
+                color={'#fff'}
+                style={style.search_icon}
+                size={20}
+              />
             </View>
           </View>
-        </View>
-      </ScrollView>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}>
+            <LinearGradient
+              start={{x: 0, y: 0}}
+              end={{x: 0, y: 1}}
+              colors={[color, theme === 'light' ? '#f0f2f5' : '#222E35']}>
+              <View
+                style={[
+                  style.header_content,
+                  {backgroundColor: 'transparent'},
+                ]}>
+                <Text style={style.header_title}>
+                  {convertFirstLetterToUpperCase(title)}
+                </Text>
+              </View>
+            </LinearGradient>
+            <View style={style.container}>
+              <View>
+                <View style={style.section}>
+                  <View style={style.section_content}>
+                    <FlatList data={chanells} renderItem={renderChanell} />
+                  </View>
+                </View>
+              </View>
+            </View>
+          </ScrollView>
+        </>
+      )}
     </View>
   );
 };

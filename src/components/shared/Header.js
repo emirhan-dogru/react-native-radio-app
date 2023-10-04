@@ -148,13 +148,15 @@ const Header = ({ThemeStore}) => {
           <Text style={style.name}>RadioFm</Text>
         </View>
         <View style={style.right}>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={style.header_btn}
             onPress={() => setVisiable(true)}>
             <Icon name="bell" size={15} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity style={style.header_btn} onPress={logout}>
-            <Icon name="history" size={15} color="#fff" />
+          </TouchableOpacity> */}
+          <TouchableOpacity
+            style={style.header_btn}
+            onPress={() => navigation.navigate('SearchIndex')}>
+            <Icon name="search" size={15} color="#fff" />
           </TouchableOpacity>
           <TouchableOpacity
             style={style.header_btn}

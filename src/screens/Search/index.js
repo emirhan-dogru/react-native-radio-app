@@ -8,6 +8,7 @@ import {
   TextInput,
   Image,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
 import SearchBar from '../../components/SearchBar';
@@ -25,6 +26,7 @@ const Index = ({PlayerStore, ThemeStore}) => {
   const [recentSearches, setrecentSearches] = useState([]);
   const [searchInput, setSearchInput] = useState('');
   const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Db.ref('/categories').on('value', snapshot => {
@@ -63,6 +65,9 @@ const Index = ({PlayerStore, ThemeStore}) => {
         });
         console.log('Arama Sonuçları:', result);
         setSearchedData(result);
+      })
+      .then(() => {
+        setLoading(false);
       })
       .catch(error => {
         console.error('Sorgu hatası:', error);
@@ -197,6 +202,11 @@ const Index = ({PlayerStore, ThemeStore}) => {
       paddingHorizontal: 30,
       textAlign: 'center',
     },
+    loadingContent: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
   });
 
   const recentSearchedRenderItem = ({item}) => {
@@ -261,20 +271,30 @@ const Index = ({PlayerStore, ThemeStore}) => {
             </Text>
           </View>
         ) : searchInput !== '' && searchedData.length > 0 ? (
-          <View>
-            <ScrollView
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}>
-              <View style={style.section}>
-                <View style={style.section_content}>
-                  <FlatList
-                    data={searchedData}
-                    renderItem={searchedRenderItem}
-                  />
+          <>
+            {loading ? (
+              <View style={{height: '100%'}}>
+                <View style={style.loadingContent}>
+                  <ActivityIndicator size={50} color={'#FF8F00'} />
                 </View>
               </View>
-            </ScrollView>
-          </View>
+            ) : (
+              <View>
+                <ScrollView
+                  showsVerticalScrollIndicator={false}
+                  showsHorizontalScrollIndicator={false}>
+                  <View style={style.section}>
+                    <View style={style.section_content}>
+                      <FlatList
+                        data={searchedData}
+                        renderItem={searchedRenderItem}
+                      />
+                    </View>
+                  </View>
+                </ScrollView>
+              </View>
+            )}
+          </>
         ) : recentSearches.length > 0 ? (
           <View>
             <ScrollView

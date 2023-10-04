@@ -69,6 +69,11 @@ const Home = ({ThemeStore, ConfigStore}) => {
     section: {
       marginTop: 10,
     },
+    loadingContent: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
   });
 
   const renderChanells = ({item}) => {
@@ -78,8 +83,8 @@ const Home = ({ThemeStore, ConfigStore}) => {
   return (
     <>
       {loading ? (
-        <View style={{justifyContent: 'center', alignItems: 'center', flex: 1}}>
-          <ActivityIndicator size={50} color={'orange'} />
+        <View style={style.loadingContent}>
+          <ActivityIndicator size={50} color={'#FF8F00'} />
         </View>
       ) : (
         <View style={style.content}>
