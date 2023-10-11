@@ -10,11 +10,23 @@ import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 import {observer, inject} from 'mobx-react';
+import RewardAds from '../shared/RewardAds';
 
-const SearchFilter = ({ThemeStore}) => {
+const reward_id = 'ca-app-pub-7806664132415144/5394559848';
+
+const Header = ({ThemeStore, AdStore}) => {
   const {t} = useTranslation();
   const navigation = useNavigation();
   const theme = ThemeStore.currentMode;
+
+  const navigate = async () => {
+    AdStore.decrementCounter();
+    if (AdStore.adCounter < 1) {
+      await RewardAds(reward_id);
+      AdStore.resetCounter();
+    }
+    navigation.goBack();
+  };
 
   const style = StyleSheet.create({
     header: {
@@ -44,9 +56,7 @@ const SearchFilter = ({ThemeStore}) => {
   return (
     <View style={style.header}>
       <View style={style.content}>
-        <TouchableOpacity
-          style={style.search_icon}
-          onPress={() => navigation.goBack()}>
+        <TouchableOpacity style={style.search_icon} onPress={navigate}>
           <Icon
             name="arrow-left"
             color={theme === 'light' ? '#fff' : '#d1d7db'}
@@ -60,4 +70,4 @@ const SearchFilter = ({ThemeStore}) => {
   );
 };
 
-export default inject('ThemeStore')(observer(SearchFilter));
+export default inject('ThemeStore', 'AdStore')(observer(Header));

@@ -16,12 +16,29 @@ import Db from '../../../config/Db';
 import {convertFirstLetterToUpperCase} from '../../../helpers';
 import LinearGradient from 'react-native-linear-gradient';
 import RadioList from '../../../components/radioList';
+import {useFocusEffect} from '@react-navigation/native';
+import RewardAds from '../../../components/shared/RewardAds';
+import {BannerAd, BannerAdSize} from 'react-native-google-mobile-ads';
 
-const Index = ({route, ThemeStore, navigation}) => {
+const reward_id = 'ca-app-pub-7806664132415144/8419382279';
+
+const Index = ({route, ThemeStore, navigation, AdStore}) => {
   const [chanells, setChanells] = useState([]);
   const {id, title, country, color} = route.params;
   const theme = ThemeStore.currentMode;
   const [loading, setLoading] = useState(true);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      return () => {
+        AdStore.decrementCounter();
+        if (AdStore.adCounter < 1) {
+          RewardAds(reward_id);
+          AdStore.resetCounter();
+        }
+      };
+    }, []),
+  );
 
   useEffect(() => {
     // Db.ref('/chanells/' + id).on('value', snapshot => {
@@ -127,12 +144,12 @@ const Index = ({route, ThemeStore, navigation}) => {
                   size={20}
                 />
               </TouchableOpacity>
-              <Icon
+              {/* <Icon
                 name="share-alt"
                 color={'#fff'}
                 style={style.search_icon}
                 size={20}
-              />
+              /> */}
             </View>
           </View>
           <ScrollView
@@ -162,10 +179,21 @@ const Index = ({route, ThemeStore, navigation}) => {
               </View>
             </View>
           </ScrollView>
+
+          <BannerAd
+            size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
+            unitId="ca-app-pub-7806664132415144/4867150079"
+            onAdLoaded={() => {
+              console.log('Advert loaded');
+            }}
+            onAdFailedToLoad={error => {
+              console.error('Advert failed to load: ', error);
+            }}
+          />
         </>
       )}
     </View>
   );
 };
 
-export default inject('PlayerStore', 'ThemeStore')(observer(Index));
+export default inject('PlayerStore', 'ThemeStore', 'AdStore')(observer(Index));

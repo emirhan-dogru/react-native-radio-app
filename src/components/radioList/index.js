@@ -69,15 +69,14 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
   useFocusEffect(
     React.useCallback(() => {
       // Ekran odaklandığında çalışacak kodları buraya ekleyin
-      console.log('Ekran odaklandı');
+      //  console.log('Ekran odaklandı');
       getFavoriteStorage();
 
       // Ekranın odaklanma olayını dinlemek istediğiniz kodu buraya ekleyebilirsiniz.
 
       return () => {
         // Bu bileşen ekran üzerinden kaybolduğunda çalışacak kodları buraya ekleyin
-        console.log('Ekran kayboldu');
-
+        //     console.log('Ekran kayboldu');
         // Ekranın kaybolma olayını dinlemek istediğiniz kodu buraya ekleyebilirsiniz.
       };
     }, []),
@@ -116,7 +115,7 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
       await AsyncStorage.setItem('favorite-chanell', jsonValue);
     } catch (e) {
       // saving error
-      console.log(e.message);
+      // console.log(e.message);
     }
   };
   let categoryData = {
@@ -135,7 +134,7 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
       );
   }
   const data = {...item, ...categoryData};
-  console.log(data);
+  // console.log(data);
   const index = favoriteChanells.findIndex(channel => channel.id === item.id);
 
   return (

@@ -1,15 +1,16 @@
 {
   "project_info": {
     "project_number": "1080509573104",
+    "firebase_url": "https://radioapp-bbf71-default-rtdb.europe-west1.firebasedatabase.app",
     "project_id": "radioapp-bbf71",
     "storage_bucket": "radioapp-bbf71.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1080509573104:android:fd08b25552d963f1f39f35",
+        "mobilesdk_app_id": "1:1080509573104:android:d77dcc1f62a43bcbf39f35",
         "android_client_info": {
-          "package_name": "com.radioapp"
+          "package_name": "com.novasoftware.radiofm"
         }
       },
       "oauth_client": [],

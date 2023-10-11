@@ -15,13 +15,29 @@ import SearchBox from '../../components/FilterSearchBox';
 import {convertFirstLetterToUpperCase} from '../../helpers';
 import {useTranslation} from 'react-i18next';
 import Db from '../../config/Db';
+import {useFocusEffect} from '@react-navigation/native';
+import RewardAds from '../../components/shared/RewardAds';
 
-const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore}) => {
+const reward_id = 'ca-app-pub-7806664132415144/2937338345';
+
+const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
   const theme = ThemeStore.currentMode;
   const {t, i18n} = useTranslation();
   const [data, setData] = useState([]);
   const [category, setCategory] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      return () => {
+        AdStore.decrementCounter();
+        if (AdStore.adCounter < 1) {
+          RewardAds(reward_id);
+          AdStore.resetCounter();
+        }
+      };
+    }, []),
+  );
 
   useEffect(() => {
     Db.ref('/categories')
@@ -209,6 +225,7 @@ const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore}) => {
 };
 
 export default inject(
+  'AdStore',
   'ConfigStore',
   'PlayerStore',
   'ThemeStore',

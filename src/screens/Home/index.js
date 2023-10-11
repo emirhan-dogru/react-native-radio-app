@@ -13,25 +13,31 @@ import {
 import {observer, inject} from 'mobx-react';
 import Db from '../../config/Db';
 import RadioList from '../../components/radioList';
+import {useFocusEffect} from '@react-navigation/native';
+import RewardAds from '../../components/shared/RewardAds';
+import {BannerAd, BannerAdSize} from 'react-native-google-mobile-ads';
 
-const Home = ({ThemeStore, ConfigStore}) => {
+const reward_id = 'ca-app-pub-7806664132415144/8787009941';
+
+const Home = ({ThemeStore, ConfigStore, AdStore}) => {
   const theme = ThemeStore.currentMode;
 
   const [chanells, setChanells] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    // Db.ref('/chanells').on('value', snapshot => {
-    //   var chanell = [];
-    //   snapshot.forEach(items => {
-    //     items.forEach(item => {
-    //       chanell.push({...item.val(), id: item.key});
-    //     });
-    //   });
+  useFocusEffect(
+    React.useCallback(() => {
+      return () => {
+        AdStore.decrementCounter();
+        if (AdStore.adCounter < 1) {
+          RewardAds(reward_id);
+          AdStore.resetCounter();
+        }
+      };
+    }, []),
+  );
 
-    //   setChanells(chanell);
-    //   ConfigStore.homeLoadingComplated();
-    // });
+  useEffect(() => {
     Db.ref('/chanells')
       .once('value')
       .then(snapshot => {
@@ -49,16 +55,6 @@ const Home = ({ThemeStore, ConfigStore}) => {
         setLoading(false);
       });
   }, []);
-
-  // const renderItem = ({item}) => {
-  //   return (
-  //     <TouchableOpacity
-  //       style={style.ItemContainer}
-  //       onPress={() => openStream(item)}>
-  //       <Text style={style.item}>{item.name}</Text>
-  //     </TouchableOpacity>
-  //   );
-  // };
 
   const style = StyleSheet.create({
     content: {
@@ -88,6 +84,16 @@ const Home = ({ThemeStore, ConfigStore}) => {
         </View>
       ) : (
         <View style={style.content}>
+          <BannerAd
+            size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
+            unitId="ca-app-pub-7806664132415144/7967121981"
+            onAdLoaded={() => {
+              console.log('Advert loaded');
+            }}
+            onAdFailedToLoad={error => {
+              console.error('Advert failed to load: ', error);
+            }}
+          />
           <ScrollView
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}>
@@ -95,7 +101,7 @@ const Home = ({ThemeStore, ConfigStore}) => {
               <View>
                 <View style={style.section}>
                   <View style={style.section_content}>
-                    <FlatList data={chanells} renderItem={renderChanells} />
+                    {<FlatList data={chanells} renderItem={renderChanells} />}
                   </View>
                 </View>
               </View>
@@ -108,6 +114,7 @@ const Home = ({ThemeStore, ConfigStore}) => {
 };
 
 export default inject(
+  'AdStore',
   'ConfigStore',
   'PlayerStore',
   'ThemeStore',

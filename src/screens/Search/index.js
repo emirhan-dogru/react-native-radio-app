@@ -18,8 +18,12 @@ import SearchedRenderItem from '../../components/search/SearchedRenderItem';
 import {convertFirstLetterToUpperCase} from '../../helpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useTranslation} from 'react-i18next';
+import {useFocusEffect} from '@react-navigation/native';
+import RewardAds from '../../components/shared/RewardAds';
 
-const Index = ({PlayerStore, ThemeStore}) => {
+const reward_id = 'ca-app-pub-7806664132415144/9166283898';
+
+const Index = ({PlayerStore, ThemeStore, AdStore}) => {
   const theme = ThemeStore.currentMode;
   const {t, i18n} = useTranslation();
   const [searchedData, setSearchedData] = useState([]);
@@ -27,6 +31,18 @@ const Index = ({PlayerStore, ThemeStore}) => {
   const [searchInput, setSearchInput] = useState('');
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      return () => {
+        AdStore.decrementCounter();
+        if (AdStore.adCounter < 1) {
+          RewardAds(reward_id);
+          AdStore.resetCounter();
+        }
+      };
+    }, []),
+  );
 
   useEffect(() => {
     Db.ref('/categories').on('value', snapshot => {
@@ -331,4 +347,4 @@ const Index = ({PlayerStore, ThemeStore}) => {
   );
 };
 
-export default inject('PlayerStore', 'ThemeStore')(observer(Index));
+export default inject('PlayerStore', 'ThemeStore', 'AdStore')(observer(Index));

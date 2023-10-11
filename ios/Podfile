@@ -3,7 +3,7 @@ require_relative '../node_modules/@react-native-community/cli-platform-ios/nativ
 
 platform :ios, '11.0'
 
-target 'RadioApp' do
+target 'RadioFm' do
   config = use_native_modules!
 
   use_react_native!(
@@ -12,7 +12,7 @@ target 'RadioApp' do
     :hermes_enabled => false
   )
 
-  target 'RadioAppTests' do
+  target 'RadioFmTests' do
     inherit! :complete
     # Pods for testing
   end

@@ -16,13 +16,28 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import {convertFirstLetterToUpperCase} from '../../helpers';
 import {useFocusEffect} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
+import RewardAds from '../../components/shared/RewardAds';
 
-const Index = ({ConfigStore, PlayerStore, ThemeStore}) => {
+const reward_id = 'ca-app-pub-7806664132415144/6138216758';
+
+const Index = ({ConfigStore, PlayerStore, ThemeStore, AdStore}) => {
   const [chanells, setChanells] = useState([]);
   const [categories, setCategories] = useState([]);
   const [favoriteChanells, setFavoriteChanells] = useState([]);
   const {t, i18n} = useTranslation();
   const theme = ThemeStore.currentMode;
+
+  useFocusEffect(
+    React.useCallback(() => {
+      return () => {
+        AdStore.decrementCounter();
+        if (AdStore.adCounter < 1) {
+          RewardAds(reward_id);
+          AdStore.resetCounter();
+        }
+      };
+    }, []),
+  );
 
   useEffect(() => {
     Db.ref('/categories').on('value', snapshot => {
@@ -252,6 +267,7 @@ const Index = ({ConfigStore, PlayerStore, ThemeStore}) => {
 };
 
 export default inject(
+  'AdStore',
   'ConfigStore',
   'PlayerStore',
   'ThemeStore',

@@ -14,8 +14,11 @@ import {firebase} from '@react-native-firebase/database';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
 import {observer, inject} from 'mobx-react';
+import RewardAds from '../shared/RewardAds';
 
-const Header = ({ThemeStore}) => {
+const reward_id = 'ca-app-pub-7806664132415144/1961785139';
+
+const Header = ({ThemeStore, AdStore}) => {
   const {currentMode} = ThemeStore;
   const [visiable, setVisiable] = useState(false);
   const navigation = useNavigation();
@@ -50,6 +53,24 @@ const Header = ({ThemeStore}) => {
     auth()
       .signOut()
       .then(() => console.log('User signed out!'));
+  };
+
+  const navigateSearchIndex = async () => {
+    AdStore.decrementCounter();
+    if (AdStore.adCounter < 1) {
+      await RewardAds(reward_id);
+      AdStore.resetCounter();
+    }
+    navigation.navigate('SearchIndex');
+  };
+
+  const navigateSettingIndex = async () => {
+    AdStore.decrementCounter();
+    if (AdStore.adCounter < 1) {
+      await RewardAds(reward_id);
+      AdStore.resetCounter();
+    }
+    navigation.navigate('SettingIndex');
   };
 
   const style = StyleSheet.create({
@@ -155,12 +176,12 @@ const Header = ({ThemeStore}) => {
           </TouchableOpacity> */}
           <TouchableOpacity
             style={style.header_btn}
-            onPress={() => navigation.navigate('SearchIndex')}>
+            onPress={navigateSearchIndex}>
             <Icon name="search" size={15} color="#fff" />
           </TouchableOpacity>
           <TouchableOpacity
             style={style.header_btn}
-            onPress={() => navigation.navigate('SettingIndex')}>
+            onPress={navigateSettingIndex}>
             <Icon name="cog" size={15} color="#fff" />
           </TouchableOpacity>
         </View>
@@ -252,4 +273,4 @@ const Header = ({ThemeStore}) => {
   );
 };
 
-export default inject('ThemeStore')(observer(Header));
+export default inject('ThemeStore', 'AdStore')(observer(Header));
