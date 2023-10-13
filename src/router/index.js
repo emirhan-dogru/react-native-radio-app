@@ -164,10 +164,28 @@ const BottomNavigator = () => {
 //   );
 // };
 
+import Loader from '../components/shared/Loading';
+// export const LoaderStack = () => {
+//   return (
+//     <Stack.Navigator initalRouteName={'Loader'}>
+//       <Stack.Screen
+//         name="Loader"
+//         component={Loader}
+//         options={HomeStackOptions}
+//       />
+//     </Stack.Navigator>
+//   );
+// };
+
 const AppNavigationContainer = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator>
+        <Stack.Screen
+          name="Loader"
+          component={Loader}
+          options={{headerShown: false}}
+        />
         <Stack.Screen
           name="Home"
           component={BottomNavigator}

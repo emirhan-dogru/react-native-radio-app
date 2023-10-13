@@ -94,7 +94,8 @@ const Index = ({ThemeStore}) => {
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
     },
     bottomContent: {
-      marginBottom: 150,
+      paddingBottom: 150,
+      backgroundColor: theme === 'light' ? '#fff' : '#111B21',
     },
   });
 
@@ -136,7 +137,7 @@ const Index = ({ThemeStore}) => {
         <Header />
         {loading ? (
           <View style={style.loading}>
-            <ActivityIndicator size="large" />
+            <ActivityIndicator size={50} color={'#FF8F00'} />
           </View>
         ) : (
           <View style={style.container}>
@@ -252,10 +253,12 @@ const Index = ({ThemeStore}) => {
           </View>
         )}
       </View>
+
       <ChangeColorModal
         isOpen={isVisiableChangeColorModal}
         closeModal={() => setVisiableChangeColorModal(false)}
       />
+
       <ChangeLanguageModal
         isOpen={isVisiableChangeLanguageModal}
         closeModal={() => setVisiableChangeLanguageModal(false)}

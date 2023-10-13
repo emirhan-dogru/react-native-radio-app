@@ -20,7 +20,7 @@ import RewardAds from '../../components/shared/RewardAds';
 
 const reward_id = 'ca-app-pub-7806664132415144/2937338345';
 
-const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
+const Index = ({DataStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
   const theme = ThemeStore.currentMode;
   const {t, i18n} = useTranslation();
   const [data, setData] = useState([]);
@@ -51,7 +51,6 @@ const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
         setCategory(data);
       })
       .then(() => {
-        ConfigStore.filterLoadingComplated();
         setLoading(false);
       });
   }, []);
@@ -226,7 +225,7 @@ const Index = ({ConfigStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
 
 export default inject(
   'AdStore',
-  'ConfigStore',
+  'DataStore',
   'PlayerStore',
   'ThemeStore',
 )(observer(Index));

@@ -1,9 +1,12 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, StyleSheet, Text, ActivityIndicator} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {observer, inject} from 'mobx-react';
+import {useNavigation} from '@react-navigation/native';
+import Db from '../../config/Db';
+import VersionNumber from 'react-native-version-number';
 
-const Loading = ({ThemeStore}) => {
+const Loading = ({ThemeStore, DataStore, LanguageStore}) => {
   const {currentMode} = ThemeStore;
   const style = StyleSheet.create({
     content: {
@@ -19,7 +22,7 @@ const Loading = ({ThemeStore}) => {
     logo_title: {
       fontSize: 45,
       fontWeight: '900',
-      color: currentMode === 'light' ? '#fff' : '#222E35',
+      color: '#fff',
     },
     loading_content: {
       flex: 10,
@@ -34,10 +37,29 @@ const Loading = ({ThemeStore}) => {
       paddingBottom: 10,
     },
     version_text: {
-      color: currentMode === 'light' ? '#fff' : '#222E35',
+      color: currentMode === 'light' ? '#fff' : '#8696a0',
       fontSize: 15,
     },
   });
+
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    LanguageStore.Bootstraper();
+    Db.ref('/app/version').on('value', snapshot => {
+      const updatedVersion = snapshot.val().updatedVersion;
+
+      if (updatedVersion > VersionNumber.buildVersion) {
+        DataStore.newVersion = true;
+        DataStore.currentVersion = snapshot.val().currentVersion;
+        DataStore.googlePlayUrl = snapshot.val().googlePlayUrl;
+      }
+    });
+
+    setTimeout(() => {
+      navigation.navigate('Home');
+    }, 4000);
+  }, []);
 
   return (
     <>
@@ -48,10 +70,14 @@ const Loading = ({ThemeStore}) => {
 
         <View style={style.loading_content}>
           <View style={style.indicator_content}>
-            <ActivityIndicator animating={true} color={'#fff'} size={50} />
+            <ActivityIndicator
+              animating={true}
+              color={currentMode === 'light' ? '#fff' : '#FF8F00'}
+              size={50}
+            />
           </View>
           <View style={style.version_content}>
-            <Text style={style.version_text}>0.0.1</Text>
+            <Text style={style.version_text}>{VersionNumber.appVersion}</Text>
           </View>
         </View>
       </View>
@@ -59,4 +85,8 @@ const Loading = ({ThemeStore}) => {
   );
 };
 
-export default inject('ThemeStore')(observer(Loading));
+export default inject(
+  'ThemeStore',
+  'DataStore',
+  'LanguageStore',
+)(observer(Loading));

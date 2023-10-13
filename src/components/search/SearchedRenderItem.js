@@ -113,19 +113,23 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore}) => {
     setrecentSearches(recentSearched);
   };
 
-  const likeOrDislike = item => {
+  const likeOrDislike = async item => {
+    console.log(item);
     const index = favoriteChanells.findIndex(channel => channel.id === item.id);
+    let updatedFavorites = [];
+    const value = await AsyncStorage.getItem('favorite-chanell');
 
+    const favoriteChanell = JSON.parse(value) || [];
+    const favorites = favoriteChanell;
     if (index !== -1) {
-      const updatedFavorites = [...favoriteChanells];
+      updatedFavorites = [...favorites];
       updatedFavorites.splice(index, 1);
-      setFavoriteChanells(updatedFavorites);
-      saveFavoriteStorage(updatedFavorites);
     } else {
-      const updatedFavorites = [...favoriteChanells, item];
-      setFavoriteChanells(updatedFavorites);
-      saveFavoriteStorage(updatedFavorites);
+      updatedFavorites = [...favorites, item];
     }
+
+    saveFavoriteStorage(updatedFavorites);
+    setFavoriteChanells(updatedFavorites);
   };
 
   const saveFavoriteStorage = async value => {

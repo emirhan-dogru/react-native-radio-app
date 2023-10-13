@@ -1,6 +1,12 @@
 {
   "networkEtitle": "Hata Kodu : -105",
   "networkEDescription": "Sunucuya bağlanılamıyor , sunucu çevrimdışı veya internete bağlı değilsiniz.",
+  "updateModal": {
+    "title": "Yeni Sürüm Güncellemesi:",
+    "description": "Merhaba, Mobil uygulamamız için yeni bir güncelleme mevcut. Lütfen güncellemeyi indirip en iyi kullanıcı deneyimini yaşayın. Teşekkürler!",
+    "company": "Nova Software LLC. Ekibi",
+    "updateBtn": "GÜNCELLE"
+  },
   "filter": {
     "searchLabel": "Ara",
     "searchBtnText": "Radyo arayın?",

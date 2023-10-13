@@ -16,14 +16,16 @@ import RadioList from '../../components/radioList';
 import {useFocusEffect} from '@react-navigation/native';
 import RewardAds from '../../components/shared/RewardAds';
 import {BannerAd, BannerAdSize} from 'react-native-google-mobile-ads';
+import UpdateModal from '../../components/shared/updateModal';
 
 const reward_id = 'ca-app-pub-7806664132415144/8787009941';
 
-const Home = ({ThemeStore, ConfigStore, AdStore}) => {
+const Home = ({ThemeStore, DataStore, AdStore}) => {
   const theme = ThemeStore.currentMode;
 
   const [chanells, setChanells] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [newVersion, setNewVersion] = useState(false);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -51,9 +53,11 @@ const Home = ({ThemeStore, ConfigStore, AdStore}) => {
         setChanells(chanell);
       })
       .then(() => {
-        ConfigStore.homeLoadingComplated();
         setLoading(false);
       });
+    if (DataStore.newVersion) {
+      setNewVersion(true);
+    }
   }, []);
 
   const style = StyleSheet.create({
@@ -107,6 +111,10 @@ const Home = ({ThemeStore, ConfigStore, AdStore}) => {
               </View>
             </View>
           </ScrollView>
+          <UpdateModal
+            isOpen={newVersion}
+            closeModal={() => setVisiablePrivacyModal(false)}
+          />
         </View>
       )}
     </>
@@ -115,7 +123,7 @@ const Home = ({ThemeStore, ConfigStore, AdStore}) => {
 
 export default inject(
   'AdStore',
-  'ConfigStore',
+  'DataStore',
   'PlayerStore',
   'ThemeStore',
 )(observer(Home));

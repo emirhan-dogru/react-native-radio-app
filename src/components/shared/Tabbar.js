@@ -9,6 +9,7 @@ import {
 import Header from './Header';
 import {currentLanguage} from '../../helpers';
 import {observer, inject} from 'mobx-react';
+import {useTranslation} from 'react-i18next';
 const {width} = Dimensions.get('window');
 const tab_item_width = width * 0.34;
 
@@ -42,18 +43,16 @@ const TabBarIndicator = ({state, style}) => {
   );
 };
 
-const TabBar = ({state, descriptors, navigation, position, ThemeStore}) => {
-  const [language, setLanguage] = useState('tr');
+const TabBar = ({
+  state,
+  descriptors,
+  navigation,
+  position,
+  ThemeStore,
+  LanguageStore,
+}) => {
+  const {i18n} = useTranslation();
   const {currentMode} = ThemeStore;
-  useEffect(() => {
-    currentLanguage()
-      .then(language => {
-        setLanguage(language);
-      })
-      .catch(error => {
-        console.error('Dil alınırken bir hata oluştu:', error);
-      });
-  }, []);
 
   const style = StyleSheet.create({
     btn: {
@@ -119,17 +118,17 @@ const TabBar = ({state, descriptors, navigation, position, ThemeStore}) => {
           let currentName = '';
 
           if (route.name === 'HomeIndex') {
-            language === 'tr'
+            i18n.language === 'tr'
               ? (currentName = 'Ana sayfa')
               : (currentName = 'Homepage');
           }
           if (route.name === 'Search') {
-            language === 'tr'
+            i18n.language === 'tr'
               ? (currentName = 'Ara')
               : (currentName = 'Search');
           }
           if (route.name === 'Favorite') {
-            language === 'tr'
+            i18n.language === 'tr'
               ? (currentName = 'Favoriler')
               : (currentName = 'Favorites');
           }
@@ -154,4 +153,4 @@ const TabBar = ({state, descriptors, navigation, position, ThemeStore}) => {
   );
 };
 
-export default inject('ThemeStore')(observer(TabBar));
+export default inject('ThemeStore', 'LanguageStore')(observer(TabBar));

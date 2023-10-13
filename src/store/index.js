@@ -1,12 +1,12 @@
 import PlayerStore from './PlayerStore';
 import LanguageStore from './LanguageStore';
 import ThemeStore from './ThemeStore';
-import ConfigStore from './ConfigStore';
+import DataStore from './DataStore';
 import AdStore from './AdStore';
 
 export default {
   AdStore,
-  ConfigStore,
+  DataStore,
   PlayerStore,
   LanguageStore,
   ThemeStore,

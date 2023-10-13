@@ -1,6 +1,12 @@
 {
   "networkEtitle": "Error Code: -105",
   "networkEDescription": "Cannot connect to the server, the server is offline or you are not connected to the internet.",
+  "updateModal": {
+    "title": "New Version Available:",
+    "description": "Hello, there is a new update available for our mobile application. Please download the update to have the best user experience. Thank you!",
+    "company": "Nova Software LLC. Team",
+    "updateBtn": "UPDATE"
+  },
   "filter": {
     "searchLabel": "Search",
     "searchBtnText": "Search for radio?",

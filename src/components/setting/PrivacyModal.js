@@ -14,8 +14,7 @@ import {useTranslation} from 'react-i18next';
 import {observer, inject} from 'mobx-react';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import Db from '../../config/Db';
-
-import * as RNLocalize from 'react-native-localize';
+import {WebView} from 'react-native-webview';
 
 const TermsModal = ({isOpen, closeModal, ThemeStore}) => {
   const {currentMode} = ThemeStore;
@@ -111,6 +110,13 @@ const TermsModal = ({isOpen, closeModal, ThemeStore}) => {
             </TouchableOpacity>
           </View>
 
+          <WebView
+            source={{
+              uri: `https://testapi.tracya.com.tr/privacy/${i18n.language}/`,
+            }}
+            style={{flex: 1}}
+          />
+
           {loading ? (
             <View style={styles.loading}>
               <ActivityIndicator size="large" />
@@ -120,7 +126,18 @@ const TermsModal = ({isOpen, closeModal, ThemeStore}) => {
               <ScrollView
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}>
-                <Text style={styles.text}>{data[i18n.language]}</Text>
+                <WebView
+                  source={{
+                    uri: 'https://google.com/',
+                  }}
+                  style={{flex: 1}}
+                  injectedJavaScript={`
+                  var style = document.createElement('style');
+                  style.textContent = 'body { font-size: 150%; }';
+                  document.head.appendChild(style);
+                `}
+                  javaScriptEnabled={true}
+                />
               </ScrollView>
             </View>
           )}

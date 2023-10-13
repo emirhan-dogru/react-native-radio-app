@@ -40,7 +40,9 @@
     "react-native-screens": "^3.25.0",
     "react-native-tab-view": "^3.5.2",
     "react-native-vector-icons": "^10.0.0",
+    "react-native-version-number": "^0.3.6",
     "react-native-video": "^5.2.1",
+    "react-native-webview": "^13.6.2",
     "yup": "^1.2.0"
   },
   "devDependencies": {

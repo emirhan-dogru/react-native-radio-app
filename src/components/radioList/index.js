@@ -68,17 +68,7 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
 
   useFocusEffect(
     React.useCallback(() => {
-      // Ekran odaklandığında çalışacak kodları buraya ekleyin
-      //  console.log('Ekran odaklandı');
       getFavoriteStorage();
-
-      // Ekranın odaklanma olayını dinlemek istediğiniz kodu buraya ekleyebilirsiniz.
-
-      return () => {
-        // Bu bileşen ekran üzerinden kaybolduğunda çalışacak kodları buraya ekleyin
-        //     console.log('Ekran kayboldu');
-        // Ekranın kaybolma olayını dinlemek istediğiniz kodu buraya ekleyebilirsiniz.
-      };
     }, []),
   );
 
@@ -94,19 +84,23 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
     PlayerStore.savePlayer({item});
   };
 
-  const likeOrDislike = item => {
+  const likeOrDislike = async item => {
+    console.log(item);
     const index = favoriteChanells.findIndex(channel => channel.id === item.id);
+    let updatedFavorites = [];
+    const value = await AsyncStorage.getItem('favorite-chanell');
 
+    const favoriteChanell = JSON.parse(value) || [];
+    const favorites = favoriteChanell;
     if (index !== -1) {
-      const updatedFavorites = [...favoriteChanells];
+      updatedFavorites = [...favorites];
       updatedFavorites.splice(index, 1);
-      setFavoriteChanells(updatedFavorites);
-      saveFavoriteStorage(updatedFavorites);
     } else {
-      const updatedFavorites = [...favoriteChanells, item];
-      setFavoriteChanells(updatedFavorites);
-      saveFavoriteStorage(updatedFavorites);
+      updatedFavorites = [...favorites, item];
     }
+
+    saveFavoriteStorage(updatedFavorites);
+    setFavoriteChanells(updatedFavorites);
   };
 
   const saveFavoriteStorage = async value => {
@@ -115,7 +109,7 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
       await AsyncStorage.setItem('favorite-chanell', jsonValue);
     } catch (e) {
       // saving error
-      // console.log(e.message);
+      console.log(e.message);
     }
   };
   let categoryData = {
@@ -134,7 +128,6 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
       );
   }
   const data = {...item, ...categoryData};
-  // console.log(data);
   const index = favoriteChanells.findIndex(channel => channel.id === item.id);
 
   return (
@@ -155,7 +148,7 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
           <Text style={style.description_subtitle}>
             <Text>
               {convertFirstLetterToUpperCase(data.categoryName)} ⋅
-              {data.country.toUpperCase()}
+              {item.country.toUpperCase()}
             </Text>
           </Text>
         </View>
