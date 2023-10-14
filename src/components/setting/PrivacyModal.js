@@ -110,13 +110,6 @@ const TermsModal = ({isOpen, closeModal, ThemeStore}) => {
             </TouchableOpacity>
           </View>
 
-          <WebView
-            source={{
-              uri: `https://testapi.tracya.com.tr/privacy/${i18n.language}/`,
-            }}
-            style={{flex: 1}}
-          />
-
           {loading ? (
             <View style={styles.loading}>
               <ActivityIndicator size="large" />
@@ -125,20 +118,7 @@ const TermsModal = ({isOpen, closeModal, ThemeStore}) => {
             <View style={styles.content}>
               <ScrollView
                 showsVerticalScrollIndicator={false}
-                showsHorizontalScrollIndicator={false}>
-                <WebView
-                  source={{
-                    uri: 'https://google.com/',
-                  }}
-                  style={{flex: 1}}
-                  injectedJavaScript={`
-                  var style = document.createElement('style');
-                  style.textContent = 'body { font-size: 150%; }';
-                  document.head.appendChild(style);
-                `}
-                  javaScriptEnabled={true}
-                />
-              </ScrollView>
+                showsHorizontalScrollIndicator={false}></ScrollView>
             </View>
           )}
         </View>

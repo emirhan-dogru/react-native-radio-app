@@ -1,18 +1,26 @@
-import * as React from 'react';
-import {View, StyleSheet, Text} from 'react-native';
+import React, {useEffect} from 'react';
+import {View, StyleSheet, Text, ActivityIndicator} from 'react-native';
 import {observer, inject} from 'mobx-react';
 import {useTranslation} from 'react-i18next';
 
-const NetworkError = ({ThemeStore}) => {
+const NetworkError = ({ThemeStore, LanguageStore}) => {
   const {currentMode} = ThemeStore;
-  const {t} = useTranslation();
+  const {t, i18n} = useTranslation();
+
+  useEffect(() => {
+    LanguageStore.Bootstraper();
+  }, []);
 
   const style = StyleSheet.create({
+    content: {
+      flex: 1,
+      backgroundColor: currentMode === 'light' ? '#FF8F00' : '#222E35',
+      flexDirection: 'column',
+    },
     container: {
       flex: 1,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: currentMode === 'light' ? '#FF8F00' : '#222E35',
     },
     eTitle: {
       fontSize: 25,
@@ -30,11 +38,28 @@ const NetworkError = ({ThemeStore}) => {
   });
 
   return (
-    <View style={style.container}>
-      <Text style={style.eTitle}>{t('networkEtitle')}</Text>
-      <Text style={style.eDescription}>{t('networkEDescription')}</Text>
-    </View>
+    <>
+      <View style={style.content}>
+        <View style={style.container}>
+          <Text style={style.eTitle}>{t('networkEtitle')}</Text>
+          <Text style={style.eDescription}>{t('networkEDescription')}</Text>
+        </View>
+
+        <View style={style.loading_content}>
+          <View style={style.indicator_content}>
+            <ActivityIndicator
+              animating={true}
+              color={currentMode === 'light' ? '#fff' : '#FF8F00'}
+              size={50}
+            />
+          </View>
+          <View style={style.version_content}>
+            <Text style={style.version_text}></Text>
+          </View>
+        </View>
+      </View>
+    </>
   );
 };
 
-export default inject('ThemeStore')(observer(NetworkError));
+export default inject('ThemeStore', 'LanguageStore')(observer(NetworkError));

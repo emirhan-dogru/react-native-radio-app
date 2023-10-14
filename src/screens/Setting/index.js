@@ -10,13 +10,11 @@ import {
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
 import Header from '../../components/setting/Header';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import ChangeColorModal from '../../components/setting/ChangeColorModal';
 import ChangeLanguageModal from '../../components/setting/ChangeLanguageModal';
 import {useTranslation} from 'react-i18next';
-import TermsModal from '../../components/setting/TermsModal';
 import Db from '../../config/Db';
-import PrivacyModal from '../../components/setting/PrivacyModal';
+import VersionNumber from 'react-native-version-number';
 
 const Index = ({ThemeStore}) => {
   const {t, i18n} = useTranslation();
@@ -24,12 +22,12 @@ const Index = ({ThemeStore}) => {
     useState(false);
   const [isVisiableChangeLanguageModal, setVisiableChangeLanguageModal] =
     useState(false);
-  const [isVisiableTermsModal, setVisiableTermsModal] = useState(false);
+  // const [isVisiableTermsModal, setVisiableTermsModal] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState('');
   const theme = ThemeStore.currentMode;
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [isVisiablePrivacyModal, setVisiablePrivacyModal] = useState(false);
+  // const [isVisiablePrivacyModal, setVisiablePrivacyModal] = useState(false);
 
   const setLanguage = data => {
     setCurrentLanguage(data);
@@ -131,6 +129,16 @@ const Index = ({ThemeStore}) => {
       });
   };
 
+  const openTerms = () => {
+    const PrivacyWebURL = `https://testapi.tracya.com.tr/terms/${i18n.language}/`;
+    Linking.openURL(PrivacyWebURL);
+  };
+
+  const openPrivacy = () => {
+    const PrivacyWebURL = `https://testapi.tracya.com.tr/privacy/${i18n.language}/`;
+    Linking.openURL(PrivacyWebURL);
+  };
+
   return (
     <>
       <View style={style.content}>
@@ -209,7 +217,7 @@ const Index = ({ThemeStore}) => {
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={style.setting_content_item}
-                      onPress={() => setVisiableTermsModal(true)}>
+                      onPress={openTerms}>
                       <Text style={style.setting_content_title}>
                         {t('setting.contact.termsTitle')}
                       </Text>
@@ -219,7 +227,7 @@ const Index = ({ThemeStore}) => {
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={style.setting_content_item}
-                      onPress={() => setVisiablePrivacyModal(true)}>
+                      onPress={openPrivacy}>
                       <Text style={style.setting_content_title}>
                         {t('setting.contact.privacyTitle')}
                       </Text>
@@ -243,6 +251,7 @@ const Index = ({ThemeStore}) => {
                         {t('setting.app.versionTitle')}
                       </Text>
                       <Text style={style.setting_content_description}>
+                        {VersionNumber.appVersion} -{' '}
                         {t('setting.app.versionDescription')}
                       </Text>
                     </TouchableOpacity>
@@ -264,14 +273,14 @@ const Index = ({ThemeStore}) => {
         closeModal={() => setVisiableChangeLanguageModal(false)}
         setLanguage={setLanguage}
       />
-      <TermsModal
+      {/* <TermsModal
         isOpen={isVisiableTermsModal}
         closeModal={() => setVisiableTermsModal(false)}
       />
       <PrivacyModal
         isOpen={isVisiablePrivacyModal}
         closeModal={() => setVisiablePrivacyModal(false)}
-      />
+      /> */}
     </>
   );
 };
