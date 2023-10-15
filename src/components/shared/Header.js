@@ -82,6 +82,7 @@ const Header = ({ThemeStore, AdStore}) => {
       paddingTop: 20,
       paddingHorizontal: 15,
       paddingBottom: 20,
+
       backgroundColor: currentMode === 'light' ? '#FF8F00' : '#222E35',
     },
     right: {
@@ -91,7 +92,7 @@ const Header = ({ThemeStore, AdStore}) => {
     name: {
       color: 'white',
       fontWeight: '900',
-      fontSize: 20,
+      fontSize: 22,
     },
     logout_btn: {
       marginLeft: 10,
@@ -103,6 +104,8 @@ const Header = ({ThemeStore, AdStore}) => {
     },
     header_btn: {
       marginLeft: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
     },
 
     inputContainer: {
@@ -177,12 +180,12 @@ const Header = ({ThemeStore, AdStore}) => {
           <TouchableOpacity
             style={style.header_btn}
             onPress={navigateSearchIndex}>
-            <Icon name="search" size={15} color="#fff" />
+            <Icon name="search" size={19} color="#fff" />
           </TouchableOpacity>
           <TouchableOpacity
             style={style.header_btn}
             onPress={navigateSettingIndex}>
-            <Icon name="cog" size={15} color="#fff" />
+            <Icon name="cog" size={19} color="#fff" />
           </TouchableOpacity>
         </View>
       </View>

@@ -1,5 +1,6 @@
-import {observable, action, makeAutoObservable, autorun} from 'mobx';
+import {observable, action, makeAutoObservable} from 'mobx';
 import Db from '../config/Db';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 class DataStore {
   chanells = [];
@@ -54,6 +55,48 @@ class DataStore {
       return false;
     }
   }
+
+  getFavoriteStorage = async () => {
+    const value = await AsyncStorage.getItem('favorite-chanell');
+
+    const favoriteChanell = JSON.parse(value) || [];
+    this.favorite = favoriteChanell;
+    console.log(this.favorite);
+  };
+
+  likeOrDislike = async item => {
+    console.log(item);
+    const index = this.favorite.findIndex(channel => channel.id === item.id);
+    let updatedFavorites = [];
+    const value = await AsyncStorage.getItem('favorite-chanell');
+
+    const favoriteChanell = JSON.parse(value) || [];
+    const favorites = favoriteChanell;
+    if (index !== -1) {
+      updatedFavorites = [...favorites];
+      updatedFavorites.splice(index, 1);
+    } else {
+      updatedFavorites = [...favorites, item];
+    }
+
+    this.saveFavoriteStorage(updatedFavorites);
+    this.favorite = updatedFavorites;
+  };
+
+  saveFavoriteStorage = async value => {
+    try {
+      const jsonValue = JSON.stringify(value);
+      await AsyncStorage.setItem('favorite-chanell', jsonValue);
+    } catch (e) {
+      // saving error
+      console.log(e.message);
+    }
+  };
+  getFavorite() {
+    return this.favorite;
+  }
 }
 
-export default new DataStore();
+const dataStore = new DataStore();
+dataStore.getFavoriteStorage();
+export default dataStore;

@@ -32,9 +32,7 @@ const App = () => {
         ) : (
           <>
             <Router />
-            <View style={{backgroundColor: '#CFD8DC'}}>
-              <Player />
-            </View>
+            <Player />
           </>
         )}
       </Provider>

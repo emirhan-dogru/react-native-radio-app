@@ -3,12 +3,12 @@ import {View, StyleSheet, Text, ActivityIndicator} from 'react-native';
 import {observer, inject} from 'mobx-react';
 import {useTranslation} from 'react-i18next';
 
-const NetworkError = ({ThemeStore, LanguageStore}) => {
+const NetworkError = ({ThemeStore, PlayerStore}) => {
   const {currentMode} = ThemeStore;
   const {t, i18n} = useTranslation();
 
   useEffect(() => {
-    LanguageStore.Bootstraper();
+    PlayerStore.closePlayer();
   }, []);
 
   const style = StyleSheet.create({
@@ -62,4 +62,4 @@ const NetworkError = ({ThemeStore, LanguageStore}) => {
   );
 };
 
-export default inject('ThemeStore', 'LanguageStore')(observer(NetworkError));
+export default inject('ThemeStore', 'PlayerStore')(observer(NetworkError));

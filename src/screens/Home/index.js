@@ -17,6 +17,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import RewardAds from '../../components/shared/RewardAds';
 import {BannerAd, BannerAdSize} from 'react-native-google-mobile-ads';
 import UpdateModal from '../../components/shared/updateModal';
+import StarterAds from '../../components/shared/InterstitialAds';
 
 const reward_id = 'ca-app-pub-7806664132415144/8787009941';
 
@@ -58,7 +59,19 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
     if (DataStore.newVersion) {
       setNewVersion(true);
     }
+    StartAds('ca-app-pub-7806664132415144/3199016628');
   }, []);
+
+  const StartAds = reward_id => {
+    // Örneğin 1 ile 100 arasında bir rastgele tamsayı almak için:
+    const min = 0;
+    const max = 1;
+    const random = Math.floor(Math.random() * (max - min + 1)) + min;
+
+    if (random === 0) {
+      StarterAds(reward_id);
+    }
+  };
 
   const style = StyleSheet.create({
     content: {
@@ -98,6 +111,7 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
               console.error('Advert failed to load: ', error);
             }}
           />
+
           <ScrollView
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}>

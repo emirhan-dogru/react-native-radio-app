@@ -2,6 +2,7 @@ import {makeObservable, observable, action} from 'mobx';
 
 class AdStore {
   adCounter = 10;
+  radioCounter = 10;
 
   constructor() {
     makeObservable(this, {
@@ -13,11 +14,18 @@ class AdStore {
 
   decrementCounter() {
     this.adCounter -= 1;
-    console.log(this.adCounter);
   }
 
   resetCounter() {
     this.adCounter = 10;
+  }
+
+  decrementRadioCounter() {
+    this.radioCounter -= 1;
+  }
+
+  resetRadioCounter() {
+    this.radioCounter = 10;
   }
 }
 

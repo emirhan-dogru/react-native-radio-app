@@ -66,6 +66,7 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
   };
 
   const searchRadio = data => {
+    const searchData = data.toLowerCase();
     Db.ref('/chanells')
       .once('value')
       .then(snapshot => {
@@ -74,7 +75,10 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
           channelSnapshot.forEach(item => {
             const channelData = item.val();
             const channelKey = item.key;
-            if (channelData.title && channelData.title.includes(data)) {
+            if (
+              channelData.title &&
+              channelData.title.toLowerCase().includes(searchData)
+            ) {
               result.push({...channelData, id: channelKey});
             }
           });

@@ -26,7 +26,6 @@ const Index = ({ThemeStore}) => {
   const [currentLanguage, setCurrentLanguage] = useState('');
   const theme = ThemeStore.currentMode;
   const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
   // const [isVisiablePrivacyModal, setVisiablePrivacyModal] = useState(false);
 
   const setLanguage = data => {
@@ -38,10 +37,6 @@ const Index = ({ThemeStore}) => {
       const data = snapshot.val();
       setData(data);
     });
-
-    setTimeout(() => {
-      setLoading(false);
-    }, 1000);
   }, []);
 
   const style = StyleSheet.create({
@@ -143,124 +138,118 @@ const Index = ({ThemeStore}) => {
     <>
       <View style={style.content}>
         <Header />
-        {loading ? (
-          <View style={style.loading}>
-            <ActivityIndicator size={50} color={'#FF8F00'} />
-          </View>
-        ) : (
-          <View style={style.container}>
-            <ScrollView
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}>
-              <View>
-                <View style={style.setting_container}>
-                  <View style={style.setting_content_seperator}>
-                    <View style={style.setting_content_header}>
-                      <Text style={style.setting_content_header_title}>
-                        {t('setting.title')}
-                      </Text>
-                    </View>
-                  </View>
-                  <View style={style.setting_content_center}>
-                    <TouchableOpacity
-                      style={style.setting_content_item}
-                      onPress={() => setVisiableChangeColorModal(true)}>
-                      <Text style={style.setting_content_title}>
-                        {t('setting.darkModeBtn')}
-                      </Text>
-                      <Text style={style.setting_content_description}>
-                        {theme === 'light'
-                          ? t('setting.darkModeBtnDescription.descriptionLight')
-                          : t('setting.darkModeBtnDescription.descriptionDark')}
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={style.setting_content_item}
-                      onPress={() => setVisiableChangeLanguageModal(true)}>
-                      <Text style={style.setting_content_title}>
-                        {t('setting.languageModeBtn')}
-                      </Text>
-                      <Text style={style.setting_content_description}>
-                        {currentLanguage === 'default'
-                          ? t('setting.languageModeBtnDescription.default')
-                          : t('setting.languageModeBtnDescription.title')}
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
-                <View style={style.contact_container}>
+        <View style={style.container}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}>
+            <View>
+              <View style={style.setting_container}>
+                <View style={style.setting_content_seperator}>
                   <View style={style.setting_content_header}>
                     <Text style={style.setting_content_header_title}>
-                      {t('setting.contact.title')}
+                      {t('setting.title')}
                     </Text>
-                  </View>
-                  <View style={style.setting_content_center}>
-                    <TouchableOpacity
-                      style={style.setting_content_item}
-                      onPress={sendEmail}>
-                      <Text style={style.setting_content_title}>
-                        {t('setting.contact.contactUsLabel')}
-                      </Text>
-                      <Text style={style.setting_content_description}>
-                        {t('setting.contact.contactUsDescription')}
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={style.setting_content_item}
-                      onPress={openInstagramProfile}>
-                      <Text style={style.setting_content_title}>
-                        {t('setting.contact.instagramTitle')}
-                      </Text>
-                      <Text style={style.setting_content_description}>
-                        {t('setting.contact.instagramDescription')}
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={style.setting_content_item}
-                      onPress={openTerms}>
-                      <Text style={style.setting_content_title}>
-                        {t('setting.contact.termsTitle')}
-                      </Text>
-                      <Text style={style.setting_content_description}>
-                        {t('setting.contact.termsDescription')}
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={style.setting_content_item}
-                      onPress={openPrivacy}>
-                      <Text style={style.setting_content_title}>
-                        {t('setting.contact.privacyTitle')}
-                      </Text>
-                      <Text style={style.setting_content_description}>
-                        {t('setting.contact.privacyDescription')}
-                      </Text>
-                    </TouchableOpacity>
                   </View>
                 </View>
-                <View style={[style.contact_container, style.bottomContent]}>
-                  <View style={style.setting_content_header}>
-                    <Text style={style.setting_content_header_title}>
-                      {t('setting.app.title')}
+                <View style={style.setting_content_center}>
+                  <TouchableOpacity
+                    style={style.setting_content_item}
+                    onPress={() => setVisiableChangeColorModal(true)}>
+                    <Text style={style.setting_content_title}>
+                      {t('setting.darkModeBtn')}
                     </Text>
-                  </View>
-                  <View style={style.setting_content_center}>
-                    <TouchableOpacity
-                      style={style.setting_content_item}
-                      onPress={() => setVisiableChangeColorModal(true)}>
-                      <Text style={style.setting_content_title}>
-                        {t('setting.app.versionTitle')}
-                      </Text>
-                      <Text style={style.setting_content_description}>
-                        {VersionNumber.appVersion} -{' '}
-                        {t('setting.app.versionDescription')}
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
+                    <Text style={style.setting_content_description}>
+                      {theme === 'light'
+                        ? t('setting.darkModeBtnDescription.descriptionLight')
+                        : t('setting.darkModeBtnDescription.descriptionDark')}
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={style.setting_content_item}
+                    onPress={() => setVisiableChangeLanguageModal(true)}>
+                    <Text style={style.setting_content_title}>
+                      {t('setting.languageModeBtn')}
+                    </Text>
+                    <Text style={style.setting_content_description}>
+                      {currentLanguage === 'default'
+                        ? t('setting.languageModeBtnDescription.default')
+                        : t('setting.languageModeBtnDescription.title')}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
               </View>
-            </ScrollView>
-          </View>
-        )}
+              <View style={style.contact_container}>
+                <View style={style.setting_content_header}>
+                  <Text style={style.setting_content_header_title}>
+                    {t('setting.contact.title')}
+                  </Text>
+                </View>
+                <View style={style.setting_content_center}>
+                  <TouchableOpacity
+                    style={style.setting_content_item}
+                    onPress={sendEmail}>
+                    <Text style={style.setting_content_title}>
+                      {t('setting.contact.contactUsLabel')}
+                    </Text>
+                    <Text style={style.setting_content_description}>
+                      {t('setting.contact.contactUsDescription')}
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={style.setting_content_item}
+                    onPress={openInstagramProfile}>
+                    <Text style={style.setting_content_title}>
+                      {t('setting.contact.instagramTitle')}
+                    </Text>
+                    <Text style={style.setting_content_description}>
+                      {t('setting.contact.instagramDescription')}
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={style.setting_content_item}
+                    onPress={openTerms}>
+                    <Text style={style.setting_content_title}>
+                      {t('setting.contact.termsTitle')}
+                    </Text>
+                    <Text style={style.setting_content_description}>
+                      {t('setting.contact.termsDescription')}
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={style.setting_content_item}
+                    onPress={openPrivacy}>
+                    <Text style={style.setting_content_title}>
+                      {t('setting.contact.privacyTitle')}
+                    </Text>
+                    <Text style={style.setting_content_description}>
+                      {t('setting.contact.privacyDescription')}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+              <View style={[style.contact_container, style.bottomContent]}>
+                <View style={style.setting_content_header}>
+                  <Text style={style.setting_content_header_title}>
+                    {t('setting.app.title')}
+                  </Text>
+                </View>
+                <View style={style.setting_content_center}>
+                  <TouchableOpacity
+                    style={style.setting_content_item}
+                    onPress={() => setVisiableChangeColorModal(true)}>
+                    <Text style={style.setting_content_title}>
+                      {t('setting.app.versionTitle')}
+                    </Text>
+                    <Text style={style.setting_content_description}>
+                      {VersionNumber.appVersion} -{' '}
+                      {t('setting.app.versionDescription')}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+          </ScrollView>
+        </View>
       </View>
 
       <ChangeColorModal

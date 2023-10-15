@@ -21,10 +21,11 @@ const ChangeColorModal = ({isOpen, closeModal, ThemeStore}) => {
     setActiveMode(currentMode);
   }, []);
 
-  useEffect(() => {
-    ThemeStore.updateTheme(activeMode);
+  const changeMode = mode => {
+    setActiveMode(mode);
+    ThemeStore.updateTheme(mode);
     closeModal();
-  }, [activeMode]);
+  };
 
   const styles = StyleSheet.create({
     modalContainer: {
@@ -78,7 +79,7 @@ const ChangeColorModal = ({isOpen, closeModal, ThemeStore}) => {
 
           <TouchableOpacity
             style={styles.modalRow}
-            onPress={() => setActiveMode('light')}>
+            onPress={() => changeMode('light')}>
             <RadioButton
               value="light"
               status={activeMode === 'light' ? 'checked' : 'unchecked'}
@@ -92,7 +93,7 @@ const ChangeColorModal = ({isOpen, closeModal, ThemeStore}) => {
 
           <TouchableOpacity
             style={styles.modalRow}
-            onPress={() => setActiveMode('dark')}>
+            onPress={() => changeMode('dark')}>
             <RadioButton
               value="dark"
               status={activeMode === 'dark' ? 'checked' : 'unchecked'}

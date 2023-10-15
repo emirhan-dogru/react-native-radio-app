@@ -11,7 +11,6 @@ import {
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
 import Db from '../../config/Db';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {convertFirstLetterToUpperCase} from '../../helpers';
 import {useFocusEffect} from '@react-navigation/native';
@@ -21,9 +20,7 @@ import RewardAds from '../../components/shared/RewardAds';
 const reward_id = 'ca-app-pub-7806664132415144/6138216758';
 
 const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
-  const [chanells, setChanells] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [favoriteChanells, setFavoriteChanells] = useState([]);
   const {t, i18n} = useTranslation();
   const theme = ThemeStore.currentMode;
 
@@ -49,52 +46,11 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
 
       setCategories(category);
     });
-    getFavoriteStorage();
   }, []);
-
-  useFocusEffect(
-    React.useCallback(() => {
-      getFavoriteStorage();
-    }, []),
-  );
-
-  const getFavoriteStorage = async () => {
-    const value = await AsyncStorage.getItem('favorite-chanell');
-
-    const favoriteChanell = JSON.parse(value) || [];
-    setFavoriteChanells(favoriteChanell);
-    setChanells(favoriteChanell);
-  };
 
   const openStream = item => {
     // console.log(item);
     PlayerStore.savePlayer({item});
-  };
-
-  const likeOrDislike = item => {
-    const index = favoriteChanells.findIndex(channel => channel.id === item.id);
-
-    if (index !== -1) {
-      const updatedFavorites = [...favoriteChanells];
-      updatedFavorites.splice(index, 1);
-      setFavoriteChanells(updatedFavorites);
-      saveFavoriteStorage(updatedFavorites);
-      setChanells(updatedFavorites);
-    } else {
-      const updatedFavorites = [...favoriteChanells, item];
-      setFavoriteChanells(updatedFavorites);
-      saveFavoriteStorage(updatedFavorites);
-    }
-  };
-
-  const saveFavoriteStorage = async value => {
-    try {
-      const jsonValue = JSON.stringify(value);
-      await AsyncStorage.setItem('favorite-chanell', jsonValue);
-    } catch (e) {
-      // saving error
-      console.log(e.message);
-    }
   };
 
   const style = StyleSheet.create({
@@ -196,7 +152,9 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
     }
     const data = {...item, ...categoryData};
 
-    const index = favoriteChanells.findIndex(channel => channel.id === item.id);
+    const index = DataStore.favorite.findIndex(
+      channel => channel.id === item.id,
+    );
 
     return (
       <TouchableOpacity
@@ -223,7 +181,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
         </View>
         <TouchableOpacity
           style={style.right}
-          onPress={() => likeOrDislike(data)}>
+          onPress={() => DataStore.likeOrDislike(data)}>
           <Icon
             name={index !== -1 ? 'heart' : 'heart-o'}
             style={style.icon}
@@ -236,7 +194,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
 
   return (
     <View style={style.content}>
-      {chanells.length > 0 ? (
+      {DataStore.getFavorite().length > 0 ? (
         <ScrollView
           showsVerticalScrollIndicator={false}
           showsHorizontalScrollIndicator={false}>
@@ -244,7 +202,10 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
             <View>
               <View style={style.section}>
                 <View style={style.section_content}>
-                  <FlatList data={chanells} renderItem={renderChanells} />
+                  <FlatList
+                    data={DataStore.getFavorite()}
+                    renderItem={renderChanells}
+                  />
                 </View>
               </View>
             </View>

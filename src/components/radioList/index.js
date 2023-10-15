@@ -8,10 +8,9 @@ import Db from '../../config/Db';
 import {useFocusEffect} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 
-const Index = ({item, PlayerStore, ThemeStore}) => {
+const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
   const theme = ThemeStore.currentMode;
   const [categories, setCategories] = useState([]);
-  const [favoriteChanells, setFavoriteChanells] = useState([]);
   const {i18n} = useTranslation();
 
   const style = StyleSheet.create({
@@ -63,55 +62,48 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
 
       setCategories(category);
     });
-    getFavoriteStorage();
   }, []);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      getFavoriteStorage();
-    }, []),
-  );
+  // const getFavoriteStorage = async () => {
+  //   const value = await AsyncStorage.getItem('favorite-chanell');
 
-  const getFavoriteStorage = async () => {
-    const value = await AsyncStorage.getItem('favorite-chanell');
-
-    const favoriteChanell = JSON.parse(value) || [];
-    setFavoriteChanells(favoriteChanell);
-  };
+  //   const favoriteChanell = JSON.parse(value) || [];
+  //   setFavoriteChanells(favoriteChanell);
+  // };
 
   const openStream = item => {
     // console.log(item);
     PlayerStore.savePlayer({item});
   };
 
-  const likeOrDislike = async item => {
-    console.log(item);
-    const index = favoriteChanells.findIndex(channel => channel.id === item.id);
-    let updatedFavorites = [];
-    const value = await AsyncStorage.getItem('favorite-chanell');
+  // const likeOrDislike = async item => {
+  //   console.log(item);
+  //   const index = favoriteChanells.findIndex(channel => channel.id === item.id);
+  //   let updatedFavorites = [];
+  //   const value = await AsyncStorage.getItem('favorite-chanell');
 
-    const favoriteChanell = JSON.parse(value) || [];
-    const favorites = favoriteChanell;
-    if (index !== -1) {
-      updatedFavorites = [...favorites];
-      updatedFavorites.splice(index, 1);
-    } else {
-      updatedFavorites = [...favorites, item];
-    }
+  //   const favoriteChanell = JSON.parse(value) || [];
+  //   const favorites = favoriteChanell;
+  //   if (index !== -1) {
+  //     updatedFavorites = [...favorites];
+  //     updatedFavorites.splice(index, 1);
+  //   } else {
+  //     updatedFavorites = [...favorites, item];
+  //   }
 
-    saveFavoriteStorage(updatedFavorites);
-    setFavoriteChanells(updatedFavorites);
-  };
+  //   saveFavoriteStorage(updatedFavorites);
+  //   setFavoriteChanells(updatedFavorites);
+  // };
 
-  const saveFavoriteStorage = async value => {
-    try {
-      const jsonValue = JSON.stringify(value);
-      await AsyncStorage.setItem('favorite-chanell', jsonValue);
-    } catch (e) {
-      // saving error
-      console.log(e.message);
-    }
-  };
+  // const saveFavoriteStorage = async value => {
+  //   try {
+  //     const jsonValue = JSON.stringify(value);
+  //     await AsyncStorage.setItem('favorite-chanell', jsonValue);
+  //   } catch (e) {
+  //     // saving error
+  //     console.log(e.message);
+  //   }
+  // };
   let categoryData = {
     categoryName: '',
     color: '',
@@ -128,7 +120,7 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
       );
   }
   const data = {...item, ...categoryData};
-  const index = favoriteChanells.findIndex(channel => channel.id === item.id);
+  const index = DataStore.favorite.findIndex(channel => channel.id === item.id);
 
   return (
     <TouchableOpacity
@@ -153,7 +145,9 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
           </Text>
         </View>
       </View>
-      <TouchableOpacity style={style.right} onPress={() => likeOrDislike(data)}>
+      <TouchableOpacity
+        style={style.right}
+        onPress={() => DataStore.likeOrDislike(data)}>
         <Icon
           name={index !== -1 ? 'heart' : 'heart-o'}
           style={style.icon}
@@ -164,4 +158,8 @@ const Index = ({item, PlayerStore, ThemeStore}) => {
   );
 };
 
-export default inject('PlayerStore', 'ThemeStore')(observer(Index));
+export default inject(
+  'PlayerStore',
+  'ThemeStore',
+  'DataStore',
+)(observer(Index));

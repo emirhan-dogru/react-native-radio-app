@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -9,17 +9,18 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {convertFirstLetterToUpperCase} from '../helpers';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {observer, inject} from 'mobx-react';
 
 const Controls = ({
-  title,
-  categoryName,
+  DataStore,
+  data,
   loading,
-  image,
-  categoryCountry,
   paused,
   onPressPlay,
   onPressPause,
 }) => {
+  const index = DataStore.favorite.findIndex(channel => channel.id === data.id);
   return (
     <View style={style.container}>
       <View style={style.right}>
@@ -27,24 +28,28 @@ const Controls = ({
           <Image
             style={style.image}
             source={{
-              uri: image,
+              uri: data.image,
             }}
           />
         </View>
         <View style={style.desc_content}>
-          <Text style={style.title}>{title}</Text>
+          <Text style={style.title}>{data.title}</Text>
           <Text style={style.description}>
-            {convertFirstLetterToUpperCase(categoryName)} -
-            {categoryCountry.toUpperCase()}
+            {convertFirstLetterToUpperCase(data.categoryName)} -
+            {data.country.toUpperCase()}
           </Text>
         </View>
       </View>
 
       <View style={style.left}>
-        <View>
-          <Icon name="heart-o" color={'#fff'} size={20} />
-        </View>
-        {loading && <ActivityIndicator />}
+        <TouchableOpacity onPress={() => DataStore.likeOrDislike(data)}>
+          <Icon
+            name={index !== -1 ? 'heart' : 'heart-o'}
+            color={index !== -1 ? '#FF8F00' : '#fff'}
+            size={20}
+          />
+        </TouchableOpacity>
+        {loading && <ActivityIndicator color={'#FF8F00'} />}
         {!loading && (
           <View style={style.playbar}>
             <TouchableOpacity onPress={paused ? onPressPlay : onPressPause}>
@@ -97,4 +102,4 @@ const style = StyleSheet.create({
   playbar: {},
 });
 
-export default Controls;
+export default inject('DataStore')(observer(Controls));
