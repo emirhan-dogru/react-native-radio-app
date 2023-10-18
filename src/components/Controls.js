@@ -35,7 +35,7 @@ const Controls = ({
         <View style={style.desc_content}>
           <Text style={style.title}>{data.title}</Text>
           <Text style={style.description}>
-            {convertFirstLetterToUpperCase(data.categoryName)} -
+            {convertFirstLetterToUpperCase(data.categoryName)} -{' '}
             {data.country.toUpperCase()}
           </Text>
         </View>
@@ -80,6 +80,7 @@ const style = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 3,
+    resizeMode: 'contain',
   },
   desc_content: {
     paddingLeft: 15,

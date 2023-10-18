@@ -91,7 +91,7 @@ const Index = ({route, ThemeStore, navigation, AdStore}) => {
     },
     section: {
       marginTop: 30,
-      marginBottom: 120,
+      marginBottom: 20,
     },
     loadingContent: {
       flex: 1,

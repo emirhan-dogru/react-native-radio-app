@@ -1,11 +1,9 @@
 import React, {useEffect, useState} from 'react';
 import {View, StyleSheet, TouchableOpacity, Image, Text} from 'react-native';
 import {convertFirstLetterToUpperCase} from '../../helpers';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {observer, inject} from 'mobx-react';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import Db from '../../config/Db';
-import {useFocusEffect} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 
 const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
@@ -27,6 +25,7 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
       height: 45,
       width: 45,
       borderRadius: 200,
+      resizeMode: 'contain',
     },
     description_area: {
       marginLeft: 15,
@@ -49,6 +48,10 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
     },
     icon: {
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
+    },
+    adsBanner: {
+      paddingBottom: 25,
+      paddingBottom: 25,
     },
   });
 
@@ -123,38 +126,40 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
   const index = DataStore.favorite.findIndex(channel => channel.id === item.id);
 
   return (
-    <TouchableOpacity
-      style={style.section_item}
-      onPress={() => openStream(data)}>
-      <View style={style.left}>
-        <View>
-          <Image
-            style={style.content_image}
-            source={{
-              uri: item.image,
-            }}
-          />
-        </View>
-        <View style={style.description_area}>
-          <Text style={style.description_title}>{item.title}</Text>
-          <Text style={style.description_subtitle}>
-            <Text>
-              {convertFirstLetterToUpperCase(data.categoryName)} ⋅
-              {item.country.toUpperCase()}
-            </Text>
-          </Text>
-        </View>
-      </View>
+    <>
       <TouchableOpacity
-        style={style.right}
-        onPress={() => DataStore.likeOrDislike(data)}>
-        <Icon
-          name={index !== -1 ? 'heart' : 'heart-o'}
-          style={style.icon}
-          size={20}
-        />
+        style={style.section_item}
+        onPress={() => openStream(data)}>
+        <View style={style.left}>
+          <View>
+            <Image
+              style={style.content_image}
+              source={{
+                uri: item.image,
+              }}
+            />
+          </View>
+          <View style={style.description_area}>
+            <Text style={style.description_title}>{item.title}</Text>
+            <Text style={style.description_subtitle}>
+              <Text>
+                {convertFirstLetterToUpperCase(data.categoryName)} ⋅
+                {item.country.toUpperCase()}
+              </Text>
+            </Text>
+          </View>
+        </View>
+        <TouchableOpacity
+          style={style.right}
+          onPress={() => DataStore.likeOrDislike(data)}>
+          <Icon
+            name={index !== -1 ? 'heart' : 'heart-o'}
+            style={style.icon}
+            size={20}
+          />
+        </TouchableOpacity>
       </TouchableOpacity>
-    </TouchableOpacity>
+    </>
   );
 };
 

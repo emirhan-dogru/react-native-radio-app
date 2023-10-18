@@ -154,7 +154,7 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
 
     section: {
       marginTop: 30,
-      marginBottom: 120,
+      marginBottom: 80,
     },
     section_header: {
       paddingBottom: 20,
@@ -179,6 +179,7 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
       height: 45,
       width: 45,
       borderRadius: 200,
+      resizeMode: 'contain',
     },
     description_area: {
       marginLeft: 10,

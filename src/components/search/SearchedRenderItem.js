@@ -38,6 +38,7 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
       height: 45,
       width: 45,
       borderRadius: 200,
+      resizeMode: 'contain',
     },
     description_area: {
       marginLeft: 10,

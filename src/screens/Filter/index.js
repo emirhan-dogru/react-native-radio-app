@@ -69,7 +69,9 @@ const Index = ({DataStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
     },
 
     section: {
-      paddingVertical: 20,
+      //paddingVertical: 20,
+      paddingTop: 20,
+      paddingBottom: PlayerStore.player === null ? 80 : 100,
     },
     section_header: {
       paddingBottom: 20,
@@ -164,12 +166,12 @@ const Index = ({DataStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
 
   return (
     <View style={style.content}>
-      <View style={style.container}>
-        <SearchBox />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}>
+        <View style={style.container}>
+          <SearchBox />
 
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          showsHorizontalScrollIndicator={false}>
           <View style={style.section}>
             <View style={style.section_header}>
               <Text style={style.section_title}>
@@ -182,43 +184,9 @@ const Index = ({DataStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
               renderItem={categoryRenderItem}
               numColumns={2}
             />
-            {/* <View style={style.section_content}>
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'red'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      asd Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'red'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      asd Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={style.section_content_item}>
-                <TouchableOpacity
-                  style={[style.category_btn, {backgroundColor: 'red'}]}>
-                  <View style={style.category_content}>
-                    <Text style={style.section_content_item_title}>
-                      asd Pop
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View> */}
           </View>
-        </ScrollView>
-      </View>
+        </View>
+      </ScrollView>
     </View>
   );
 };

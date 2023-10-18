@@ -51,6 +51,20 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
           });
         });
 
+        // Alfabetik sıralama yapın
+        chanell.sort((a, b) => {
+          const nameA = a.title.toLowerCase(); // Varsayılan olarak küçük harfe çevirin
+          const nameB = b.title.toLowerCase(); // Varsayılan olarak küçük harfe çevirin
+
+          if (nameA < nameB) {
+            return -1;
+          }
+          if (nameA > nameB) {
+            return 1;
+          }
+          return 0;
+        });
+
         setChanells(chanell);
       })
       .then(() => {
@@ -81,6 +95,7 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
 
     section: {
       marginTop: 10,
+      marginBottom: 80,
     },
     loadingContent: {
       flex: 1,
@@ -119,7 +134,7 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
               <View>
                 <View style={style.section}>
                   <View style={style.section_content}>
-                    {<FlatList data={chanells} renderItem={renderChanells} />}
+                    <FlatList data={chanells} renderItem={renderChanells} />
                   </View>
                 </View>
               </View>
