@@ -32,8 +32,8 @@ const ChangeLanguageModal = ({isOpen, closeModal, ThemeStore, setLanguage}) => {
     });
   }, []);
 
-  useEffect(() => {
-    if (currentLanguage === 'default') {
+  const changeLanguage = language => {
+    if (language === 'default') {
       AsyncStorage.removeItem('language');
       const preferredLocale = RNLocalize.getLocales()[0];
       let currentLanguage = '';
@@ -45,12 +45,12 @@ const ChangeLanguageModal = ({isOpen, closeModal, ThemeStore, setLanguage}) => {
       i18n.changeLanguage(currentLanguage);
       setLanguage('default');
     } else {
-      AsyncStorage.setItem('language', currentLanguage);
-      i18n.changeLanguage(currentLanguage);
-      setLanguage(currentLanguage);
+      AsyncStorage.setItem('language', language);
+      i18n.changeLanguage(language);
+      setLanguage(language);
     }
-    closeModal();
-  }, [currentLanguage]);
+    setCurrentLanguage(language);
+  };
 
   const styles = StyleSheet.create({
     modalContainer: {
@@ -93,7 +93,7 @@ const ChangeLanguageModal = ({isOpen, closeModal, ThemeStore, setLanguage}) => {
       animationOut="slideOutDown"
       backdropOpacity={0.5} // Modal dışındaki arkaplanın şeffaflık değeri
       backdropColor="black" // Modal dışındaki arkaplan rengi
-    >
+      onBackdropPress={closeModal}>
       <View style={styles.modalContainer}>
         <View style={styles.modalContent}>
           <View style={styles.header}>
@@ -104,7 +104,7 @@ const ChangeLanguageModal = ({isOpen, closeModal, ThemeStore, setLanguage}) => {
 
           <TouchableOpacity
             style={styles.modalRow}
-            onPress={() => setCurrentLanguage('tr')}>
+            onPress={() => changeLanguage('tr')}>
             <RadioButton
               value="tr"
               status={currentLanguage === 'tr' ? 'checked' : 'unchecked'}
@@ -118,7 +118,7 @@ const ChangeLanguageModal = ({isOpen, closeModal, ThemeStore, setLanguage}) => {
 
           <TouchableOpacity
             style={styles.modalRow}
-            onPress={() => setCurrentLanguage('en')}>
+            onPress={() => changeLanguage('en')}>
             <RadioButton
               value="en"
               status={currentLanguage === 'en' ? 'checked' : 'unchecked'}
@@ -132,7 +132,7 @@ const ChangeLanguageModal = ({isOpen, closeModal, ThemeStore, setLanguage}) => {
 
           <TouchableOpacity
             style={styles.modalRow}
-            onPress={() => setCurrentLanguage('default')}>
+            onPress={() => changeLanguage('default')}>
             <RadioButton
               value="default"
               status={currentLanguage === 'default' ? 'checked' : 'unchecked'}

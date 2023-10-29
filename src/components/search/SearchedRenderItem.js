@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, TouchableOpacity, Image, Text} from 'react-native';
+import {View, StyleSheet, Image, Text, Pressable} from 'react-native';
 import {convertFirstLetterToUpperCase} from '../../helpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {observer, inject} from 'mobx-react';
@@ -28,7 +28,8 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
   const style = StyleSheet.create({
     section_item: {
       flexDirection: 'row',
-      marginBottom: 10,
+      paddingVertical: 5,
+      paddingHorizontal: 10,
     },
     left: {
       flex: 1,
@@ -45,7 +46,12 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
       justifyContent: 'center',
     },
     description_title: {
-      color: theme === 'light' ? '#111b21' : '#e9edef',
+      color:
+        item.id === PlayerStore?.player?.id
+          ? '#FF8F00'
+          : theme === 'light'
+          ? '#111b21'
+          : '#e9edef',
       fontSize: 17,
       fontWeight: '700',
     },
@@ -117,8 +123,9 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
   const index = DataStore.favorite.findIndex(channel => channel.id === item.id);
 
   return (
-    <TouchableOpacity
+    <Pressable
       style={style.section_item}
+      android_ripple={{color: '#ccc'}}
       onPress={() => openStream(data)}>
       <View style={style.left}>
         <View>
@@ -139,16 +146,17 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
           </Text>
         </View>
       </View>
-      <TouchableOpacity
+      <Pressable
         style={style.right}
+        android_ripple={{color: '#ccc', borderless: true}}
         onPress={() => DataStore.likeOrDislike(data)}>
         <Icon
           name={index !== -1 ? 'heart' : 'heart-o'}
           style={style.icon}
           size={20}
         />
-      </TouchableOpacity>
-    </TouchableOpacity>
+      </Pressable>
+    </Pressable>
   );
 };
 

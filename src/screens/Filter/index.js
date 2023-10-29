@@ -23,6 +23,7 @@ const reward_id = 'ca-app-pub-7806664132415144/2937338345';
 const Index = ({DataStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
   const theme = ThemeStore.currentMode;
   const {t, i18n} = useTranslation();
+  const premium = DataStore.premium;
   const [data, setData] = useState([]);
   const [category, setCategory] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -31,7 +32,7 @@ const Index = ({DataStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
     React.useCallback(() => {
       return () => {
         AdStore.decrementCounter();
-        if (AdStore.adCounter < 1) {
+        if (AdStore.adCounter < 1 && !premium) {
           RewardAds(reward_id);
           AdStore.resetCounter();
         }

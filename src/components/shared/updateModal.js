@@ -4,24 +4,18 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  TextInput,
   Dimensions,
   ScrollView,
-  ActivityIndicator,
-  Linking,
-  Platform,
 } from 'react-native';
 import Modal from 'react-native-modal';
 import {useTranslation} from 'react-i18next';
 import {observer, inject} from 'mobx-react';
 import Icon from 'react-native-vector-icons/FontAwesome5';
-import Db from '../../config/Db';
+import {openGooglePlay} from '../../helpers';
 
 const updateModal = ({isOpen, ThemeStore, DataStore}) => {
   const {currentMode} = ThemeStore;
-  const {t, i18n} = useTranslation();
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const {t} = useTranslation();
 
   const styles = StyleSheet.create({
     loading: {
@@ -92,12 +86,6 @@ const updateModal = ({isOpen, ThemeStore, DataStore}) => {
     },
   });
 
-  const openGooglePlay = () => {
-    if (Platform.OS === 'android') {
-      Linking.openURL(`market://details?id=${DataStore.googlePlayUrl}`);
-    }
-  };
-
   return (
     <Modal
       isVisible={isOpen}
@@ -124,7 +112,7 @@ const updateModal = ({isOpen, ThemeStore, DataStore}) => {
               </Text>
               <TouchableOpacity
                 style={styles.updateBtn}
-                onPress={openGooglePlay}>
+                onPress={() => openGooglePlay(DataStore.googlePlayUrl)}>
                 <Text style={styles.updateBtnText}>
                   <Icon name="google-play" size={15} style={{padding: 20}} />{' '}
                   {t('updateModal.updateBtn')}

@@ -1,11 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  TextInput,
-} from 'react-native';
+import {View, Text, StyleSheet, Pressable} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
@@ -14,14 +8,15 @@ import RewardAds from '../shared/RewardAds';
 
 const reward_id = 'ca-app-pub-7806664132415144/5394559848';
 
-const Header = ({ThemeStore, AdStore}) => {
+const Header = ({ThemeStore, AdStore, DataStore}) => {
   const {t} = useTranslation();
   const navigation = useNavigation();
   const theme = ThemeStore.currentMode;
+  const premium = DataStore.premium;
 
   const navigate = async () => {
     AdStore.decrementCounter();
-    if (AdStore.adCounter < 1) {
+    if (AdStore.adCounter < 1 && !premium) {
       await RewardAds(reward_id);
       AdStore.resetCounter();
     }
@@ -38,9 +33,10 @@ const Header = ({ThemeStore, AdStore}) => {
       flexDirection: 'row',
     },
     search_icon: {
-      paddingRight: 15,
+      padding: 4,
       alignItems: 'center',
       justifyContent: 'center',
+      marginRight: 11,
     },
     title: {
       flex: 1,
@@ -56,13 +52,16 @@ const Header = ({ThemeStore, AdStore}) => {
   return (
     <View style={style.header}>
       <View style={style.content}>
-        <TouchableOpacity style={style.search_icon} onPress={navigate}>
+        <Pressable
+          style={style.search_icon}
+          onPress={navigate}
+          android_ripple={{color: '#ccc', borderless: true}}>
           <Icon
             name="arrow-left"
             color={theme === 'light' ? '#fff' : '#d1d7db'}
             size={20}
           />
-        </TouchableOpacity>
+        </Pressable>
 
         <Text style={style.title}>{t('setting.title')}</Text>
       </View>
@@ -70,4 +69,4 @@ const Header = ({ThemeStore, AdStore}) => {
   );
 };
 
-export default inject('ThemeStore', 'AdStore')(observer(Header));
+export default inject('ThemeStore', 'AdStore', 'DataStore')(observer(Header));

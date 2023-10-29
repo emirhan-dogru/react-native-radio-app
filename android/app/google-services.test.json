@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "608337899983",
+    "firebase_url": "https://radiofm-test-default-rtdb.firebaseio.com",
+    "project_id": "radiofm-test",
+    "storage_bucket": "radiofm-test.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:608337899983:android:0ffd5b34798d1e642922ba",
+        "android_client_info": {
+          "package_name": "com.novasoftware.radiofm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDP-04wOiesokZT-lyDLtDR5kXup5lqyao"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

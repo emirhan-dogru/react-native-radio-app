@@ -12,6 +12,29 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		D3E654394AAA43169B68F588 /* Lato-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 767DE4B7677D4D1880323806 /* Lato-Black.ttf */; };
+		F89EF12A42BF4091B4373A5E /* Lato-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 01DA0615A83D4BC08BB59291 /* Lato-BlackItalic.ttf */; };
+		8096F85DF19E4606AE76BABA /* Lato-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A39BD80AECD846F780F98B23 /* Lato-Bold.ttf */; };
+		DAC00F1BCFD042BAA6CB5953 /* Lato-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5D99C21EF4254A5BA66F5572 /* Lato-BoldItalic.ttf */; };
+		A95085A0E8524D5E8B52BA71 /* Lato-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F406B27D4AD2416781F3C482 /* Lato-Italic.ttf */; };
+		5C2464F626E0460394CE716F /* Lato-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5CD1EAC00EE54728956595EB /* Lato-Light.ttf */; };
+		794AC2B324114A0CAF619CED /* Lato-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1B94B01306E4B0283AA9151 /* Lato-LightItalic.ttf */; };
+		22257AD98F2044D0A08B3D51 /* Lato-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 44A87F9597B5490581B1B65B /* Lato-Regular.ttf */; };
+		C05CAA936284417B95305632 /* Lato-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8F9AFB4959C44474BBF48E28 /* Lato-Thin.ttf */; };
+		CF81680753AF429DB1D6EAE9 /* Lato-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2C595FB3607445839355C6FE /* Lato-ThinItalic.ttf */; };
+		571C3840C9B54846821A08AA /* OpenSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DE5B4D9FC8D74193AF704EE6 /* OpenSans-Light.ttf */; };
+		80321A8F448A4D16AC08ADB0 /* Roboto-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 131F2BAB3E674184809F0607 /* Roboto-Black.ttf */; };
+		8D176F2A4EB5406586D12EA7 /* Roboto-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 70F040887B1C42E7971682B4 /* Roboto-BlackItalic.ttf */; };
+		D71AD5E137A74CF697C86111 /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 07DF30D8A1B84106894B9C91 /* Roboto-Bold.ttf */; };
+		C61DB505DB3B492996B6676B /* Roboto-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 96825E42BA41444DBBA970B2 /* Roboto-BoldItalic.ttf */; };
+		14417843FA8146699719E582 /* Roboto-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C87BAC6EC7134A16A22B6F2A /* Roboto-Italic.ttf */; };
+		424D3A30EAFD4C59ACDE4089 /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BDEC04B34C094AAD931B953F /* Roboto-Light.ttf */; };
+		3CA3539E4B584535AFA44DB2 /* Roboto-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ED3B774EF17F452DAB32DDC3 /* Roboto-LightItalic.ttf */; };
+		DDEDD76A8B8C4107BDF39FA4 /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8E04B861517A41DBBC9DD13C /* Roboto-Medium.ttf */; };
+		6CB3FADA31C84C3A9D46F1AB /* Roboto-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9425ED54DF0548158F6C63A7 /* Roboto-MediumItalic.ttf */; };
+		9F8DBCDE10974677B8EFB2C5 /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C334BC25623846799E2A07B1 /* Roboto-Regular.ttf */; };
+		3FC88F5A931D4D388841C12A /* Roboto-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2BD0B166174247189C8EBB9D /* Roboto-Thin.ttf */; };
+		C073C4C8D97B444B8BF239FD /* Roboto-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6579D80EF22E4996920F140A /* Roboto-ThinItalic.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -36,6 +59,29 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = "RadioFm/main.m"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = "RadioFm/LaunchScreen.storyboard"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		767DE4B7677D4D1880323806 /* Lato-Black.ttf */ = {isa = PBXFileReference; name = "Lato-Black.ttf"; path = "../assets/fonts/Lato-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		01DA0615A83D4BC08BB59291 /* Lato-BlackItalic.ttf */ = {isa = PBXFileReference; name = "Lato-BlackItalic.ttf"; path = "../assets/fonts/Lato-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A39BD80AECD846F780F98B23 /* Lato-Bold.ttf */ = {isa = PBXFileReference; name = "Lato-Bold.ttf"; path = "../assets/fonts/Lato-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5D99C21EF4254A5BA66F5572 /* Lato-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Lato-BoldItalic.ttf"; path = "../assets/fonts/Lato-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F406B27D4AD2416781F3C482 /* Lato-Italic.ttf */ = {isa = PBXFileReference; name = "Lato-Italic.ttf"; path = "../assets/fonts/Lato-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5CD1EAC00EE54728956595EB /* Lato-Light.ttf */ = {isa = PBXFileReference; name = "Lato-Light.ttf"; path = "../assets/fonts/Lato-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A1B94B01306E4B0283AA9151 /* Lato-LightItalic.ttf */ = {isa = PBXFileReference; name = "Lato-LightItalic.ttf"; path = "../assets/fonts/Lato-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		44A87F9597B5490581B1B65B /* Lato-Regular.ttf */ = {isa = PBXFileReference; name = "Lato-Regular.ttf"; path = "../assets/fonts/Lato-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		8F9AFB4959C44474BBF48E28 /* Lato-Thin.ttf */ = {isa = PBXFileReference; name = "Lato-Thin.ttf"; path = "../assets/fonts/Lato-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		2C595FB3607445839355C6FE /* Lato-ThinItalic.ttf */ = {isa = PBXFileReference; name = "Lato-ThinItalic.ttf"; path = "../assets/fonts/Lato-ThinItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		DE5B4D9FC8D74193AF704EE6 /* OpenSans-Light.ttf */ = {isa = PBXFileReference; name = "OpenSans-Light.ttf"; path = "../assets/fonts/OpenSans-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		131F2BAB3E674184809F0607 /* Roboto-Black.ttf */ = {isa = PBXFileReference; name = "Roboto-Black.ttf"; path = "../assets/fonts/Roboto-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		70F040887B1C42E7971682B4 /* Roboto-BlackItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-BlackItalic.ttf"; path = "../assets/fonts/Roboto-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		07DF30D8A1B84106894B9C91 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; name = "Roboto-Bold.ttf"; path = "../assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		96825E42BA41444DBBA970B2 /* Roboto-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-BoldItalic.ttf"; path = "../assets/fonts/Roboto-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		C87BAC6EC7134A16A22B6F2A /* Roboto-Italic.ttf */ = {isa = PBXFileReference; name = "Roboto-Italic.ttf"; path = "../assets/fonts/Roboto-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		BDEC04B34C094AAD931B953F /* Roboto-Light.ttf */ = {isa = PBXFileReference; name = "Roboto-Light.ttf"; path = "../assets/fonts/Roboto-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		ED3B774EF17F452DAB32DDC3 /* Roboto-LightItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-LightItalic.ttf"; path = "../assets/fonts/Roboto-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		8E04B861517A41DBBC9DD13C /* Roboto-Medium.ttf */ = {isa = PBXFileReference; name = "Roboto-Medium.ttf"; path = "../assets/fonts/Roboto-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9425ED54DF0548158F6C63A7 /* Roboto-MediumItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-MediumItalic.ttf"; path = "../assets/fonts/Roboto-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		C334BC25623846799E2A07B1 /* Roboto-Regular.ttf */ = {isa = PBXFileReference; name = "Roboto-Regular.ttf"; path = "../assets/fonts/Roboto-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		2BD0B166174247189C8EBB9D /* Roboto-Thin.ttf */ = {isa = PBXFileReference; name = "Roboto-Thin.ttf"; path = "../assets/fonts/Roboto-Thin.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		6579D80EF22E4996920F140A /* Roboto-ThinItalic.ttf */ = {isa = PBXFileReference; name = "Roboto-ThinItalic.ttf"; path = "../assets/fonts/Roboto-ThinItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -109,6 +155,7 @@
 				00E356EF1AD99517003FC87E /* RadioFmTests */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
+				A713F1CFC995470EABDC2B9D /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -123,6 +170,37 @@
 			);
 			name = Products;
 			sourceTree = "<group>";
+		};
+		A713F1CFC995470EABDC2B9D /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				767DE4B7677D4D1880323806 /* Lato-Black.ttf */,
+				01DA0615A83D4BC08BB59291 /* Lato-BlackItalic.ttf */,
+				A39BD80AECD846F780F98B23 /* Lato-Bold.ttf */,
+				5D99C21EF4254A5BA66F5572 /* Lato-BoldItalic.ttf */,
+				F406B27D4AD2416781F3C482 /* Lato-Italic.ttf */,
+				5CD1EAC00EE54728956595EB /* Lato-Light.ttf */,
+				A1B94B01306E4B0283AA9151 /* Lato-LightItalic.ttf */,
+				44A87F9597B5490581B1B65B /* Lato-Regular.ttf */,
+				8F9AFB4959C44474BBF48E28 /* Lato-Thin.ttf */,
+				2C595FB3607445839355C6FE /* Lato-ThinItalic.ttf */,
+				DE5B4D9FC8D74193AF704EE6 /* OpenSans-Light.ttf */,
+				131F2BAB3E674184809F0607 /* Roboto-Black.ttf */,
+				70F040887B1C42E7971682B4 /* Roboto-BlackItalic.ttf */,
+				07DF30D8A1B84106894B9C91 /* Roboto-Bold.ttf */,
+				96825E42BA41444DBBA970B2 /* Roboto-BoldItalic.ttf */,
+				C87BAC6EC7134A16A22B6F2A /* Roboto-Italic.ttf */,
+				BDEC04B34C094AAD931B953F /* Roboto-Light.ttf */,
+				ED3B774EF17F452DAB32DDC3 /* Roboto-LightItalic.ttf */,
+				8E04B861517A41DBBC9DD13C /* Roboto-Medium.ttf */,
+				9425ED54DF0548158F6C63A7 /* Roboto-MediumItalic.ttf */,
+				C334BC25623846799E2A07B1 /* Roboto-Regular.ttf */,
+				2BD0B166174247189C8EBB9D /* Roboto-Thin.ttf */,
+				6579D80EF22E4996920F140A /* Roboto-ThinItalic.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -214,6 +292,29 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				D3E654394AAA43169B68F588 /* Lato-Black.ttf in Resources */,
+				F89EF12A42BF4091B4373A5E /* Lato-BlackItalic.ttf in Resources */,
+				8096F85DF19E4606AE76BABA /* Lato-Bold.ttf in Resources */,
+				DAC00F1BCFD042BAA6CB5953 /* Lato-BoldItalic.ttf in Resources */,
+				A95085A0E8524D5E8B52BA71 /* Lato-Italic.ttf in Resources */,
+				5C2464F626E0460394CE716F /* Lato-Light.ttf in Resources */,
+				794AC2B324114A0CAF619CED /* Lato-LightItalic.ttf in Resources */,
+				22257AD98F2044D0A08B3D51 /* Lato-Regular.ttf in Resources */,
+				C05CAA936284417B95305632 /* Lato-Thin.ttf in Resources */,
+				CF81680753AF429DB1D6EAE9 /* Lato-ThinItalic.ttf in Resources */,
+				571C3840C9B54846821A08AA /* OpenSans-Light.ttf in Resources */,
+				80321A8F448A4D16AC08ADB0 /* Roboto-Black.ttf in Resources */,
+				8D176F2A4EB5406586D12EA7 /* Roboto-BlackItalic.ttf in Resources */,
+				D71AD5E137A74CF697C86111 /* Roboto-Bold.ttf in Resources */,
+				C61DB505DB3B492996B6676B /* Roboto-BoldItalic.ttf in Resources */,
+				14417843FA8146699719E582 /* Roboto-Italic.ttf in Resources */,
+				424D3A30EAFD4C59ACDE4089 /* Roboto-Light.ttf in Resources */,
+				3CA3539E4B584535AFA44DB2 /* Roboto-LightItalic.ttf in Resources */,
+				DDEDD76A8B8C4107BDF39FA4 /* Roboto-Medium.ttf in Resources */,
+				6CB3FADA31C84C3A9D46F1AB /* Roboto-MediumItalic.ttf in Resources */,
+				9F8DBCDE10974677B8EFB2C5 /* Roboto-Regular.ttf in Resources */,
+				3FC88F5A931D4D388841C12A /* Roboto-Thin.ttf in Resources */,
+				C073C4C8D97B444B8BF239FD /* Roboto-ThinItalic.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -341,7 +442,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "RadioFm/Info.plist";
-             INFOPLIST_KEY_CFBundleDisplayName = "RadioFm";
+				INFOPLIST_KEY_CFBundleDisplayName = "RadioFm";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -366,7 +467,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = "RadioFm/Info.plist";
-             INFOPLIST_KEY_CFBundleDisplayName = "RadioFm";
+				INFOPLIST_KEY_CFBundleDisplayName = "RadioFm";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

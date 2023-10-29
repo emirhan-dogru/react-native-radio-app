@@ -3,6 +3,7 @@ import LanguageStore from './LanguageStore';
 import ThemeStore from './ThemeStore';
 import DataStore from './DataStore';
 import AdStore from './AdStore';
+import SleepStore from './SleepStore';
 
 export default {
   AdStore,
@@ -10,4 +11,5 @@ export default {
   PlayerStore,
   LanguageStore,
   ThemeStore,
+  SleepStore,
 };

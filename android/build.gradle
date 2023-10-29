@@ -8,6 +8,7 @@ buildscript {
         targetSdkVersion = 33
         ndkVersion = "20.1.5948944"
         kotlinVersion = "1.8.10"
+      
     }
     repositories {
         google()

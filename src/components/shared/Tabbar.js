@@ -122,7 +122,7 @@ const TabBar = ({
               ? (currentName = 'Ana sayfa')
               : (currentName = 'Homepage');
           }
-          if (route.name === 'Search') {
+          if (route.name === 'Category') {
             i18n.language === 'tr'
               ? (currentName = 'Ara')
               : (currentName = 'Search');

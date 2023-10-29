@@ -9,6 +9,7 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
+  Pressable,
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
 import SearchBar from '../../components/SearchBar';
@@ -23,9 +24,10 @@ import RewardAds from '../../components/shared/RewardAds';
 
 const reward_id = 'ca-app-pub-7806664132415144/9166283898';
 
-const Index = ({PlayerStore, ThemeStore, AdStore}) => {
+const Index = ({PlayerStore, ThemeStore, DataStore, AdStore}) => {
   const theme = ThemeStore.currentMode;
   const {t, i18n} = useTranslation();
+  const premium = DataStore.premium;
   const [searchedData, setSearchedData] = useState([]);
   const [recentSearches, setrecentSearches] = useState([]);
   const [searchInput, setSearchInput] = useState('');
@@ -36,7 +38,7 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
     React.useCallback(() => {
       return () => {
         AdStore.decrementCounter();
-        if (AdStore.adCounter < 1) {
+        if (AdStore.adCounter < 1 && !premium) {
           RewardAds(reward_id);
           AdStore.resetCounter();
         }
@@ -149,7 +151,7 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
       flex: 1,
     },
     container: {
-      paddingHorizontal: 10,
+      //
     },
 
     section: {
@@ -157,19 +159,21 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
       marginBottom: 80,
     },
     section_header: {
-      paddingBottom: 20,
+      paddingBottom: 15,
       //paddingHorizontal: 5,
     },
     section_title: {
       color: theme === 'light' ? '#111b21' : '#d1d7db',
       fontSize: 20,
       fontWeight: '900',
+      paddingHorizontal: 10,
     },
 
     section_content: {},
     section_item: {
       flexDirection: 'row',
-      marginBottom: 10,
+      paddingVertical: 5,
+      paddingHorizontal: 10,
     },
     left: {
       flex: 1,
@@ -185,11 +189,7 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
       marginLeft: 10,
       justifyContent: 'center',
     },
-    description_title: {
-      color: theme === 'light' ? '#111b21' : '#e9edef',
-      fontSize: 17,
-      fontWeight: '700',
-    },
+
     description_subtitle: {
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
       fontSize: 11,
@@ -229,7 +229,7 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
       alignItems: 'center',
     },
   });
-
+  console.log(PlayerStore?.player?.id);
   const recentSearchedRenderItem = ({item}) => {
     let categoryData = {
       categoryName: '',
@@ -248,9 +248,23 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
     }
     const data = {...item, ...categoryData};
 
+    const styles = StyleSheet.create({
+      description_title: {
+        color:
+          item.id === PlayerStore?.player?.id
+            ? '#FF8F00'
+            : theme === 'light'
+            ? '#111b21'
+            : '#e9edef',
+        fontSize: 17,
+        fontWeight: '700',
+      },
+    });
+
     return (
-      <TouchableOpacity
+      <Pressable
         style={style.section_item}
+        android_ripple={{color: '#ccc'}}
         onPress={() => openStream(data)}>
         <View style={style.left}>
           <View>
@@ -262,7 +276,7 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
             />
           </View>
           <View style={style.description_area}>
-            <Text style={style.description_title}>{item.title}</Text>
+            <Text style={styles.description_title}>{item.title}</Text>
             <Text style={style.description_subtitle}>
               <Text key={categoryData.id}>
                 {convertFirstLetterToUpperCase(data.categoryName)} ⋅
@@ -271,10 +285,13 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
             </Text>
           </View>
         </View>
-        <TouchableOpacity style={style.right} onPress={() => removeItem(data)}>
+        <Pressable
+          style={style.right}
+          android_ripple={{color: '#ccc', borderless: true}}
+          onPress={() => removeItem(data)}>
           <Icon name="times" size={20} style={style.close_icon} />
-        </TouchableOpacity>
-      </TouchableOpacity>
+        </Pressable>
+      </Pressable>
     );
   };
 
@@ -352,4 +369,9 @@ const Index = ({PlayerStore, ThemeStore, AdStore}) => {
   );
 };
 
-export default inject('PlayerStore', 'ThemeStore', 'AdStore')(observer(Index));
+export default inject(
+  'PlayerStore',
+  'ThemeStore',
+  'DataStore',
+  'AdStore',
+)(observer(Index));

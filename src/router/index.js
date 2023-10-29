@@ -3,6 +3,8 @@ import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
+import {createDrawerNavigator} from '@react-navigation/drawer';
+import DrawerContent from '../components/shared/Drawer';
 
 const Stack = createNativeStackNavigator();
 const Bottom = createBottomTabNavigator();
@@ -66,6 +68,20 @@ export const SettingStack = () => {
   );
 };
 
+const Drawer = createDrawerNavigator();
+const DrawerNavigator = () => {
+  return (
+    <Drawer.Navigator
+      drawerContent={props => <DrawerContent {...props} />}
+      initialRouteName="HomeIndex">
+      <Drawer.Screen
+        name="BottomNavigator"
+        options={HomeStackOptions}
+        component={BottomNavigator}
+      />
+    </Drawer.Navigator>
+  );
+};
 // import Login from '../screens/Auth/login';
 // import Register from '../screens/Auth/register';
 
@@ -90,7 +106,7 @@ const BottomNavigator = () => {
       initialRouteName={'HomeIndex'}
       tabBar={props => <TabBar {...props} />}>
       <Tab.Screen name={'HomeIndex'} component={HomeStack} />
-      <Tab.Screen name={'Search'} component={FilterStack} />
+      <Tab.Screen name={'Category'} component={FilterStack} />
       <Tab.Screen name={'Favorite'} component={FavoriteStack} />
     </Tab.Navigator>
   );
@@ -165,17 +181,8 @@ const BottomNavigator = () => {
 // };
 
 import Loader from '../components/shared/Loading';
-// export const LoaderStack = () => {
-//   return (
-//     <Stack.Navigator initalRouteName={'Loader'}>
-//       <Stack.Screen
-//         name="Loader"
-//         component={Loader}
-//         options={HomeStackOptions}
-//       />
-//     </Stack.Navigator>
-//   );
-// };
+import Paywall from '../screens/Paywall';
+import Home from '../screens/Home/index';
 
 const AppNavigationContainer = () => {
   return (
@@ -188,7 +195,12 @@ const AppNavigationContainer = () => {
         />
         <Stack.Screen
           name="Home"
-          component={BottomNavigator}
+          component={DrawerNavigator}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="Paywall"
+          component={Paywall}
           options={{headerShown: false}}
         />
         <Stack.Screen

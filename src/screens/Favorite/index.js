@@ -2,12 +2,11 @@ import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
-  TouchableOpacity,
   StyleSheet,
   FlatList,
-  TextInput,
   Image,
   ScrollView,
+  Pressable,
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
 import Db from '../../config/Db';
@@ -21,6 +20,7 @@ const reward_id = 'ca-app-pub-7806664132415144/6138216758';
 
 const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
   const [categories, setCategories] = useState([]);
+  const premium = DataStore.premium;
   const {t, i18n} = useTranslation();
   const theme = ThemeStore.currentMode;
 
@@ -28,7 +28,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
     React.useCallback(() => {
       return () => {
         AdStore.decrementCounter();
-        if (AdStore.adCounter < 1) {
+        if (AdStore.adCounter < 1 && !premium) {
           RewardAds(reward_id);
           AdStore.resetCounter();
         }
@@ -76,7 +76,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
     section_content: {},
     section_item: {
       flexDirection: 'row',
-      marginBottom: 20,
+      paddingVertical: 10,
       paddingHorizontal: 10,
     },
     left: {
@@ -93,11 +93,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
       marginLeft: 15,
       justifyContent: 'center',
     },
-    description_title: {
-      color: theme === 'light' ? '#111b21' : '#e9edef',
-      fontSize: 17,
-      fontWeight: '700',
-    },
+
     description_subtitle: {
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
       fontSize: 11,
@@ -135,6 +131,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
     },
   });
 
+  console.log(PlayerStore?.player?.id);
   const renderChanells = ({item}) => {
     let categoryData = {
       categoryName: '',
@@ -158,9 +155,22 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
       channel => channel.id === item.id,
     );
 
+    const styles = StyleSheet.create({
+      description_title: {
+        color:
+          item.id === PlayerStore?.player?.id
+            ? '#FF8F00'
+            : theme === 'light'
+            ? '#111b21'
+            : '#e9edef',
+        fontSize: 17,
+        fontWeight: '700',
+      },
+    });
     return (
-      <TouchableOpacity
+      <Pressable
         style={style.section_item}
+        android_ripple={{color: '#ccc'}}
         onPress={() => openStream(data)}>
         <View style={style.left}>
           <View>
@@ -172,7 +182,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
             />
           </View>
           <View style={style.description_area}>
-            <Text style={style.description_title}>{item.title}</Text>
+            <Text style={styles.description_title}>{item.title}</Text>
             <Text style={style.description_subtitle}>
               <Text key={categoryData.id}>
                 {convertFirstLetterToUpperCase(data.categoryName)} ⋅
@@ -181,16 +191,17 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
             </Text>
           </View>
         </View>
-        <TouchableOpacity
+        <Pressable
           style={style.right}
+          android_ripple={{color: '#ccc', borderless: true}}
           onPress={() => DataStore.likeOrDislike(data)}>
           <Icon
             name={index !== -1 ? 'heart' : 'heart-o'}
             style={style.icon}
             size={20}
           />
-        </TouchableOpacity>
-      </TouchableOpacity>
+        </Pressable>
+      </Pressable>
     );
   };
 

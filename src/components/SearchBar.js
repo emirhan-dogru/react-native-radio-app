@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   TextInput,
+  Pressable,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
@@ -34,7 +35,7 @@ const SearchFilter = props => {
     search_icon: {
       paddingRight: 15,
       alignItems: 'center',
-      paddingTop: 10,
+      paddingVertical: 10,
     },
     input: {
       backgroundColor: theme === 'light' ? '#f0f2f5' : '#222E35',
@@ -51,14 +52,17 @@ const SearchFilter = props => {
   return (
     <View style={style.header}>
       <View style={style.searchContent}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <Pressable
+          style={style.right}
+          android_ripple={{color: '#ccc', borderless: true}}
+          onPress={() => navigation.goBack()}>
           <Icon
             name="arrow-left"
             color={theme === 'light' ? '#111b21' : '#fff'}
             style={style.search_icon}
             size={20}
           />
-        </TouchableOpacity>
+        </Pressable>
 
         <TextInput
           value={inputData}

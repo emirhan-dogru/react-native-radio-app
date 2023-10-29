@@ -1,11 +1,5 @@
 import React, {useState} from 'react';
-import {
-  View,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  TextInput,
-} from 'react-native';
+import {View, StyleSheet, Text, Pressable} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
@@ -63,14 +57,14 @@ const FilterSearchBox = ({ThemeStore}) => {
           <Text style={style.name}>{t('filter.searchLabel')}</Text>
         </View>
         <View style={style.searchContent}>
-          <TouchableOpacity
+          <Pressable
             onPress={() => navigation.navigate('SearchIndex')}
             style={style.search_btn}>
             <Text style={style.search_placeholder}>
               {' '}
               {t('filter.searchBtnText')}
             </Text>
-          </TouchableOpacity>
+          </Pressable>
           <Icon name="search" style={style.search_icon} />
         </View>
       </View>

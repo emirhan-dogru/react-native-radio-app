@@ -1,0 +1,140 @@
+import React from 'react';
+import {View, Text, Pressable, Alert, StyleSheet} from 'react-native';
+import Purchases from 'react-native-purchases';
+import {useNavigation} from '@react-navigation/native';
+import {ENTITLEMENT_ID} from '../../constants';
+import DataStore from '../../store/DataStore';
+import {useTranslation} from 'react-i18next';
+
+const PackageItem = ({purchasePackage, setIsPurchasing}) => {
+  const {
+    product: {title, description, priceString, price},
+    packageType,
+  } = purchasePackage;
+
+  const navigation = useNavigation();
+  const {t, i18n} = useTranslation();
+
+  const onSelection = async () => {
+    // setIsPurchasing(true);
+
+    try {
+      const purchaseMade = await Purchases.purchasePackage(purchasePackage);
+
+      if (
+        typeof purchaseMade.customerInfo.entitlements.active[ENTITLEMENT_ID] !==
+        'undefined'
+      ) {
+        DataStore.premium = true;
+        navigation.goBack();
+      }
+    } catch (e) {
+      if (!e.userCancelled) {
+        Alert.alert('Error purchasing package', e.message);
+      }
+      // } finally {
+      //   setIsPurchasing(false);
+    }
+  };
+
+  const style = StyleSheet.create({
+    container: {
+      flex: 1,
+      width: '100%',
+      marginHorizontal: 10,
+      borderColor: packageType === 'ANNUAL' ? '#FF8F00' : '#d1d7db',
+      borderWidth: 2,
+      borderRadius: 5,
+    },
+    header: {
+      backgroundColor: packageType === 'ANNUAL' ? '#FF8F00' : '#2a3942',
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingVertical: 5,
+      textAlign: 'center',
+    },
+    headerTitle: {
+      fontFamily: 'Lato-Bold',
+      color: packageType === 'ANNUAL' ? '#fff' : '#2a3942',
+    },
+
+    body: {
+      backgroundColor: packageType === 'ANNUAL' ? '#0099CC' : '#2a3942',
+    },
+    content: {
+      paddingTop: 40,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    price: {
+      fontFamily: 'Roboto-Medium',
+      fontSize: 35,
+      color: packageType === 'ANNUAL' ? '#fff' : '#d1d7db',
+    },
+    packageType: {
+      fontFamily: 'Roboto-Medium',
+      paddingVertical: 2,
+      color: packageType === 'ANNUAL' ? '#fff' : '#d1d7db',
+    },
+    packageStatus: {
+      fontFamily: 'Roboto-Medium',
+      paddingVertical: 2,
+      color: packageType === 'ANNUAL' ? '#fff' : '#d1d7db',
+    },
+    btnContent: {
+      marginTop: 40,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: packageType === 'ANNUAL' ? '#fff' : '#8696a0',
+      marginHorizontal: 10,
+      marginBottom: 10,
+      borderRadius: 5,
+    },
+    btn: {},
+    btnText: {
+      fontSize: 17,
+      color: packageType === 'ANNUAL' ? '#0099CC' : '#d1d7db',
+      paddingVertical: 5,
+    },
+  });
+
+  return (
+    <Pressable onPress={onSelection} style={style.container}>
+      <View style={style.header}>
+        <Text style={style.headerTitle}>{t('pay.payItemDiscount')}</Text>
+      </View>
+
+      <View style={style.body}>
+        <View style={style.content}>
+          <Text style={style.price}>{priceString}</Text>
+          <Text style={style.packageType}>
+            {packageType === 'ANNUAL'
+              ? t('pay.annualType')
+              : t('pay.mouthlyType')}
+          </Text>
+          <Text style={style.packageStatus}>
+            ({priceString.charAt(0)}
+            {packageType === 'ANNUAL'
+              ? (price / 12).toFixed(2) + '/' + t('pay.moutlyPrice')
+              : (price * 12).toFixed(2) + '/' + t('pay.yearlyPrice')}
+            )
+          </Text>
+        </View>
+
+        <View style={style.btnContent}>
+          <Pressable style={style.btn} onPress={onSelection}>
+            <Text style={style.btnText}>{t('pay.paymentBtn')}</Text>
+          </Pressable>
+        </View>
+      </View>
+
+      {/* <View style={styles.left}>
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.terms}>{description}</Text>
+      </View>
+      <Text style={styles.title}>{priceString}</Text> */}
+    </Pressable>
+  );
+};
+
+export default PackageItem;

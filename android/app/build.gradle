@@ -89,7 +89,7 @@ project.ext.react = [
 
 project.ext.vectoricons = [
         iconFontNames: [ 'FontAwesome.ttf', 'FontAwesome5_Regular.ttf',
-             'FontAwesome5_Solid.ttf', 'FontAwesome5_Brands.ttf'] // <-- add this line (1/2)
+             'FontAwesome5_Solid.ttf', 'FontAwesome5_Brands.ttf' , 'Octicons.ttf' , 'MaterialIcons.ttf' , 'MaterialCommunityIcons.ttf' , 'Ionicons.ttf' , 'Feather.ttf'] // <-- add this line (1/2)
 ]
 
 apply from: "../../node_modules/react-native-vector-icons/fonts.gradle" // <- add this line (2/2)
@@ -151,8 +151,8 @@ android {
         applicationId "com.novasoftware.radiofm"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 8
-        versionName "1.0.8"
+        versionCode 13
+        versionName "1.1.0"
     }
     splits {
         abi {
@@ -190,8 +190,8 @@ android {
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
-          // signingConfig signingConfigs.debug
-            signingConfig signingConfigs.release
+          signingConfig signingConfigs.debug
+          //  signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }

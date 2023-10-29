@@ -2,19 +2,25 @@ import i18n from 'i18next';
 import {initReactI18next} from 'react-i18next';
 import en from '../language/en';
 import tr from '../language/tr';
-import {observable, action, makeAutoObservable} from 'mobx';
+import {observable, action, makeAutoObservable, autorun} from 'mobx';
 import {currentLanguage} from '../helpers';
 
 class LanguageStore {
   currentLanguage = null;
 
   constructor() {
-    makeAutoObservable(this, {
-      currentLanguage: observable,
-      savePlayer: action,
-      getPlayer: action,
-      selectedLanguage: action,
-    });
+    makeAutoObservable(
+      this,
+      {
+        currentLanguage: observable,
+        savePlayer: action,
+        getPlayer: action,
+        selectedLanguage: action,
+      },
+      autorun(() => {
+        this.Bootstraper();
+      }),
+    );
   }
 
   Bootstraper() {
@@ -41,7 +47,4 @@ class LanguageStore {
   }
 }
 
-const language = new LanguageStore();
-language.Bootstraper();
-
-export default language;
+export default new LanguageStore();

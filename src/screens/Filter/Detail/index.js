@@ -2,11 +2,9 @@ import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
-  TouchableOpacity,
+  Pressable,
   StyleSheet,
   FlatList,
-  TextInput,
-  Image,
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
@@ -22,17 +20,18 @@ import {BannerAd, BannerAdSize} from 'react-native-google-mobile-ads';
 
 const reward_id = 'ca-app-pub-7806664132415144/8419382279';
 
-const Index = ({route, ThemeStore, navigation, AdStore}) => {
+const Index = ({route, ThemeStore, navigation, DataStore, AdStore}) => {
   const [chanells, setChanells] = useState([]);
   const {id, title, country, color} = route.params;
   const theme = ThemeStore.currentMode;
+  const premium = DataStore.premium;
   const [loading, setLoading] = useState(true);
 
   useFocusEffect(
     React.useCallback(() => {
       return () => {
         AdStore.decrementCounter();
-        if (AdStore.adCounter < 1) {
+        if (AdStore.adCounter < 1 && !premium) {
           RewardAds(reward_id);
           AdStore.resetCounter();
         }
@@ -71,9 +70,12 @@ const Index = ({route, ThemeStore, navigation, AdStore}) => {
     container: {
       paddingHorizontal: 10,
     },
+    search_icon: {
+      padding: 5,
+    },
     header: {
-      paddingVertical: 20,
-      paddingHorizontal: 10,
+      paddingVertical: 15,
+      paddingHorizontal: 5,
     },
     header_top: {
       flexDirection: 'row',
@@ -136,14 +138,17 @@ const Index = ({route, ThemeStore, navigation, AdStore}) => {
         <>
           <View style={[style.header, {backgroundColor: color}]}>
             <View style={style.header_top}>
-              <TouchableOpacity onPress={() => navigation.goBack()}>
+              <Pressable
+                style={style.right}
+                android_ripple={{color: '#ccc', borderless: true}}
+                onPress={() => navigation.goBack()}>
                 <Icon
                   name="arrow-left"
                   color={'#fff'}
                   style={style.search_icon}
                   size={20}
                 />
-              </TouchableOpacity>
+              </Pressable>
               {/* <Icon
                 name="share-alt"
                 color={'#fff'}
@@ -180,20 +185,27 @@ const Index = ({route, ThemeStore, navigation, AdStore}) => {
             </View>
           </ScrollView>
 
-          <BannerAd
-            size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-            unitId="ca-app-pub-7806664132415144/4867150079"
-            onAdLoaded={() => {
-              console.log('Advert loaded');
-            }}
-            onAdFailedToLoad={error => {
-              console.error('Advert failed to load: ', error);
-            }}
-          />
+          {!premium && (
+            <BannerAd
+              size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
+              unitId="ca-app-pub-7806664132415144/4867150079"
+              onAdLoaded={() => {
+                console.log('Advert loaded');
+              }}
+              onAdFailedToLoad={error => {
+                console.error('Advert failed to load: ', error);
+              }}
+            />
+          )}
         </>
       )}
     </View>
   );
 };
 
-export default inject('PlayerStore', 'ThemeStore', 'AdStore')(observer(Index));
+export default inject(
+  'PlayerStore',
+  'ThemeStore',
+  'DataStore',
+  'AdStore',
+)(observer(Index));

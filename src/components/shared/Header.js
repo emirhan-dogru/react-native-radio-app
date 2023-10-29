@@ -5,6 +5,7 @@ import {
   Text,
   TouchableOpacity,
   TextInput,
+  Pressable,
 } from 'react-native';
 import auth from '@react-native-firebase/auth';
 import Modal from 'react-native-modal';
@@ -13,13 +14,15 @@ import * as Yup from 'yup';
 import {firebase} from '@react-native-firebase/database';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation} from '@react-navigation/native';
+import OIcon from 'react-native-vector-icons/Octicons';
 import {observer, inject} from 'mobx-react';
 import RewardAds from '../shared/RewardAds';
 
 const reward_id = 'ca-app-pub-7806664132415144/1961785139';
 
-const Header = ({ThemeStore, AdStore}) => {
+const Header = ({ThemeStore, AdStore, DataStore}) => {
   const {currentMode} = ThemeStore;
+  const premium = DataStore.premium;
   const [visiable, setVisiable] = useState(false);
   const navigation = useNavigation();
   const reference = firebase
@@ -57,7 +60,7 @@ const Header = ({ThemeStore, AdStore}) => {
 
   const navigateSearchIndex = async () => {
     AdStore.decrementCounter();
-    if (AdStore.adCounter < 1) {
+    if (AdStore.adCounter < 1 && !premium) {
       await RewardAds(reward_id);
       AdStore.resetCounter();
     }
@@ -66,7 +69,7 @@ const Header = ({ThemeStore, AdStore}) => {
 
   const navigateSettingIndex = async () => {
     AdStore.decrementCounter();
-    if (AdStore.adCounter < 1) {
+    if (AdStore.adCounter < 1 && !premium) {
       await RewardAds(reward_id);
       AdStore.resetCounter();
     }
@@ -78,10 +81,9 @@ const Header = ({ThemeStore, AdStore}) => {
       justifyContent: 'space-between',
       flexDirection: 'row',
       alignItems: 'center',
-      paddingHorizontal: 5,
-      paddingTop: 20,
+      paddingTop: 15,
       paddingHorizontal: 15,
-      paddingBottom: 20,
+      paddingBottom: 15,
 
       backgroundColor: currentMode === 'light' ? '#FF8F00' : '#222E35',
     },
@@ -89,7 +91,22 @@ const Header = ({ThemeStore, AdStore}) => {
       flexDirection: 'row',
       alignItems: 'center',
     },
+    premium_btn: {
+      position: 'absolute',
+      right: 30,
+    },
+    premium_btn_text: {
+      color: '#fff',
+      fontFamily: 'Lato-Regular',
+      paddingHorizontal: 5,
+      paddingVertical: 2,
+      borderRadius: 3,
+      borderWidth: 1,
+      borderColor: '#ccc',
+      backgroundColor: currentMode === 'light' ? 'orange' : '#3e5460',
+    },
     name: {
+      fontFamily: 'Lato-Thin',
       color: 'white',
       fontWeight: '900',
       fontSize: 22,
@@ -163,33 +180,57 @@ const Header = ({ThemeStore, AdStore}) => {
       fontSize: 25,
       fontWeight: '700',
     },
+    drawerBar: {
+      fontSize: 25,
+      color: '#fff',
+      paddingVertical: 5,
+    },
+    searchIcon: {
+      fontSize: 20,
+      color: '#fff',
+      paddingVertical: 5,
+    },
   });
 
   return (
     <>
       <View style={style.header}>
-        <View style={style.left}>
+        <View>
+          <Pressable
+            onPress={() => navigation.openDrawer()}
+            style={style.contentItem}
+            android_ripple={{color: '#ccc', borderless: true}}>
+            <OIcon name="three-bars" style={style.drawerBar} />
+          </Pressable>
+        </View>
+        <View>
           <Text style={style.name}>RadioFm</Text>
         </View>
         <View style={style.right}>
+          {!premium && (
+            <Pressable
+              style={style.premium_btn}
+              onPress={() => navigation.navigate('Paywall')}
+              android_ripple={{color: '#ccc'}}>
+              <Text style={style.premium_btn_text}>Premium</Text>
+            </Pressable>
+          )}
+
+          <Pressable
+            style={style.header_btn}
+            onPress={navigateSearchIndex}
+            android_ripple={{color: '#ccc', borderless: true}}>
+            <OIcon name="search" style={style.searchIcon} />
+          </Pressable>
+
           {/* <TouchableOpacity
-            style={style.header_btn}
-            onPress={() => setVisiable(true)}>
-            <Icon name="bell" size={15} color="#fff" />
-          </TouchableOpacity> */}
-          <TouchableOpacity
-            style={style.header_btn}
-            onPress={navigateSearchIndex}>
-            <Icon name="search" size={19} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity
             style={style.header_btn}
             onPress={navigateSettingIndex}>
             <Icon name="cog" size={19} color="#fff" />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       </View>
-      <Modal isVisible={visiable}>
+      {/* <Modal isVisible={visiable}>
         <View
           style={{
             flex: 1,
@@ -271,9 +312,9 @@ const Header = ({ThemeStore, AdStore}) => {
             </Formik>
           </View>
         </View>
-      </Modal>
+      </Modal> */}
     </>
   );
 };
 
-export default inject('ThemeStore', 'AdStore')(observer(Header));
+export default inject('ThemeStore', 'AdStore', 'DataStore')(observer(Header));

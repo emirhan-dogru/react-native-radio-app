@@ -47,6 +47,9 @@
       "radioEnglish": "İngilizce",
       "radioDefault": "Sistem Varsayılanı"
     },
+    "sleepModeBtn": "Uyku Modu",
+    "sleepModeClosed": "Kapalı",
+    "sleepModeModalTitle": "Uyku Zamanlayıcısı",
     "contact": {
       "title": "İletişim",
       "contactUsLabel": "Bize Yazın",
@@ -69,5 +72,38 @@
       "versionTitle": "Sürüm Bilgileri",
       "versionDescription": "Radio FM Android"
     }
+  },
+  "drawer": {
+    "allChanellBtn": "Tüm Radyolar",
+    "FavoriteChanellBtn": "Favoriler",
+    "CategoryChanellBtn": "Kategoriler",
+    "appLanguageBtn": "Uygulama Dili",
+    "appLanguage": "Türkçe",
+    "sleepModeBtn": "Uyku Modu",
+    "sleepModeClosed": "Kapalı",
+    "settingsBtn": "Seçenekler",
+    "commentWriteBtn": "Yorum  Yaz",
+    "followWeBtn": "Bizi Takip Et"
+  },
+  "pay": {
+    "propertyTitle1": "3 günlük ücretsiz deneme",
+    "propertyTitle2": "Uyku Zamanlayıcı",
+    "PropertyDescription2": "Favori radyo istasyonlarınla uyuyun.",
+    "propertyTitle3": "Görsel Reklam Yok",
+    "PropertyDescription3": "Tüm banner ve tam ekran reklamlar gösterilmeyecek.",
+    "seperatorText": "Plan Seç",
+    "payItemDiscount": "En İyi Seçenek %60 İndirim",
+    "annualType": "yıllık",
+    "mouthlyType": "aylık",
+    "moutlyPrice": "Aylık",
+    "yearlyPrice": "Yıllık",
+    "paymentBtn": "Ücretsiz Deneme",
+    "planStepheaderTitle": "Ücretsiz deneme nasıl işler",
+    "planStepTitle1": "Bugün",
+    "planStepDescription1": "Deneme süreniz başlar, RadioFm Pro özelliklerinin tadını çıkarın.",
+    "planStepDescription2": "Deneme süreniz sona erer. Son gün önce iptal ederseniz ücretlendirilmezsiniz.",
+    "planStepDescription3": "Hesabınız ücretlendirilir. Aboneliğiniz otomatik olarak aynı süre için yenilenecek, iptal etmezseniz.",
+    "BottomDescription": "Yıllık veya aylık aboneliğiniz, mevcut sürenin sonuna en az 24 saat kala iptal etmezseniz otomatik olarak yenilenecektir. İptal edildiğinde aboneliğiniz, mevcut sürenin sonunda sona erecektir. Google Play'deki Abonelikler bölümünden istediğiniz zaman iptal edebilirsiniz.",
+    "BottomTermsTitle": "Koşulları ve Şartları Görüntüle"
   }
 }

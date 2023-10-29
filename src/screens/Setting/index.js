@@ -2,22 +2,26 @@ import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
-  TouchableOpacity,
   StyleSheet,
   ScrollView,
   Linking,
-  ActivityIndicator,
+  Pressable,
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
 import Header from '../../components/setting/Header';
 import ChangeColorModal from '../../components/setting/ChangeColorModal';
 import ChangeLanguageModal from '../../components/setting/ChangeLanguageModal';
 import {useTranslation} from 'react-i18next';
+import {useNavigation} from '@react-navigation/native';
 import Db from '../../config/Db';
 import VersionNumber from 'react-native-version-number';
+import SleepModal from '../../components/setting/SleepModal';
+import {getremainingTime, openInstagramProfile} from '../../helpers';
 
-const Index = ({ThemeStore}) => {
+const Index = ({ThemeStore, route, SleepStore, DataStore}) => {
   const {t, i18n} = useTranslation();
+  const premium = DataStore.premium;
+  const navigation = useNavigation();
   const [isVisiableChangeColorModal, setVisiableChangeColorModal] =
     useState(false);
   const [isVisiableChangeLanguageModal, setVisiableChangeLanguageModal] =
@@ -27,6 +31,7 @@ const Index = ({ThemeStore}) => {
   const theme = ThemeStore.currentMode;
   const [data, setData] = useState([]);
   // const [isVisiablePrivacyModal, setVisiablePrivacyModal] = useState(false);
+  const [isVisiableSleepModal, setVisiableSleepModal] = useState(false);
 
   const setLanguage = data => {
     setCurrentLanguage(data);
@@ -37,6 +42,13 @@ const Index = ({ThemeStore}) => {
       const data = snapshot.val();
       setData(data);
     });
+
+    const appLanguage = route.params?.appLanguage;
+    if (appLanguage) {
+      setTimeout(() => {
+        setVisiableChangeLanguageModal(true);
+      }, 500);
+    }
   }, []);
 
   const style = StyleSheet.create({
@@ -66,7 +78,6 @@ const Index = ({ThemeStore}) => {
     },
     setting_content_center: {
       backgroundColor: theme === 'light' ? '#fff' : '#111B21',
-      paddingHorizontal: 10,
       paddingVertical: 10,
     },
     setting_content_seperator: {
@@ -75,20 +86,43 @@ const Index = ({ThemeStore}) => {
     },
     setting_content_item: {
       paddingVertical: 10,
+      paddingHorizontal: 10,
     },
     setting_content_title: {
       fontSize: 15,
       fontWeight: '500',
       color: theme === 'light' ? '#111b21' : '#d1d7db',
     },
+    setting_content_title_free: {
+      fontSize: 15,
+      fontWeight: '500',
+      color: theme === 'light' ? '#ccc' : '#3f6377',
+    },
     setting_content_description: {
       paddingTop: 2,
       fontSize: 13,
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
     },
+    setting_content_description_free: {
+      paddingTop: 2,
+      fontSize: 13,
+      color: theme === 'light' ? '#ccc' : '#3f6377',
+    },
     bottomContent: {
       paddingBottom: 150,
       backgroundColor: theme === 'light' ? '#fff' : '#111B21',
+    },
+    proIcon: {
+      zIndex: 100,
+      position: 'absolute',
+      right: 10,
+      top: 20,
+      backgroundColor: 'red',
+      color: '#fff',
+      borderRadius: 5,
+      padding: 2,
+      fontSize: 13,
+      paddingHorizontal: 5,
     },
   });
 
@@ -101,27 +135,6 @@ const Index = ({ThemeStore}) => {
 
     // Linki açın
     Linking.openURL(mailtoLink);
-  };
-
-  const openInstagramProfile = () => {
-    const instagramUsername = data.instagram; // İlgili Instagram kullanıcı adını burada belirtin
-
-    // Instagram profili açma bağlantısı oluşturun
-    const instagramURL = `instagram://user?username=${instagramUsername}`;
-
-    Linking.canOpenURL(instagramURL)
-      .then(supported => {
-        if (supported) {
-          Linking.openURL(instagramURL);
-        } else {
-          // Instagram uygulaması yoksa, kullanıcının tarayıcıda profili görmesi için bir web bağlantısı oluşturun
-          const instagramWebURL = `https://www.instagram.com/${instagramUsername}`;
-          Linking.openURL(instagramWebURL);
-        }
-      })
-      .catch(error => {
-        console.error('Instagram profili açılırken bir hata oluştu:', error);
-      });
   };
 
   const openTerms = () => {
@@ -152,8 +165,9 @@ const Index = ({ThemeStore}) => {
                   </View>
                 </View>
                 <View style={style.setting_content_center}>
-                  <TouchableOpacity
+                  <Pressable
                     style={style.setting_content_item}
+                    android_ripple={{color: '#ccc'}}
                     onPress={() => setVisiableChangeColorModal(true)}>
                     <Text style={style.setting_content_title}>
                       {t('setting.darkModeBtn')}
@@ -163,9 +177,10 @@ const Index = ({ThemeStore}) => {
                         ? t('setting.darkModeBtnDescription.descriptionLight')
                         : t('setting.darkModeBtnDescription.descriptionDark')}
                     </Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
+                  </Pressable>
+                  <Pressable
                     style={style.setting_content_item}
+                    android_ripple={{color: '#ccc'}}
                     onPress={() => setVisiableChangeLanguageModal(true)}>
                     <Text style={style.setting_content_title}>
                       {t('setting.languageModeBtn')}
@@ -175,7 +190,36 @@ const Index = ({ThemeStore}) => {
                         ? t('setting.languageModeBtnDescription.default')
                         : t('setting.languageModeBtnDescription.title')}
                     </Text>
-                  </TouchableOpacity>
+                  </Pressable>
+
+                  <Pressable
+                    style={style.setting_content_item}
+                    android_ripple={{color: '#ccc'}}
+                    onPress={() =>
+                      premium
+                        ? setVisiableSleepModal(true)
+                        : navigation.navigate('Paywall')
+                    }>
+                    {!premium && <Text style={style.proIcon}>Premium</Text>}
+                    <Text
+                      style={
+                        premium
+                          ? style.setting_content_title
+                          : style.setting_content_title_free
+                      }>
+                      {t('setting.sleepModeBtn')}
+                    </Text>
+                    <Text
+                      style={
+                        premium
+                          ? style.setting_content_description
+                          : style.setting_content_description_free
+                      }>
+                      {SleepStore.sleepCounter < 1
+                        ? t('setting.sleepModeClosed')
+                        : getremainingTime(SleepStore.sleepCounter)}
+                    </Text>
+                  </Pressable>
                 </View>
               </View>
               <View style={style.contact_container}>
@@ -185,8 +229,9 @@ const Index = ({ThemeStore}) => {
                   </Text>
                 </View>
                 <View style={style.setting_content_center}>
-                  <TouchableOpacity
+                  <Pressable
                     style={style.setting_content_item}
+                    android_ripple={{color: '#ccc'}}
                     onPress={sendEmail}>
                     <Text style={style.setting_content_title}>
                       {t('setting.contact.contactUsLabel')}
@@ -194,19 +239,23 @@ const Index = ({ThemeStore}) => {
                     <Text style={style.setting_content_description}>
                       {t('setting.contact.contactUsDescription')}
                     </Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
+                  </Pressable>
+                  <Pressable
                     style={style.setting_content_item}
-                    onPress={openInstagramProfile}>
+                    android_ripple={{color: '#ccc'}}
+                    onPress={() =>
+                      openInstagramProfile(DataStore.instagramUrl)
+                    }>
                     <Text style={style.setting_content_title}>
                       {t('setting.contact.instagramTitle')}
                     </Text>
                     <Text style={style.setting_content_description}>
                       {t('setting.contact.instagramDescription')}
                     </Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
+                  </Pressable>
+                  <Pressable
                     style={style.setting_content_item}
+                    android_ripple={{color: '#ccc'}}
                     onPress={openTerms}>
                     <Text style={style.setting_content_title}>
                       {t('setting.contact.termsTitle')}
@@ -214,9 +263,10 @@ const Index = ({ThemeStore}) => {
                     <Text style={style.setting_content_description}>
                       {t('setting.contact.termsDescription')}
                     </Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
+                  </Pressable>
+                  <Pressable
                     style={style.setting_content_item}
+                    android_ripple={{color: '#ccc'}}
                     onPress={openPrivacy}>
                     <Text style={style.setting_content_title}>
                       {t('setting.contact.privacyTitle')}
@@ -224,7 +274,7 @@ const Index = ({ThemeStore}) => {
                     <Text style={style.setting_content_description}>
                       {t('setting.contact.privacyDescription')}
                     </Text>
-                  </TouchableOpacity>
+                  </Pressable>
                 </View>
               </View>
               <View style={[style.contact_container, style.bottomContent]}>
@@ -234,8 +284,9 @@ const Index = ({ThemeStore}) => {
                   </Text>
                 </View>
                 <View style={style.setting_content_center}>
-                  <TouchableOpacity
+                  <Pressable
                     style={style.setting_content_item}
+                    android_ripple={{color: '#ccc'}}
                     onPress={() => setVisiableChangeColorModal(true)}>
                     <Text style={style.setting_content_title}>
                       {t('setting.app.versionTitle')}
@@ -244,7 +295,7 @@ const Index = ({ThemeStore}) => {
                       {VersionNumber.appVersion} -{' '}
                       {t('setting.app.versionDescription')}
                     </Text>
-                  </TouchableOpacity>
+                  </Pressable>
                 </View>
               </View>
             </View>
@@ -262,6 +313,11 @@ const Index = ({ThemeStore}) => {
         closeModal={() => setVisiableChangeLanguageModal(false)}
         setLanguage={setLanguage}
       />
+
+      <SleepModal
+        isOpen={isVisiableSleepModal}
+        closeModal={() => setVisiableSleepModal(false)}
+      />
       {/* <TermsModal
         isOpen={isVisiableTermsModal}
         closeModal={() => setVisiableTermsModal(false)}
@@ -274,4 +330,9 @@ const Index = ({ThemeStore}) => {
   );
 };
 
-export default inject('PlayerStore', 'ThemeStore')(observer(Index));
+export default inject(
+  'PlayerStore',
+  'ThemeStore',
+  'SleepStore',
+  'DataStore',
+)(observer(Index));

@@ -24,7 +24,6 @@ const ChangeColorModal = ({isOpen, closeModal, ThemeStore}) => {
   const changeMode = mode => {
     setActiveMode(mode);
     ThemeStore.updateTheme(mode);
-    closeModal();
   };
 
   const styles = StyleSheet.create({
@@ -68,7 +67,7 @@ const ChangeColorModal = ({isOpen, closeModal, ThemeStore}) => {
       animationOut="slideOutDown"
       backdropOpacity={0.5} // Modal dışındaki arkaplanın şeffaflık değeri
       backdropColor="black" // Modal dışındaki arkaplan rengi
-    >
+      onBackdropPress={closeModal}>
       <View style={styles.modalContainer}>
         <View style={styles.modalContent}>
           <View style={styles.header}>

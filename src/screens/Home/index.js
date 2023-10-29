@@ -23,7 +23,7 @@ const reward_id = 'ca-app-pub-7806664132415144/8787009941';
 
 const Home = ({ThemeStore, DataStore, AdStore}) => {
   const theme = ThemeStore.currentMode;
-
+  const premium = DataStore.premium;
   const [chanells, setChanells] = useState([]);
   const [loading, setLoading] = useState(true);
   const [newVersion, setNewVersion] = useState(false);
@@ -32,7 +32,7 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
     React.useCallback(() => {
       return () => {
         AdStore.decrementCounter();
-        if (AdStore.adCounter < 1) {
+        if (AdStore.adCounter < 1 && !premium) {
           RewardAds(reward_id);
           AdStore.resetCounter();
         }
@@ -82,7 +82,7 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
     const max = 1;
     const random = Math.floor(Math.random() * (max - min + 1)) + min;
 
-    if (random === 0) {
+    if (random === 0 && !premium) {
       StarterAds(reward_id);
     }
   };
@@ -116,16 +116,18 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
         </View>
       ) : (
         <View style={style.content}>
-          <BannerAd
-            size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-            unitId="ca-app-pub-7806664132415144/7967121981"
-            onAdLoaded={() => {
-              console.log('Advert loaded');
-            }}
-            onAdFailedToLoad={error => {
-              console.error('Advert failed to load: ', error);
-            }}
-          />
+          {!premium && (
+            <BannerAd
+              size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
+              unitId="ca-app-pub-7806664132415144/7967121981"
+              onAdLoaded={() => {
+                console.log('Advert loaded');
+              }}
+              onAdFailedToLoad={error => {
+                console.error('Advert failed to load: ', error);
+              }}
+            />
+          )}
 
           <ScrollView
             showsVerticalScrollIndicator={false}
@@ -140,12 +142,12 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
               </View>
             </View>
           </ScrollView>
-          <UpdateModal
-            isOpen={newVersion}
-            closeModal={() => setVisiablePrivacyModal(false)}
-          />
         </View>
       )}
+      <UpdateModal
+        isOpen={newVersion}
+        closeModal={() => setVisiablePrivacyModal(false)}
+      />
     </>
   );
 };

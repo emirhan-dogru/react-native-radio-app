@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, TouchableOpacity, Image, Text} from 'react-native';
+import {View, StyleSheet, Pressable, Image, Text} from 'react-native';
 import {convertFirstLetterToUpperCase} from '../../helpers';
 import {observer, inject} from 'mobx-react';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -14,7 +14,7 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
   const style = StyleSheet.create({
     section_item: {
       flexDirection: 'row',
-      marginBottom: 20,
+      paddingVertical: 10,
       paddingHorizontal: 10,
     },
     left: {
@@ -32,7 +32,12 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
       justifyContent: 'center',
     },
     description_title: {
-      color: theme === 'light' ? '#111b21' : '#e9edef',
+      color:
+        item.id === PlayerStore?.player?.id
+          ? '#FF8F00'
+          : theme === 'light'
+          ? '#111b21'
+          : '#e9edef',
       fontSize: 17,
       fontWeight: '700',
     },
@@ -127,8 +132,9 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
 
   return (
     <>
-      <TouchableOpacity
+      <Pressable
         style={style.section_item}
+        android_ripple={{color: '#ccc'}}
         onPress={() => openStream(data)}>
         <View style={style.left}>
           <View>
@@ -149,16 +155,18 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
             </Text>
           </View>
         </View>
-        <TouchableOpacity
+
+        <Pressable
           style={style.right}
+          android_ripple={{color: '#ccc', borderless: true}}
           onPress={() => DataStore.likeOrDislike(data)}>
           <Icon
             name={index !== -1 ? 'heart' : 'heart-o'}
             style={style.icon}
             size={20}
           />
-        </TouchableOpacity>
-      </TouchableOpacity>
+        </Pressable>
+      </Pressable>
     </>
   );
 };

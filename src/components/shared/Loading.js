@@ -45,14 +45,18 @@ const Loading = ({ThemeStore, DataStore, LanguageStore}) => {
   const navigation = useNavigation();
 
   useEffect(() => {
-    LanguageStore.Bootstraper();
     Db.ref('/app/version').on('value', snapshot => {
       const updatedVersion = snapshot.val().updatedVersion;
+
+      DataStore.googlePlayUrl = snapshot.val().googlePlayUrl;
+
+      Db.ref('/app/config/social').on('value', Socialsnapshot => {
+        DataStore.instagramUrl = Socialsnapshot.val().instagram;
+      });
 
       if (updatedVersion > VersionNumber.buildVersion) {
         DataStore.newVersion = true;
         DataStore.currentVersion = snapshot.val().currentVersion;
-        DataStore.googlePlayUrl = snapshot.val().googlePlayUrl;
       }
     });
 

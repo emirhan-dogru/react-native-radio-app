@@ -44,6 +44,10 @@ class PlayerStore {
     this.player = null;
   };
 
+  setPause(data) {
+    this.pause = data;
+  }
+
   startCountdown = () => {
     if (!this.counting) {
       this.interval = setInterval(() => {

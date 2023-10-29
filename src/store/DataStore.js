@@ -3,6 +3,7 @@ import Db from '../config/Db';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 class DataStore {
+  premium = false;
   chanells = [];
   chanellsLoading = true;
 
@@ -15,6 +16,7 @@ class DataStore {
   newVersion = false;
   currentVersion = '';
   googlePlayUrl = '';
+  instagramUrl = '';
 
   constructor() {
     makeAutoObservable(this, {
@@ -61,11 +63,11 @@ class DataStore {
 
     const favoriteChanell = JSON.parse(value) || [];
     this.favorite = favoriteChanell;
-    console.log(this.favorite);
+    //console.log(this.favorite);
   };
 
   likeOrDislike = async item => {
-    console.log(item);
+    //console.log(item);
     const index = this.favorite.findIndex(channel => channel.id === item.id);
     let updatedFavorites = [];
     const value = await AsyncStorage.getItem('favorite-chanell');

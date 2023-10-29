@@ -47,6 +47,9 @@
       "radioEnglish": "English",
       "radioDefault": "System Default"
     },
+    "sleepModeBtn": "Sleep Mode",
+    "sleepModeClosed": "Off",
+    "sleepModeModalTitle": "Sleep Timer",
     "contact": {
       "title": "Contact",
       "contactUsLabel": "Contact Us",
@@ -69,5 +72,38 @@
       "versionTitle": "Version",
       "versionDescription": "Radio FM Android"
     }
+  },
+  "drawer": {
+    "allChanellBtn": "All Radios",
+    "FavoriteChanellBtn": "Favorites",
+    "CategoryChanellBtn": "Categories",
+    "appLanguageBtn": "Application Language",
+    "appLanguage": "English",
+    "sleepModeBtn": "Sleep Mode",
+    "sleepModeClosed": "Off",
+    "settingsBtn": "Options",
+    "commentWriteBtn": "Write a Comment",
+    "followWeBtn": "Follow Us"
+  },
+  "pay": {
+    "propertyTitle1": "3 days free trial",
+    "propertyTitle2": "Sleep Timer",
+    "PropertyDescription2": "Fall asleep to your favorite radios stations.",
+    "propertyTitle3": "No Visual Ads",
+    "PropertyDescription3": "All Banner and full screen ads will stop showing.",
+    "seperatorText": "Choose Plan",
+    "payItemDiscount": "Best Choice 60% off",
+    "annualType": "per year",
+    "mouthlyType": "per month",
+    "moutlyPrice": "Mountly",
+    "yearlyPrice": "Yearly",
+    "paymentBtn": "Try Free",
+    "planStepheaderTitle": "How your free trial works",
+    "planStepTitle1": "Today",
+    "planStepDescription1": "Your trial period begins, take advantage of all RadioFm Pro features.",
+    "planStepDescription2": "Your trial period ends. You won't be charged it you cancel before end day.",
+    "planStepDescription3": "Your account is charged. Your subscription will automatically renew for the same term unless you cancel.",
+    "BottomDescription": " You annual or monthly subscription will automatically renew for the same term unless you cancel at least 24 hours pior to the end of the current term. When cancelled, your subscription will then cease at the end of the current term. Cancel any time in Subscription on Google Play.",
+    "BottomTermsTitle": "View Terms & Conditions"
   }
 }

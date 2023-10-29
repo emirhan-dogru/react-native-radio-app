@@ -11,9 +11,10 @@ import {
   TestIds,
 } from 'react-native-google-mobile-ads';
 
-const Player = ({PlayerStore, AdStore}) => {
+const Player = ({PlayerStore, AdStore, DataStore}) => {
   const [pause, setPause] = useState(false);
   const [loading, setLoading] = useState(true);
+  const premium = DataStore.premium;
 
   useEffect(() => {
     // MusicControl.enableBackgroundMode(true);
@@ -28,9 +29,13 @@ const Player = ({PlayerStore, AdStore}) => {
         pause: PlayerStore.pause,
       }),
       ({counter, pause}) => {
-        if (counter === 0 && pause) {
+        if (counter === 0 && pause && !premium) {
           const reward_id = 'ca-app-pub-7806664132415144/7147900301';
           showAds(reward_id, (counterRefresh = true));
+        }
+
+        if (pause) {
+          setPause(true);
         }
       },
     );
@@ -86,7 +91,7 @@ const Player = ({PlayerStore, AdStore}) => {
   const RadioBreakads = () => {
     AdStore.decrementRadioCounter();
     console.log(AdStore.radioCounter);
-    if (AdStore.radioCounter < 1) {
+    if (AdStore.radioCounter < 1 && !premium) {
       const reward_id = 'ca-app-pub-7806664132415144/3988557950';
       showAds(reward_id, (counterRefresh = false));
 
@@ -170,4 +175,4 @@ const style = StyleSheet.create({
   },
 });
 
-export default inject('PlayerStore', 'AdStore')(observer(Player));
+export default inject('PlayerStore', 'AdStore', 'DataStore')(observer(Player));
