@@ -230,9 +230,7 @@ const Drawer = ({navigation, ThemeStore, AdStore, SleepStore, DataStore}) => {
                 <IonIcon name="language" style={style.itemIcon} />
               </View>
               <View style={style.right}>
-                <Text style={style.itemText}>
-                  {t('drawer.appLanguageBtn')} - {t('drawer.appLanguage')}
-                </Text>
+                <Text style={style.itemText}>{t('drawer.appLanguageBtn')}</Text>
               </View>
             </Pressable>
 

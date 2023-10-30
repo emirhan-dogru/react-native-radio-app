@@ -27,23 +27,22 @@ class LanguageStore {
     currentLanguage()
       .then(language => {
         this.currentLanguage = language;
+        // Dil ayarı güncellendikten sonra i18n yapılandırması yapılır
+        i18n.use(initReactI18next).init({
+          resources: {
+            en: {translation: en},
+            tr: {translation: tr},
+          },
+          lng: this.currentLanguage, // Varsayılan dil
+          fallbackLng: this.currentLanguage === 'tr' ? 'en' : 'tr', // Yedek dil
+          interpolation: {
+            escapeValue: false,
+          },
+        });
       })
       .catch(error => {
         console.error('Dil alınırken bir hata oluştu:', error);
       });
-
-    // Dil ayarı güncellendikten sonra i18n yapılandırması yapılır
-    i18n.use(initReactI18next).init({
-      resources: {
-        en: {translation: en},
-        tr: {translation: tr},
-      },
-      lng: this.currentLanguage, // Varsayılan dil
-      fallbackLng: this.currentLanguage === 'tr' ? 'en' : 'tr', // Yedek dil
-      interpolation: {
-        escapeValue: false,
-      },
-    });
   }
 }
 

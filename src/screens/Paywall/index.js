@@ -53,6 +53,7 @@ const PaywallScreen = () => {
         }
       } catch (e) {
         Alert.alert('Error getting offers', e.message);
+        navigation.goBack();
       }
     };
 
