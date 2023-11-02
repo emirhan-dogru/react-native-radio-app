@@ -41,20 +41,27 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
   );
 
   useEffect(() => {
+    var desiredCountry = DataStore.country; // Arzu edilen ülke değeri
+    var limit = 500;
     Db.ref('/chanells')
+
       .once('value')
       .then(snapshot => {
         var chanell = [];
         snapshot.forEach(items => {
           items.forEach(item => {
-            chanell.push({...item.val(), id: item.key});
+            const data = item.val();
+            if (data.country === desiredCountry) {
+              chanell.push({...item.val(), id: item.key});
+            }
           });
         });
-
+        chanell = chanell.slice(0, limit);
+        console.log(chanell);
         // Alfabetik sıralama yapın
         chanell.sort((a, b) => {
-          const nameA = a.title.toLowerCase(); // Varsayılan olarak küçük harfe çevirin
-          const nameB = b.title.toLowerCase(); // Varsayılan olarak küçük harfe çevirin
+          const nameA = a.title.toLowerCase();
+          const nameB = b.title.toLowerCase();
 
           if (nameA < nameB) {
             return -1;
@@ -116,19 +123,6 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
         </View>
       ) : (
         <View style={style.content}>
-          {!premium && (
-            <BannerAd
-              size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-              unitId="ca-app-pub-7806664132415144/7967121981"
-              onAdLoaded={() => {
-                console.log('Advert loaded');
-              }}
-              onAdFailedToLoad={error => {
-                console.error('Advert failed to load: ', error);
-              }}
-            />
-          )}
-
           <ScrollView
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}>

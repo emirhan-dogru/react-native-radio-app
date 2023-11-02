@@ -1,43 +1,36 @@
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, Text, ActivityIndicator} from 'react-native';
+import {View, StyleSheet, Text, ActivityIndicator, Image} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import {observer, inject} from 'mobx-react';
 import {useNavigation} from '@react-navigation/native';
 import Db from '../../config/Db';
 import VersionNumber from 'react-native-version-number';
+import axios from 'axios';
 
 const Loading = ({ThemeStore, DataStore, LanguageStore}) => {
   const {currentMode} = ThemeStore;
   const style = StyleSheet.create({
     content: {
       flex: 1,
-      backgroundColor: currentMode === 'light' ? '#FF8F00' : '#222E35',
-      flexDirection: 'column',
-    },
-    logo_content: {
-      flex: 12,
-      justifyContent: 'flex-end',
-      alignItems: 'center',
-    },
-    logo_title: {
-      fontSize: 45,
-      fontWeight: '900',
-      color: '#fff',
-    },
-    loading_content: {
-      flex: 10,
-      justifyContent: 'flex-end',
+      backgroundColor: currentMode === 'light' ? '#fff' : '#222E35',
+      justifyContent: 'center',
       alignItems: 'center',
     },
 
-    indicator_content: {
-      paddingVertical: 35,
+    logo: {
+      height: 90,
+      width: 125,
     },
-    version_content: {
-      paddingBottom: 10,
+
+    indicator: {
+      position: 'absolute',
+      bottom: 60,
+      color: currentMode === 'light' ? '#ff8e01' : '#8696a0',
     },
     version_text: {
-      color: currentMode === 'light' ? '#fff' : '#8696a0',
+      position: 'absolute',
+      bottom: 10,
+      color: currentMode === 'light' ? '#ff8e01' : '#8696a0',
       fontSize: 15,
     },
   });
@@ -60,6 +53,16 @@ const Loading = ({ThemeStore, DataStore, LanguageStore}) => {
       }
     });
 
+    axios
+      .get('http://ip-api.com/json')
+      .then(response => {
+        const country = response.data.country.toLowerCase();
+        DataStore.country = country;
+      })
+      .catch(error => {
+        console.error('Ülke kodu alınamadı', error);
+      });
+
     setTimeout(() => {
       navigation.navigate('Home');
     }, 4000);
@@ -68,15 +71,31 @@ const Loading = ({ThemeStore, DataStore, LanguageStore}) => {
   return (
     <>
       <View style={style.content}>
+        <Image
+          style={style.logo}
+          source={require('../../../assets/logo/loader_logo.png')}
+        />
+        <ActivityIndicator
+          style={style.indicator}
+          animating={true}
+          color={currentMode === 'light' ? '#ff8e01' : '#FF8F00'}
+          size={50}
+        />
+        <Text style={style.version_text}>{VersionNumber.appVersion}</Text>
+      </View>
+      {/* <View style={style.content}>
         <View style={style.logo_content}>
-          <Text style={style.logo_title}>RadioFm</Text>
+          <Image
+            style={style.logo_title}
+            source={require('../../../assets/logo/loader_logo.png')}
+          />
         </View>
 
         <View style={style.loading_content}>
           <View style={style.indicator_content}>
             <ActivityIndicator
               animating={true}
-              color={currentMode === 'light' ? '#fff' : '#FF8F00'}
+              color={currentMode === 'light' ? '#ff8e01' : '#FF8F00'}
               size={50}
             />
           </View>
@@ -84,7 +103,7 @@ const Loading = ({ThemeStore, DataStore, LanguageStore}) => {
             <Text style={style.version_text}>{VersionNumber.appVersion}</Text>
           </View>
         </View>
-      </View>
+      </View> */}
     </>
   );
 };

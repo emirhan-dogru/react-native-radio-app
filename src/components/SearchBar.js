@@ -26,18 +26,19 @@ const SearchFilter = props => {
 
   const style = StyleSheet.create({
     header: {
-      paddingHorizontal: 10,
+      paddingHorizontal: 15,
       paddingVertical: 15,
     },
     searchContent: {
       flexDirection: 'row',
     },
     search_icon: {
-      paddingRight: 15,
       alignItems: 'center',
       paddingVertical: 10,
     },
     input: {
+      fontFamily: 'Roboto-Light',
+      marginLeft: 15,
       backgroundColor: theme === 'light' ? '#f0f2f5' : '#222E35',
       flex: 1,
       height: 40,

@@ -15,7 +15,7 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
     section_item: {
       flexDirection: 'row',
       paddingVertical: 10,
-      paddingHorizontal: 10,
+      paddingHorizontal: 15,
     },
     left: {
       flex: 1,
@@ -32,6 +32,7 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
       justifyContent: 'center',
     },
     description_title: {
+      fontFamily: 'Roboto-Bold',
       color:
         item.id === PlayerStore?.player?.id
           ? '#FF8F00'
@@ -39,7 +40,6 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
           ? '#111b21'
           : '#e9edef',
       fontSize: 17,
-      fontWeight: '700',
     },
     description_subtitle: {
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
@@ -49,10 +49,12 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
     },
     right: {
       justifyContent: 'center',
-      paddingRight: 5,
     },
     icon: {
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
+    },
+    active_icon: {
+      color: theme === 'light' ? '#FF8F00' : '#8696a0',
     },
     adsBanner: {
       paddingBottom: 25,
@@ -160,11 +162,11 @@ const Index = ({item, PlayerStore, ThemeStore, DataStore}) => {
           style={style.right}
           android_ripple={{color: '#ccc', borderless: true}}
           onPress={() => DataStore.likeOrDislike(data)}>
-          <Icon
-            name={index !== -1 ? 'heart' : 'heart-o'}
-            style={style.icon}
-            size={20}
-          />
+          {index !== -1 ? (
+            <Icon name={'star'} style={style.active_icon} size={20} />
+          ) : (
+            <Icon name={'star-o'} style={style.icon} size={20} />
+          )}
         </Pressable>
       </Pressable>
     </>

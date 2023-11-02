@@ -44,9 +44,14 @@ const Index = ({ThemeStore, route, SleepStore, DataStore}) => {
     });
 
     const appLanguage = route.params?.appLanguage;
+    const appTheme = route.params?.appTheme;
     if (appLanguage) {
       setTimeout(() => {
         setVisiableChangeLanguageModal(true);
+      }, 500);
+    } else if (appTheme) {
+      setTimeout(() => {
+        setVisiableChangeColorModal(true);
       }, 500);
     }
   }, []);

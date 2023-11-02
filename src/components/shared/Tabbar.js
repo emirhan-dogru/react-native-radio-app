@@ -55,21 +55,9 @@ const TabBar = ({
   const {currentMode} = ThemeStore;
 
   const style = StyleSheet.create({
-    btn: {
-      width: tab_item_width,
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingBottom: 5,
-      height: 40,
-      backgroundColor: currentMode === 'light' ? '#FF8F00' : '#222E35',
-    },
-    text: {
-      color: currentMode === 'light' ? 'white' : '#FF8F00',
-      fontWeight: 'bold',
-    },
     tabBarIndicator: {
       position: 'absolute',
-      borderBottomColor: currentMode === 'light' ? 'white' : '#FF8F00',
+      borderBottomColor: currentMode === 'dark' && '#FF8F00',
       borderBottomWidth: 3,
       bottom: 0,
     },
@@ -133,6 +121,26 @@ const TabBar = ({
               : (currentName = 'Favorites');
           }
 
+          const style = StyleSheet.create({
+            btn: {
+              width: tab_item_width,
+              alignItems: 'center',
+              justifyContent: 'center',
+              paddingBottom: 5,
+              height: 40,
+              backgroundColor: currentMode === 'light' ? 'white' : '#222E35',
+            },
+            text: {
+              fontFamily: 'Roboto-Medium',
+              color: currentMode === 'light' ? 'gray' : '#fdb456',
+              //fontWeight: 'bold',
+            },
+            focused_text: {
+              fontFamily: 'Roboto-Medium',
+              color: currentMode === 'light' ? '#000' : '#FF8F00',
+            },
+          });
+
           return (
             <TouchableOpacity
               key={route.name}
@@ -143,7 +151,10 @@ const TabBar = ({
               onPress={onPress}
               onLongPress={onLongPress}
               style={style.btn}>
-              <Animated.Text style={style.text}>{currentName}</Animated.Text>
+              <Animated.Text
+                style={isFocused ? style.focused_text : style.text}>
+                {currentName}
+              </Animated.Text>
             </TouchableOpacity>
           );
         })}

@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 class DataStore {
   premium = false;
+  country = '';
   chanells = [];
   chanellsLoading = true;
 

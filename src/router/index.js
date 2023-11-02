@@ -82,29 +82,12 @@ const DrawerNavigator = () => {
     </Drawer.Navigator>
   );
 };
-// import Login from '../screens/Auth/login';
-// import Register from '../screens/Auth/register';
-
-// export const AuthStack = () => {
-//   return (
-//     <Stack.Navigator initalRouteName={'Login'}>
-//       <Stack.Screen name="Login" component={Login} options={HomeStackOptions} />
-//       <Stack.Screen
-//         name="Register"
-//         component={Register}
-//         options={HomeStackOptions}
-//       />
-//     </Stack.Navigator>
-//   );
-// };
 
 import TabBar from '../components/shared/Tabbar';
 
 const BottomNavigator = () => {
   return (
-    <Tab.Navigator
-      initialRouteName={'HomeIndex'}
-      tabBar={props => <TabBar {...props} />}>
+    <Tab.Navigator tabBar={props => <TabBar {...props} />}>
       <Tab.Screen name={'HomeIndex'} component={HomeStack} />
       <Tab.Screen name={'Category'} component={FilterStack} />
       <Tab.Screen name={'Favorite'} component={FavoriteStack} />
@@ -112,77 +95,8 @@ const BottomNavigator = () => {
   );
 };
 
-// const BottomNavigator = () => {
-//   return (
-//     <Tab.Navigator
-//       initialRouteName={'HomeIndex'}
-//       screenOptions={{
-//         tabBarActiveTintColor: '#fff',
-//         tabBarStyle: {
-//           backgroundColor: '#000',
-//           opacity: 0.8,
-//           position: 'absolute',
-//           borderTopWidth: 0,
-//           elevation: 0,
-//           height: 60,
-//           paddingHorizontal: 30,
-//         },
-//         headerShown: false,
-//       }}>
-//       <Tab.Screen
-//         name={'HomeIndex'}
-//         component={HomeStack}
-//         options={{
-//           tabBarLabel: 'Ana sayfa',
-//           tabBarIcon: ({color, size}) => (
-//             <Icon
-//               name="home"
-//               color={color}
-//               size={size}
-//               style={{marginTop: 10}}
-//             />
-//           ),
-//         }}
-//       />
-//       <Tab.Screen
-//         name={'Search'}
-//         component={FilterStack}
-//         options={{
-//           tabBarLabel: 'Ara',
-
-//           tabBarIcon: ({color, size}) => (
-//             <Icon
-//               name="search"
-//               color={color}
-//               size={size}
-//               style={{marginTop: 10}}
-//             />
-//           ),
-//         }}
-//       />
-//       <Tab.Screen
-//         name={'Favorite'}
-//         component={AuthStack}
-//         options={{
-//           tabBarLabel: 'Favoriler',
-
-//           tabBarIcon: ({color, size}) => (
-//             <Icon
-//               name="heart"
-//               color={color}
-//               size={size}
-//               style={{marginTop: 10}}
-//             />
-//           ),
-//         }}
-//       />
-//     </Tab.Navigator>
-//   );
-// };
-
 import Loader from '../components/shared/Loading';
 import Paywall from '../screens/Paywall';
-import Home from '../screens/Home/index';
 
 const AppNavigationContainer = () => {
   return (

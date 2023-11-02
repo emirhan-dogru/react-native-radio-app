@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   TextInput,
   Pressable,
+  Image,
 } from 'react-native';
 import auth from '@react-native-firebase/auth';
 import Modal from 'react-native-modal';
@@ -85,11 +86,20 @@ const Header = ({ThemeStore, AdStore, DataStore}) => {
       paddingHorizontal: 15,
       paddingBottom: 15,
 
-      backgroundColor: currentMode === 'light' ? '#FF8F00' : '#222E35',
+      backgroundColor: currentMode === 'light' ? '#fff' : '#222E35',
+    },
+    left: {
+      flexDirection: 'row',
+      alignItems: 'center',
     },
     right: {
       flexDirection: 'row',
       alignItems: 'center',
+    },
+    logo: {
+      marginLeft: 15,
+      height: 25,
+      width: 120,
     },
     premium_btn: {
       position: 'absolute',
@@ -182,12 +192,12 @@ const Header = ({ThemeStore, AdStore, DataStore}) => {
     },
     drawerBar: {
       fontSize: 25,
-      color: '#fff',
+      color: currentMode === 'light' ? '#000' : '#fff',
       paddingVertical: 5,
     },
     searchIcon: {
       fontSize: 20,
-      color: '#fff',
+      color: currentMode === 'light' ? '#000' : '#fff',
       paddingVertical: 5,
     },
   });
@@ -195,26 +205,47 @@ const Header = ({ThemeStore, AdStore, DataStore}) => {
   return (
     <>
       <View style={style.header}>
-        <View>
+        <View style={style.left}>
           <Pressable
             onPress={() => navigation.openDrawer()}
             style={style.contentItem}
             android_ripple={{color: '#ccc', borderless: true}}>
             <OIcon name="three-bars" style={style.drawerBar} />
           </Pressable>
+          {premium ? (
+            currentMode === 'light' ? (
+              <Image
+                style={style.logo}
+                source={require('../../../assets/logo/logo_premium_dark.png')}
+              />
+            ) : (
+              <Image
+                style={style.logo}
+                source={require('../../../assets/logo/logo_premium_light.png')}
+              />
+            )
+          ) : currentMode === 'light' ? (
+            <Image
+              style={style.logo}
+              source={require('../../../assets/logo/logo_dark.png')}
+            />
+          ) : (
+            <Image
+              style={style.logo}
+              source={require('../../../assets/logo/logo_light.png')}
+            />
+          )}
         </View>
-        <View>
-          <Text style={style.name}>RadioFm</Text>
-        </View>
+        <View></View>
         <View style={style.right}>
-          {!premium && (
+          {/* {!premium && (
             <Pressable
               style={style.premium_btn}
               onPress={() => navigation.navigate('Paywall')}
               android_ripple={{color: '#ccc'}}>
               <Text style={style.premium_btn_text}>Premium</Text>
             </Pressable>
-          )}
+          )} */}
 
           <Pressable
             style={style.header_btn}

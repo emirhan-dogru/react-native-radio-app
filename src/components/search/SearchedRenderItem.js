@@ -29,7 +29,7 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
     section_item: {
       flexDirection: 'row',
       paddingVertical: 5,
-      paddingHorizontal: 10,
+      paddingHorizontal: 15,
     },
     left: {
       flex: 1,
@@ -46,6 +46,7 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
       justifyContent: 'center',
     },
     description_title: {
+      fontFamily: 'Roboto-Bold',
       color:
         item.id === PlayerStore?.player?.id
           ? '#FF8F00'
@@ -53,7 +54,6 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
           ? '#111b21'
           : '#e9edef',
       fontSize: 17,
-      fontWeight: '700',
     },
     description_subtitle: {
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
@@ -66,6 +66,9 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
     },
     icon: {
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
+    },
+    active_icon: {
+      color: theme === 'light' ? '#FF8F00' : '#8696a0',
     },
   });
 
@@ -150,11 +153,11 @@ const searchedRenderItem = ({PlayerStore, item, ThemeStore, DataStore}) => {
         style={style.right}
         android_ripple={{color: '#ccc', borderless: true}}
         onPress={() => DataStore.likeOrDislike(data)}>
-        <Icon
-          name={index !== -1 ? 'heart' : 'heart-o'}
-          style={style.icon}
-          size={20}
-        />
+        {index !== -1 ? (
+          <Icon name={'star'} style={style.active_icon} size={20} />
+        ) : (
+          <Icon name={'star-o'} style={style.icon} size={20} />
+        )}
       </Pressable>
     </Pressable>
   );

@@ -77,7 +77,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
     section_item: {
       flexDirection: 'row',
       paddingVertical: 10,
-      paddingHorizontal: 10,
+      paddingHorizontal: 15,
     },
     left: {
       flex: 1,
@@ -102,10 +102,12 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
     },
     right: {
       justifyContent: 'center',
-      paddingRight: 5,
     },
     icon: {
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
+    },
+    active_icon: {
+      color: theme === 'light' ? '#FF8F00' : '#8696a0',
     },
     notFavoriteContent: {
       justifyContent: 'center',
@@ -113,6 +115,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
       height: '88%',
     },
     notFavoriteTitle: {
+      fontFamily: 'Lato-Black',
       color: theme === 'light' ? '#41525d' : '#d1d7db',
       fontSize: 19,
       marginBottom: 10,
@@ -121,6 +124,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
       textAlign: 'center',
     },
     notFavoriteSubtitle: {
+      fontFamily: 'Lato-Regular',
       color: theme === 'light' ? '#667781' : '#8696a0',
       fontSize: 13,
       paddingHorizontal: 30,
@@ -157,6 +161,7 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
 
     const styles = StyleSheet.create({
       description_title: {
+        fontFamily: 'Roboto-Bold',
         color:
           item.id === PlayerStore?.player?.id
             ? '#FF8F00'
@@ -164,7 +169,6 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
             ? '#111b21'
             : '#e9edef',
         fontSize: 17,
-        fontWeight: '700',
       },
     });
     return (
@@ -195,11 +199,11 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
           style={style.right}
           android_ripple={{color: '#ccc', borderless: true}}
           onPress={() => DataStore.likeOrDislike(data)}>
-          <Icon
-            name={index !== -1 ? 'heart' : 'heart-o'}
-            style={style.icon}
-            size={20}
-          />
+          {index !== -1 ? (
+            <Icon name={'star'} style={style.active_icon} size={20} />
+          ) : (
+            <Icon name={'star-o'} style={style.icon} size={20} />
+          )}
         </Pressable>
       </Pressable>
     );
@@ -226,7 +230,11 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
         </ScrollView>
       ) : (
         <View style={style.notFavoriteContent}>
-          <Icon name="heart-o" size={30} style={style.notFavoriteIcon} />
+          <Icon
+            name="star-o"
+            size={40}
+            style={[style.notFavoriteIcon, {marginBottom: 10}]}
+          />
           <Text style={style.notFavoriteTitle}>
             {t('favorite.notFoundTitle')}
           </Text>

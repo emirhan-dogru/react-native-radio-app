@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import {observer, inject} from 'mobx-react';
 import SearchBar from '../../components/SearchBar';
-import Icon from 'react-native-vector-icons/FontAwesome5';
+import Icon from 'react-native-vector-icons/Ionicons';
 import Db from '../../config/Db';
 import SearchedRenderItem from '../../components/search/SearchedRenderItem';
 import {convertFirstLetterToUpperCase} from '../../helpers';
@@ -163,10 +163,11 @@ const Index = ({PlayerStore, ThemeStore, DataStore, AdStore}) => {
       //paddingHorizontal: 5,
     },
     section_title: {
+      fontFamily: 'Roboto-Black',
       color: theme === 'light' ? '#111b21' : '#d1d7db',
       fontSize: 20,
       fontWeight: '900',
-      paddingHorizontal: 10,
+      paddingHorizontal: 15,
     },
 
     section_content: {},
@@ -200,7 +201,7 @@ const Index = ({PlayerStore, ThemeStore, DataStore, AdStore}) => {
       justifyContent: 'center',
     },
     close_icon: {
-      fontSize: 20,
+      fontSize: 30,
       color: theme === 'light' ? '#3b4a54' : '#d1d7db',
     },
 
@@ -210,14 +211,15 @@ const Index = ({PlayerStore, ThemeStore, DataStore, AdStore}) => {
       height: '88%',
     },
     notRecentTitle: {
+      fontFamily: 'Lato-Black',
       color: theme === 'light' ? '#41525d' : '#d1d7db',
       fontSize: 19,
       marginBottom: 10,
-      fontWeight: 'bold',
       paddingHorizontal: 30,
       textAlign: 'center',
     },
     notRecentSubtitle: {
+      fontFamily: 'Lato-Regular',
       color: theme === 'light' ? '#667781' : '#8696a0',
       fontSize: 13,
       paddingHorizontal: 30,
@@ -250,6 +252,7 @@ const Index = ({PlayerStore, ThemeStore, DataStore, AdStore}) => {
 
     const styles = StyleSheet.create({
       description_title: {
+        fontFamily: 'Roboto-Bold',
         color:
           item.id === PlayerStore?.player?.id
             ? '#FF8F00'
@@ -257,7 +260,6 @@ const Index = ({PlayerStore, ThemeStore, DataStore, AdStore}) => {
             ? '#111b21'
             : '#e9edef',
         fontSize: 17,
-        fontWeight: '700',
       },
     });
 
@@ -289,7 +291,7 @@ const Index = ({PlayerStore, ThemeStore, DataStore, AdStore}) => {
           style={style.right}
           android_ripple={{color: '#ccc', borderless: true}}
           onPress={() => removeItem(data)}>
-          <Icon name="times" size={20} style={style.close_icon} />
+          <Icon name="close-outline" style={style.close_icon} />
         </Pressable>
       </Pressable>
     );
