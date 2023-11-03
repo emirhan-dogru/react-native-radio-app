@@ -7,13 +7,12 @@ import {
   Dimensions,
 } from 'react-native';
 import Header from './Header';
-import {currentLanguage} from '../../helpers';
 import {observer, inject} from 'mobx-react';
 import {useTranslation} from 'react-i18next';
 const {width} = Dimensions.get('window');
-const tab_item_width = width * 0.34;
 
-const TabBarIndicator = ({state, style}) => {
+const TabBarIndicator = ({state, style, premium}) => {
+  const tab_item_width = premium ? width * 0.5 : width * 0.34;
   const [translateValue, setTranslateValue] = useState(
     new Animated.Value(tab_item_width),
   );
@@ -49,10 +48,16 @@ const TabBar = ({
   navigation,
   position,
   ThemeStore,
-  LanguageStore,
+  DataStore,
 }) => {
   const {i18n} = useTranslation();
   const {currentMode} = ThemeStore;
+  const premium = DataStore.premium;
+  const tab_item_width = premium ? width * 0.5 : width * 0.34;
+
+  if (state.index === 2) {
+    navigation.navigate('Paywall', {TabbarRef: true});
+  }
 
   const style = StyleSheet.create({
     tabBarIndicator: {
@@ -110,10 +115,10 @@ const TabBar = ({
               ? (currentName = 'Ana sayfa')
               : (currentName = 'Homepage');
           }
-          if (route.name === 'Category') {
+          if (route.name === 'Premium') {
             i18n.language === 'tr'
-              ? (currentName = 'Ara')
-              : (currentName = 'Search');
+              ? (currentName = 'Premium')
+              : (currentName = 'Premium');
           }
           if (route.name === 'Favorite') {
             i18n.language === 'tr'
@@ -158,10 +163,10 @@ const TabBar = ({
             </TouchableOpacity>
           );
         })}
-        <TabBarIndicator state={state} style={style} />
+        <TabBarIndicator state={state} style={style} premium={premium} />
       </View>
     </>
   );
 };
 
-export default inject('ThemeStore', 'LanguageStore')(observer(TabBar));
+export default inject('ThemeStore', 'DataStore')(observer(TabBar));

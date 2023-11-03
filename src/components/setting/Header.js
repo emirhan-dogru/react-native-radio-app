@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {View, Text, StyleSheet, Pressable} from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome5';
+import Icon from 'react-native-vector-icons/Octicons';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 import {observer, inject} from 'mobx-react';
@@ -27,7 +27,7 @@ const Header = ({ThemeStore, AdStore, DataStore}) => {
     header: {
       paddingHorizontal: 10,
       paddingVertical: 20,
-      backgroundColor: theme === 'light' ? '#FF8F00' : '#222E35',
+      backgroundColor: theme === 'light' ? '#fff' : '#222E35',
     },
     content: {
       flexDirection: 'row',
@@ -36,16 +36,15 @@ const Header = ({ThemeStore, AdStore, DataStore}) => {
       padding: 4,
       alignItems: 'center',
       justifyContent: 'center',
-      marginRight: 11,
+      //  marginRight: 11,
     },
     title: {
       flex: 1,
       // height: 40,
       paddingLeft: 15,
-
+      fontFamily: 'Roboto-Regular',
       fontSize: 21,
-      fontWeight: '600',
-      color: theme === 'light' ? '#fff' : '#d1d7db',
+      color: theme === 'light' ? '#000' : '#d1d7db',
     },
   });
 
@@ -58,8 +57,8 @@ const Header = ({ThemeStore, AdStore, DataStore}) => {
           android_ripple={{color: '#ccc', borderless: true}}>
           <Icon
             name="arrow-left"
-            color={theme === 'light' ? '#fff' : '#d1d7db'}
-            size={20}
+            color={theme === 'light' ? '#000' : '#d1d7db'}
+            size={25}
           />
         </Pressable>
 

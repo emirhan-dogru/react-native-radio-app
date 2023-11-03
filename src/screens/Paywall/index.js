@@ -23,7 +23,7 @@ import {useNavigation} from '@react-navigation/native';
 /*
  An example paywall that uses the current offering.
  */
-const PaywallScreen = () => {
+const PaywallScreen = ({route}) => {
   // - State for all available package
   const [packages, setPackages] = useState([]);
   const {t, i18n} = useTranslation();
@@ -31,6 +31,16 @@ const PaywallScreen = () => {
 
   // - State for displaying an overlay view
   const [isPurchasing, setIsPurchasing] = useState(false);
+
+  const goBack = () => {
+    const TabbarRef = route.params?.TabbarRef;
+    console.log(TabbarRef);
+    if (TabbarRef) {
+      navigation.navigate('HomeIndex');
+    } else {
+      navigation.goBack();
+    }
+  };
 
   useEffect(() => {
     // Get current available packagesc
@@ -125,7 +135,7 @@ const PaywallScreen = () => {
               />
               <Text style={style.logoDescription}>RadioFm Premium</Text>
               <Pressable
-                onPress={() => navigation.goBack()}
+                onPress={goBack}
                 style={style.closeBtn}
                 android_ripple={{color: '#ccc', borderless: true}}>
                 <MIcon name={'close'} style={style.close_icon} />

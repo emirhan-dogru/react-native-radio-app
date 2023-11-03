@@ -5,6 +5,7 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import DrawerContent from '../components/shared/Drawer';
+import DataStore from '../store/DataStore';
 
 const Stack = createNativeStackNavigator();
 const Bottom = createBottomTabNavigator();
@@ -12,6 +13,8 @@ const Tab = createMaterialTopTabNavigator();
 const HomeStackOptions = {
   headerShown: false,
 };
+
+const {premium} = DataStore;
 
 import HomeIndex from '../screens/Home/index';
 export const HomeStack = () => {
@@ -88,9 +91,9 @@ import TabBar from '../components/shared/Tabbar';
 const BottomNavigator = () => {
   return (
     <Tab.Navigator tabBar={props => <TabBar {...props} />}>
-      <Tab.Screen name={'HomeIndex'} component={HomeStack} />
-      <Tab.Screen name={'Category'} component={FilterStack} />
       <Tab.Screen name={'Favorite'} component={FavoriteStack} />
+      <Tab.Screen name={'HomeIndex'} component={HomeStack} />
+      {!premium && <Tab.Screen name={'Premium'} component={() => <></>} />}
     </Tab.Navigator>
   );
 };

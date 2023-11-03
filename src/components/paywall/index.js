@@ -26,7 +26,7 @@ const PackageItem = ({purchasePackage, setIsPurchasing}) => {
         'undefined'
       ) {
         DataStore.premium = true;
-        navigation.goBack();
+        navigation.navigate('HomeIndex');
       }
     } catch (e) {
       if (!e.userCancelled) {

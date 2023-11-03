@@ -78,15 +78,15 @@ const Index = ({ThemeStore, route, SleepStore, DataStore}) => {
       paddingVertical: 10,
     },
     setting_content_header_title: {
+      fontFamily: 'Roboto-Light',
       color: theme === 'light' ? '#667781' : '#FF8F00',
       fontSize: 15,
     },
     setting_content_center: {
       backgroundColor: theme === 'light' ? '#fff' : '#111B21',
-      paddingVertical: 10,
     },
     setting_content_seperator: {
-      borderTopWidth: 4,
+      // borderTopWidth: 4,
       borderColor: theme === 'light' ? '#fff' : '#111B21',
     },
     setting_content_item: {
@@ -94,21 +94,24 @@ const Index = ({ThemeStore, route, SleepStore, DataStore}) => {
       paddingHorizontal: 10,
     },
     setting_content_title: {
+      fontFamily: 'Roboto-Medium',
       fontSize: 15,
-      fontWeight: '500',
+      //fontWeight: '500',
       color: theme === 'light' ? '#111b21' : '#d1d7db',
     },
     setting_content_title_free: {
+      fontFamily: 'Roboto-Medium',
       fontSize: 15,
-      fontWeight: '500',
       color: theme === 'light' ? '#ccc' : '#3f6377',
     },
     setting_content_description: {
+      fontFamily: 'Roboto-Regular',
       paddingTop: 2,
       fontSize: 13,
       color: theme === 'light' ? '#3b4a54' : '#8696a0',
     },
     setting_content_description_free: {
+      fontFamily: 'Roboto-Regular',
       paddingTop: 2,
       fontSize: 13,
       color: theme === 'light' ? '#ccc' : '#3f6377',
@@ -118,6 +121,7 @@ const Index = ({ThemeStore, route, SleepStore, DataStore}) => {
       backgroundColor: theme === 'light' ? '#fff' : '#111B21',
     },
     proIcon: {
+      fontFamily: 'Roboto-Bold',
       zIndex: 100,
       position: 'absolute',
       right: 10,
