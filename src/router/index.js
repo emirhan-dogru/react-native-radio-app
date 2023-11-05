@@ -6,6 +6,7 @@ import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import DrawerContent from '../components/shared/Drawer';
 import DataStore from '../store/DataStore';
+import {navigationRef} from '../config/NavigationService';
 
 const Stack = createNativeStackNavigator();
 const Bottom = createBottomTabNavigator();
@@ -90,7 +91,9 @@ import TabBar from '../components/shared/Tabbar';
 
 const BottomNavigator = () => {
   return (
-    <Tab.Navigator tabBar={props => <TabBar {...props} />}>
+    <Tab.Navigator
+      initialRouteName={'HomeIndex'}
+      tabBar={props => <TabBar {...props} />}>
       <Tab.Screen name={'Favorite'} component={FavoriteStack} />
       <Tab.Screen name={'HomeIndex'} component={HomeStack} />
       {!premium && <Tab.Screen name={'Premium'} component={() => <></>} />}
@@ -99,11 +102,12 @@ const BottomNavigator = () => {
 };
 
 import Loader from '../components/shared/Loading';
+import FullScreenControls from '../components/shared/FullScreenControls';
 import Paywall from '../screens/Paywall';
 
 const AppNavigationContainer = () => {
   return (
-    <NavigationContainer>
+    <NavigationContainer ref={navigationRef}>
       <Stack.Navigator>
         <Stack.Screen
           name="Loader"
@@ -123,6 +127,16 @@ const AppNavigationContainer = () => {
         <Stack.Screen
           name="SearchIndex"
           component={SearchIndex}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="FilterIndex"
+          component={FilterIndex}
+          options={HomeStackOptions}
+        />
+        <Stack.Screen
+          name="FullScreenControls"
+          component={FullScreenControls}
           options={{headerShown: false}}
         />
         <Stack.Screen

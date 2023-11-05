@@ -8,6 +8,7 @@
     "updateBtn": "GÜNCELLE"
   },
   "filter": {
+    "HeaderLabel": "Kategoriler",
     "searchLabel": "Ara",
     "searchBtnText": "Radyo arayın?",
     "categoryLabel": "Hepsine Gözat"

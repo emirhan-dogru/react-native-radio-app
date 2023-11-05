@@ -17,6 +17,7 @@ import {useTranslation} from 'react-i18next';
 import Db from '../../config/Db';
 import {useFocusEffect} from '@react-navigation/native';
 import RewardAds from '../../components/shared/RewardAds';
+import FilterHeader from '../../components/shared/FilterHeader';
 
 const reward_id = 'ca-app-pub-7806664132415144/2937338345';
 
@@ -171,6 +172,7 @@ const Index = ({DataStore, PlayerStore, navigation, ThemeStore, AdStore}) => {
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}>
         <View style={style.container}>
+          <FilterHeader />
           <SearchBox />
 
           <View style={style.section}>

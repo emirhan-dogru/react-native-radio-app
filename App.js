@@ -46,7 +46,7 @@ const checkUserActivity = async () => {
 
 const App = () => {
   const [netWork, setNetworkStatus] = useState(true);
-
+  console.disableYellowBox = true;
   const checkInternetConnection = () => {
     NetInfo.addEventListener(state => {
       if (state.isConnected) {

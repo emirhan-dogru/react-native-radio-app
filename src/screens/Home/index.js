@@ -17,14 +17,31 @@ import {useFocusEffect} from '@react-navigation/native';
 import RewardAds from '../../components/shared/RewardAds';
 import {BannerAd, BannerAdSize} from 'react-native-google-mobile-ads';
 import UpdateModal from '../../components/shared/updateModal';
+import CategoryBar from '../../components/shared/CategoryBar';
+import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import StarterAds from '../../components/shared/InterstitialAds';
+import axios from 'axios';
 
 const reward_id = 'ca-app-pub-7806664132415144/8787009941';
 
-const Home = ({ThemeStore, DataStore, AdStore}) => {
+const Home = ({ThemeStore, navigation, DataStore, AdStore}) => {
   const theme = ThemeStore.currentMode;
   const premium = DataStore.premium;
   const [chanells, setChanells] = useState([]);
+  const [category, setCategory] = useState([
+    'pop',
+    'rock',
+    'haber',
+    'sex',
+    'sex1',
+    'sex2',
+    'pop',
+    'rock',
+    'haber',
+    'sex',
+    'sex1',
+    'sex2',
+  ]);
   const [loading, setLoading] = useState(true);
   const [newVersion, setNewVersion] = useState(false);
 
@@ -41,42 +58,33 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
   );
 
   useEffect(() => {
-    var desiredCountry = DataStore.country; // Arzu edilen ülke değeri
-    var limit = 500;
-    Db.ref('/chanells')
+    const country = DataStore.country; // Arzu edilen ülke değeri
+    const limit = 500;
 
+    axios
+      .get(
+        `https://testapi.tracya.com.tr/radiofm/?homepage_chanells=true&country=${country}&limit=${limit}`,
+      )
+      .then(response => {
+        const data = Object.values(response.data);
+        setChanells(data);
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error('Hata : ', error);
+      });
+
+    Db.ref('/homepage_categories')
       .once('value')
       .then(snapshot => {
-        var chanell = [];
-        snapshot.forEach(items => {
-          items.forEach(item => {
-            const data = item.val();
-            if (data.country === desiredCountry) {
-              chanell.push({...item.val(), id: item.key});
-            }
-          });
-        });
-        chanell = chanell.slice(0, limit);
-        console.log(chanell);
-        // Alfabetik sıralama yapın
-        chanell.sort((a, b) => {
-          const nameA = a.title.toLowerCase();
-          const nameB = b.title.toLowerCase();
-
-          if (nameA < nameB) {
-            return -1;
-          }
-          if (nameA > nameB) {
-            return 1;
-          }
-          return 0;
+        var category = [];
+        snapshot.forEach(item => {
+          category.push({...item.val(), id: item.key});
         });
 
-        setChanells(chanell);
-      })
-      .then(() => {
-        setLoading(false);
+        setCategory(category);
       });
+
     if (DataStore.newVersion) {
       setNewVersion(true);
     }
@@ -109,10 +117,30 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
       justifyContent: 'center',
       alignItems: 'center',
     },
+    category_content: {
+      paddingVertical: 15,
+    },
+
+    category_content_first: {
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+      backgroundColor: '#E5E5E5',
+      marginLeft: 15,
+      marginRight: 7,
+      borderRadius: 5,
+    },
+    category_content_first_icon: {
+      fontSize: 20,
+      color: '#000',
+    },
   });
 
   const renderChanells = ({item}) => {
     return <RadioList item={item} />;
+  };
+
+  const categoryChanells = ({item}) => {
+    return <CategoryBar item={item} />;
   };
 
   return (
@@ -123,6 +151,26 @@ const Home = ({ThemeStore, DataStore, AdStore}) => {
         </View>
       ) : (
         <View style={style.content}>
+          <View style={style.category_content}>
+            <ScrollView
+              horizontal={true}
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}>
+              <TouchableOpacity
+                style={style.category_content_first}
+                onPress={() => navigation.navigate('FilterIndex')}>
+                <MCIcon
+                  name="lightning-bolt"
+                  style={style.category_content_first_icon}
+                />
+              </TouchableOpacity>
+              <FlatList
+                data={category}
+                renderItem={categoryChanells}
+                numColumns={100}
+              />
+            </ScrollView>
+          </View>
           <ScrollView
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}>

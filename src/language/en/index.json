@@ -8,6 +8,7 @@
     "updateBtn": "UPDATE"
   },
   "filter": {
+    "HeaderLabel": "Browse",
     "searchLabel": "Search",
     "searchBtnText": "Search for radio?",
     "categoryLabel": "Browse All"

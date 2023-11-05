@@ -6,11 +6,12 @@ import {
   TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
+  Pressable,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {convertFirstLetterToUpperCase} from '../helpers';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {observer, inject} from 'mobx-react';
+import {navigate} from '../config/NavigationService';
 
 const Controls = ({
   DataStore,
@@ -22,7 +23,9 @@ const Controls = ({
 }) => {
   const index = DataStore.favorite.findIndex(channel => channel.id === data.id);
   return (
-    <View style={style.container}>
+    <Pressable
+      style={style.container}
+      onPress={() => navigate('FullScreenControls')}>
       <View style={style.right}>
         <View style={style.image_content}>
           <Image
@@ -62,7 +65,7 @@ const Controls = ({
           </View>
         )}
       </View>
-    </View>
+    </Pressable>
   );
 };
 
