@@ -8,6 +8,8 @@ class DataStore {
   chanells = [];
   chanellsLoading = true;
 
+  playerShown = true;
+
   category = [];
   categoryLoading = true;
 

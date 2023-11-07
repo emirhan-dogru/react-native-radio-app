@@ -1,21 +1,25 @@
 import React, {useEffect} from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import DrawerContent from '../components/shared/Drawer';
 import DataStore from '../store/DataStore';
 import {navigationRef} from '../config/NavigationService';
+import {useTranslation} from 'react-i18next';
+import ThemeStore from '../store/ThemeStore';
+import ComponentBottomNavigator from '../components/shared/BottomNavigator';
 
 const Stack = createNativeStackNavigator();
-const Bottom = createBottomTabNavigator();
-const Tab = createMaterialTopTabNavigator();
+//const Tab = createMaterialTopTabNavigator();
+const Tab = createBottomTabNavigator();
 const HomeStackOptions = {
   headerShown: false,
 };
 
 const {premium} = DataStore;
+const {currentMode} = ThemeStore;
 
 import HomeIndex from '../screens/Home/index';
 export const HomeStack = () => {
@@ -89,21 +93,26 @@ const DrawerNavigator = () => {
 
 import TabBar from '../components/shared/Tabbar';
 
+// const BottomNavigator = () => {
+//   return (
+//     <Tab.Navigator
+//       initialRouteName={'HomeIndex'}
+//       tabBar={props => <TabBar {...props} />}>
+//       <Tab.Screen name={'Favorite'} component={FavoriteStack} />
+//       <Tab.Screen name={'HomeIndex'} component={HomeStack} />
+//       {!premium && <Tab.Screen name={'Premium'} component={() => <></>} />}
+//     </Tab.Navigator>
+//   );
+// };
+
 const BottomNavigator = () => {
-  return (
-    <Tab.Navigator
-      initialRouteName={'HomeIndex'}
-      tabBar={props => <TabBar {...props} />}>
-      <Tab.Screen name={'Favorite'} component={FavoriteStack} />
-      <Tab.Screen name={'HomeIndex'} component={HomeStack} />
-      {!premium && <Tab.Screen name={'Premium'} component={() => <></>} />}
-    </Tab.Navigator>
-  );
+  const {i18n} = useTranslation();
+  return <ComponentBottomNavigator />;
 };
+import Paywall from '../screens/Paywall';
 
 import Loader from '../components/shared/Loading';
 import FullScreenControls from '../components/shared/FullScreenControls';
-import Paywall from '../screens/Paywall';
 
 const AppNavigationContainer = () => {
   return (

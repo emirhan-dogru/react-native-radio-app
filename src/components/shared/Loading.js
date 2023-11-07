@@ -38,6 +38,7 @@ const Loading = ({ThemeStore, DataStore, LanguageStore}) => {
   const navigation = useNavigation();
 
   useEffect(() => {
+    DataStore.playerShown = false;
     Db.ref('/app/version').on('value', snapshot => {
       const updatedVersion = snapshot.val().updatedVersion;
 
@@ -58,14 +59,36 @@ const Loading = ({ThemeStore, DataStore, LanguageStore}) => {
       .then(response => {
         const country = response.data.country.toLowerCase();
         DataStore.country = country;
+        const limit = 500;
+
+        axios
+          .get(
+            `https://testapi.tracya.com.tr/radiofm/?homepage_chanells=true&country=${country}&limit=${limit}`,
+          )
+          .then(response => {
+            const data = Object.values(response.data);
+            DataStore.chanells = data;
+
+            Db.ref('/homepage_categories')
+              .once('value')
+              .then(snapshot => {
+                var category = [];
+                snapshot.forEach(item => {
+                  category.push({...item.val(), id: item.key});
+                });
+
+                DataStore.category = category;
+                DataStore.playerShown = true;
+                navigation.navigate('Home');
+              });
+          })
+          .catch(error => {
+            console.error('Hata : ', error);
+          });
       })
       .catch(error => {
         console.error('Ülke kodu alınamadı', error);
       });
-
-    setTimeout(() => {
-      navigation.navigate('Home');
-    }, 4000);
   }, []);
 
   return (
@@ -75,6 +98,7 @@ const Loading = ({ThemeStore, DataStore, LanguageStore}) => {
           style={style.logo}
           source={require('../../../assets/logo/loader_logo.png')}
         />
+
         <ActivityIndicator
           style={style.indicator}
           animating={true}

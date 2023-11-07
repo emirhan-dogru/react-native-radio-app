@@ -15,12 +15,11 @@ import Db from '../../config/Db';
 import RadioList from '../../components/radioList';
 import {useFocusEffect} from '@react-navigation/native';
 import RewardAds from '../../components/shared/RewardAds';
-import {BannerAd, BannerAdSize} from 'react-native-google-mobile-ads';
 import UpdateModal from '../../components/shared/updateModal';
 import CategoryBar from '../../components/shared/CategoryBar';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import StarterAds from '../../components/shared/InterstitialAds';
-import axios from 'axios';
+import Header from '../../components/shared/Header';
 
 const reward_id = 'ca-app-pub-7806664132415144/8787009941';
 
@@ -58,32 +57,9 @@ const Home = ({ThemeStore, navigation, DataStore, AdStore}) => {
   );
 
   useEffect(() => {
-    const country = DataStore.country; // Arzu edilen ülke değeri
-    const limit = 500;
-
-    axios
-      .get(
-        `https://testapi.tracya.com.tr/radiofm/?homepage_chanells=true&country=${country}&limit=${limit}`,
-      )
-      .then(response => {
-        const data = Object.values(response.data);
-        setChanells(data);
-        setLoading(false);
-      })
-      .catch(error => {
-        console.error('Hata : ', error);
-      });
-
-    Db.ref('/homepage_categories')
-      .once('value')
-      .then(snapshot => {
-        var category = [];
-        snapshot.forEach(item => {
-          category.push({...item.val(), id: item.key});
-        });
-
-        setCategory(category);
-      });
+    setChanells(DataStore.chanells);
+    setCategory(DataStore.category);
+    setLoading(false);
 
     if (DataStore.newVersion) {
       setNewVersion(true);
@@ -145,6 +121,7 @@ const Home = ({ThemeStore, navigation, DataStore, AdStore}) => {
 
   return (
     <>
+      <Header />
       {loading ? (
         <View style={style.loadingContent}>
           <ActivityIndicator size={50} color={'#FF8F00'} />

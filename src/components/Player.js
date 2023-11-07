@@ -36,6 +36,8 @@ const Player = ({PlayerStore, AdStore, DataStore}) => {
 
         if (pause) {
           setPause(true);
+        } else {
+          setPause(false);
         }
       },
     );
@@ -134,12 +136,28 @@ const Player = ({PlayerStore, AdStore, DataStore}) => {
     PlayerStore.closePlayer();
   };
 
+  const style = StyleSheet.create({
+    container: {
+      display: DataStore.playerShown ? 'flex' : 'none',
+      position: 'absolute',
+      bottom: 0,
+      right: 0,
+      left: 0,
+      backgroundColor: '#d36c28',
+      padding: 10,
+      justifyContent: 'center',
+      //margin: 10,
+      marginBottom: 60,
+      //borderRadius: 5,
+    },
+  });
+
   if (PlayerStore.player == null) return <View></View>;
   return (
     <View style={style.container}>
       <Controls
-        loading={loading}
-        paused={pause}
+        loading={PlayerStore.loading}
+        paused={PlayerStore.pause}
         title={PlayerStore.player?.title}
         categoryName={PlayerStore.player?.categoryName}
         image={PlayerStore.player?.image}
@@ -159,20 +177,5 @@ const Player = ({PlayerStore, AdStore, DataStore}) => {
     </View>
   );
 };
-
-const style = StyleSheet.create({
-  container: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    left: 0,
-    backgroundColor: '#272727',
-    padding: 10,
-    justifyContent: 'center',
-    margin: 10,
-    marginBottom: 20,
-    borderRadius: 5,
-  },
-});
 
 export default inject('PlayerStore', 'AdStore', 'DataStore')(observer(Player));

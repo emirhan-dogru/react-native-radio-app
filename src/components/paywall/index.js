@@ -4,6 +4,7 @@ import Purchases from 'react-native-purchases';
 import {useNavigation} from '@react-navigation/native';
 import {ENTITLEMENT_ID} from '../../constants';
 import DataStore from '../../store/DataStore';
+import ThemeStore from '../../store/ThemeStore';
 import {useTranslation} from 'react-i18next';
 
 const PackageItem = ({purchasePackage, setIsPurchasing}) => {
@@ -14,6 +15,7 @@ const PackageItem = ({purchasePackage, setIsPurchasing}) => {
 
   const navigation = useNavigation();
   const {t, i18n} = useTranslation();
+  const currentMode = ThemeStore.currentMode;
 
   const onSelection = async () => {
     // setIsPurchasing(true);
@@ -26,6 +28,7 @@ const PackageItem = ({purchasePackage, setIsPurchasing}) => {
         'undefined'
       ) {
         DataStore.premium = true;
+        DataStore.playerShown = true;
         navigation.navigate('HomeIndex');
       }
     } catch (e) {
@@ -42,12 +45,22 @@ const PackageItem = ({purchasePackage, setIsPurchasing}) => {
       flex: 1,
       width: '100%',
       marginHorizontal: 10,
-      borderColor: packageType === 'ANNUAL' ? '#FF8F00' : '#d1d7db',
+      borderColor:
+        packageType === 'ANNUAL'
+          ? '#FF8F00'
+          : currentMode === 'light'
+          ? '#e9e9e9'
+          : '#d1d7db',
       borderWidth: 2,
       borderRadius: 5,
     },
     header: {
-      backgroundColor: packageType === 'ANNUAL' ? '#FF8F00' : '#2a3942',
+      backgroundColor:
+        packageType === 'ANNUAL'
+          ? '#FF8F00'
+          : currentMode === 'light'
+          ? '#fff'
+          : '#2a3942',
       justifyContent: 'center',
       alignItems: 'center',
       paddingVertical: 5,
@@ -55,11 +68,21 @@ const PackageItem = ({purchasePackage, setIsPurchasing}) => {
     },
     headerTitle: {
       fontFamily: 'Lato-Bold',
-      color: packageType === 'ANNUAL' ? '#fff' : '#2a3942',
+      color:
+        packageType === 'ANNUAL'
+          ? '#fff'
+          : currentMode === 'light'
+          ? '#fff'
+          : '#2a3942',
     },
 
     body: {
-      backgroundColor: packageType === 'ANNUAL' ? '#0099CC' : '#2a3942',
+      backgroundColor:
+        packageType === 'ANNUAL'
+          ? '#0099CC'
+          : currentMode === 'light'
+          ? '#fff'
+          : '#2a3942',
     },
     content: {
       paddingTop: 40,
@@ -69,23 +92,43 @@ const PackageItem = ({purchasePackage, setIsPurchasing}) => {
     price: {
       fontFamily: 'Roboto-Medium',
       fontSize: 35,
-      color: packageType === 'ANNUAL' ? '#fff' : '#d1d7db',
+      color:
+        packageType === 'ANNUAL'
+          ? '#fff'
+          : currentMode === 'light'
+          ? 'gray'
+          : '#d1d7db',
     },
     packageType: {
       fontFamily: 'Roboto-Medium',
       paddingVertical: 2,
-      color: packageType === 'ANNUAL' ? '#fff' : '#d1d7db',
+      color:
+        packageType === 'ANNUAL'
+          ? '#fff'
+          : currentMode === 'light'
+          ? 'gray'
+          : '#d1d7db',
     },
     packageStatus: {
       fontFamily: 'Roboto-Medium',
       paddingVertical: 2,
-      color: packageType === 'ANNUAL' ? '#fff' : '#d1d7db',
+      color:
+        packageType === 'ANNUAL'
+          ? '#fff'
+          : currentMode === 'light'
+          ? 'gray'
+          : '#d1d7db',
     },
     btnContent: {
       marginTop: 40,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: packageType === 'ANNUAL' ? '#fff' : '#8696a0',
+      backgroundColor:
+        packageType === 'ANNUAL'
+          ? '#fff'
+          : currentMode === 'light'
+          ? '#e9e9e9'
+          : '#8696a0',
       marginHorizontal: 10,
       marginBottom: 10,
       borderRadius: 5,
@@ -93,7 +136,12 @@ const PackageItem = ({purchasePackage, setIsPurchasing}) => {
     btn: {},
     btnText: {
       fontSize: 17,
-      color: packageType === 'ANNUAL' ? '#0099CC' : '#d1d7db',
+      color:
+        packageType === 'ANNUAL'
+          ? '#0099CC'
+          : currentMode === 'light'
+          ? 'gray'
+          : '#d1d7db',
       paddingVertical: 5,
     },
   });

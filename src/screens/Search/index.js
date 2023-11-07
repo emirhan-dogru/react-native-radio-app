@@ -21,6 +21,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useTranslation} from 'react-i18next';
 import {useFocusEffect} from '@react-navigation/native';
 import RewardAds from '../../components/shared/RewardAds';
+import axios from 'axios';
 
 const reward_id = 'ca-app-pub-7806664132415144/9166283898';
 
@@ -63,36 +64,27 @@ const Index = ({PlayerStore, ThemeStore, DataStore, AdStore}) => {
     const value = await AsyncStorage.getItem('recent-searches');
 
     const recentSearched = JSON.parse(value) || [];
+
     setrecentSearches(recentSearched);
     console.log(recentSearched);
   };
 
   const searchRadio = data => {
-    const searchData = data.toLowerCase();
-    Db.ref('/chanells')
-      .once('value')
-      .then(snapshot => {
-        const result = [];
-        snapshot.forEach(channelSnapshot => {
-          channelSnapshot.forEach(item => {
-            const channelData = item.val();
-            const channelKey = item.key;
-            if (
-              channelData.title &&
-              channelData.title.toLowerCase().includes(searchData)
-            ) {
-              result.push({...channelData, id: channelKey});
-            }
-          });
-        });
-        console.log('Arama Sonuçları:', result);
-        setSearchedData(result);
-      })
-      .then(() => {
+    const query = data.toLowerCase();
+    const country = DataStore.country;
+    console.log(country);
+    axios
+      .get(
+        `https://testapi.tracya.com.tr/radiofm/?query=${query}&country=${country}`,
+      )
+      .then(response => {
+        const data = Object.values(response.data);
+        console.log(data);
+        setSearchedData(data);
         setLoading(false);
       })
       .catch(error => {
-        console.error('Sorgu hatası:', error);
+        console.error('Hata : ', error);
       });
   };
 

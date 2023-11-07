@@ -78,6 +78,7 @@
     "allChanellBtn": "All Radios",
     "FavoriteChanellBtn": "Favorites",
     "CategoryChanellBtn": "Categories",
+    "ThemeBtn": "Görünüm",
     "appLanguageBtn": "Application Language",
     "sleepModeBtn": "Sleep Mode",
     "sleepModeClosed": "Off",
@@ -105,5 +106,8 @@
     "planStepDescription3": "Your account is charged. Your subscription will automatically renew for the same term unless you cancel.",
     "BottomDescription": " You annual or monthly subscription will automatically renew for the same term unless you cancel at least 24 hours pior to the end of the current term. When cancelled, your subscription will then cease at the end of the current term. Cancel any time in Subscription on Google Play.",
     "BottomTermsTitle": "View Terms & Conditions"
+  },
+  "share": {
+    "message": "Enjoy free radio and podcast from around the world with RadioFM! Listen to your favorite music, discover fascinating podcasts, and explore more by clicking now."
   }
 }

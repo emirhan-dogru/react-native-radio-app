@@ -78,6 +78,7 @@
     "allChanellBtn": "Tüm Radyolar",
     "FavoriteChanellBtn": "Favoriler",
     "CategoryChanellBtn": "Kategoriler",
+    "ThemeBtn": "Görünüm",
     "appLanguageBtn": "Uygulama Dili",
     "sleepModeBtn": "Uyku Modu",
     "sleepModeClosed": "Kapalı",
@@ -105,5 +106,8 @@
     "planStepDescription3": "Hesabınız ücretlendirilir. Aboneliğiniz otomatik olarak aynı süre için yenilenecek, iptal etmezseniz.",
     "BottomDescription": "Yıllık veya aylık aboneliğiniz, mevcut sürenin sonuna en az 24 saat kala iptal etmezseniz otomatik olarak yenilenecektir. İptal edildiğinde aboneliğiniz, mevcut sürenin sonunda sona erecektir. Google Play'deki Abonelikler bölümünden istediğiniz zaman iptal edebilirsiniz.",
     "BottomTermsTitle": "Koşulları ve Şartları Görüntüle"
+  },
+  "share": {
+    "message": "RadyoFM ile dünya genelinden ücretsiz radyo ve podcast keyfini yaşa! En sevdiğin müzikleri dinle, ilgi çekici podcast'leri keşfet ve daha fazlasını keşfetmek için hemen tıkla."
   }
 }

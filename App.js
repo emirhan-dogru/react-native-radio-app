@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {SafeAreaView, View, AppState, Alert} from 'react-native';
+import {View} from 'react-native';
 import Store from './src/store';
 import DataStore from './src/store/DataStore';
 import {Provider} from 'mobx-react';
@@ -10,39 +10,6 @@ import {enableNetwork, disableNetwork} from './src/config/DbConnection';
 import NetworkError from './src/components/shared/networkError';
 import Purchases from 'react-native-purchases';
 import {API_KEY, ENTITLEMENT_ID} from './src/constants';
-import PushNotification from 'react-native-push-notification';
-
-const checkUserActivity = async () => {
-  console.log('burası çalışıyor');
-  // Kullanıcının son etkileşim tarihini alın
-  const lastInteractionDate = await AsyncStorage.getItem('lastInteractionDate');
-
-  if (lastInteractionDate) {
-    const lastInteractionTimestamp = new Date(lastInteractionDate).getTime();
-    const currentTimestamp = new Date().getTime();
-    //  const threeDaysInMilliseconds = 3 * 24 * 60 * 60 * 1000; // 3 gün süresi
-    const threeDaysInMilliseconds = 5 * 1000;
-
-    if (
-      currentTimestamp - lastInteractionTimestamp >=
-      threeDaysInMilliseconds
-    ) {
-      PushNotification.createChannel(
-        {
-          channelId: 'channel-id', // Kanal kimliği
-          channelName: 'Channel Name', // Kanal adı
-        },
-        created => console.log(`Channel created: ${created}`),
-      );
-      // Kullanıcı 3 günden uzun süre etkileşimde bulunmadı, bildirim gönder
-      PushNotification.localNotification({
-        channelId: 'channel-id', // Kanal kimliği
-        title: 'Uyarı',
-        message: '3 günden beri aktif değilsiniz!',
-      });
-    }
-  }
-};
 
 const App = () => {
   const [netWork, setNetworkStatus] = useState(true);
@@ -58,6 +25,7 @@ const App = () => {
       }
     });
   };
+
   useEffect(() => {
     Purchases.setLogLevel(Purchases.LOG_LEVEL.DEBUG);
     Purchases.configure({
@@ -69,14 +37,7 @@ const App = () => {
     checkInternetConnection();
 
     checkLicense();
-
-    // saveLastOnlineDate();
   }, []);
-
-  const saveLastOnlineDate = async () => {
-    const currentDate = new Date();
-    await AsyncStorage.setItem('lastInteractionDate', currentDate.toString());
-  };
 
   const checkLicense = async () => {
     try {

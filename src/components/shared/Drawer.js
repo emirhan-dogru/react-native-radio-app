@@ -1,11 +1,9 @@
 import React, {useEffect, useState} from 'react';
 import {View, StyleSheet, Text, Pressable, Image} from 'react-native';
 import {observer, inject} from 'mobx-react';
-import FAIcon from 'react-native-vector-icons/FontAwesome5';
 import OIcon from 'react-native-vector-icons/Octicons';
 import MIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import IonIcon from 'react-native-vector-icons/Ionicons';
-import FeatherIcon from 'react-native-vector-icons/Feather';
 import RewardAds from '../shared/RewardAds';
 import SleepModal from '../setting/SleepModal';
 import {
@@ -100,7 +98,13 @@ const Drawer = ({navigation, ThemeStore, AdStore, SleepStore, DataStore}) => {
     },
 
     proColor: {
-      color: theme === 'light' ? '#b2b2b2' : '#3D4450',
+      color: !premium
+        ? theme === 'light'
+          ? '#b2b2b2'
+          : '#3D4450'
+        : theme === 'light'
+        ? '#000'
+        : '#fff',
     },
   });
   const changeCurrentTheme = () => {
@@ -189,7 +193,7 @@ const Drawer = ({navigation, ThemeStore, AdStore, SleepStore, DataStore}) => {
               <MIcon name="theme-light-dark" style={style.itemIcon} />
             </View>
             <View style={style.right}>
-              <Text style={style.itemText}>Görünüm</Text>
+              <Text style={style.itemText}>{t('drawer.ThemeBtn')}</Text>
             </View>
           </Pressable>
 
@@ -214,15 +218,14 @@ const Drawer = ({navigation, ThemeStore, AdStore, SleepStore, DataStore}) => {
               premium
                 ? setVisiableSleepModal(true)
                 : navigation.navigate('Paywall');
-              //  navigateLocation('SettingIndex', {appLanguage: false})
             }}>
             <View style={style.left}>
-              <FAIcon name="moon" style={[style.itemIcon, style.proColor]} />
+              <MIcon name="sleep" style={[style.itemIcon, style.proColor]} />
               {!premium && <Text style={style.proIcon}>Pro</Text>}
             </View>
             <View style={style.right}>
               <Text style={[style.itemText, style.proColor]}>
-                {t('drawer.sleepModeBtn')} {premium && ' -'}
+                {t('drawer.sleepModeBtn')} {premium && ' - '}
                 {premium &&
                   (SleepStore.sleepCounter < 1
                     ? t('drawer.sleepModeClosed')

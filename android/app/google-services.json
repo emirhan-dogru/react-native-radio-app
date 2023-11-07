@@ -23,7 +23,8 @@
         "appinvite_service": {
           "other_platform_oauth_client": []
         }
-      }
+      },
+      "admob_app_id": "ca-app-pub-7806664132415144~7943803779"
     }
   ],
   "configuration_version": "1"

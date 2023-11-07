@@ -15,6 +15,7 @@ import {convertFirstLetterToUpperCase} from '../../helpers';
 import {useFocusEffect} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 import RewardAds from '../../components/shared/RewardAds';
+import Header from '../../components/shared/Header';
 
 const reward_id = 'ca-app-pub-7806664132415144/6138216758';
 
@@ -210,40 +211,43 @@ const Index = ({DataStore, PlayerStore, ThemeStore, AdStore}) => {
   };
 
   return (
-    <View style={style.content}>
-      {DataStore.getFavorite().length > 0 ? (
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          showsHorizontalScrollIndicator={false}>
-          <View style={style.container}>
-            <View>
-              <View style={style.section}>
-                <View style={style.section_content}>
-                  <FlatList
-                    data={DataStore.getFavorite()}
-                    renderItem={renderChanells}
-                  />
+    <>
+      <Header />
+      <View style={style.content}>
+        {DataStore.getFavorite().length > 0 ? (
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}>
+            <View style={style.container}>
+              <View>
+                <View style={style.section}>
+                  <View style={style.section_content}>
+                    <FlatList
+                      data={DataStore.getFavorite()}
+                      renderItem={renderChanells}
+                    />
+                  </View>
                 </View>
               </View>
             </View>
+          </ScrollView>
+        ) : (
+          <View style={style.notFavoriteContent}>
+            <Icon
+              name="star-o"
+              size={40}
+              style={[style.notFavoriteIcon, {marginBottom: 10}]}
+            />
+            <Text style={style.notFavoriteTitle}>
+              {t('favorite.notFoundTitle')}
+            </Text>
+            <Text style={style.notFavoriteSubtitle}>
+              {t('favorite.notFoundDescription')}
+            </Text>
           </View>
-        </ScrollView>
-      ) : (
-        <View style={style.notFavoriteContent}>
-          <Icon
-            name="star-o"
-            size={40}
-            style={[style.notFavoriteIcon, {marginBottom: 10}]}
-          />
-          <Text style={style.notFavoriteTitle}>
-            {t('favorite.notFoundTitle')}
-          </Text>
-          <Text style={style.notFavoriteSubtitle}>
-            {t('favorite.notFoundDescription')}
-          </Text>
-        </View>
-      )}
-    </View>
+        )}
+      </View>
+    </>
   );
 };
 

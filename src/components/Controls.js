@@ -8,7 +8,8 @@ import {
   ActivityIndicator,
   Pressable,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome';
+import Icon from 'react-native-vector-icons/Ionicons';
+import OIcon from 'react-native-vector-icons/Octicons';
 import {convertFirstLetterToUpperCase} from '../helpers';
 import {observer, inject} from 'mobx-react';
 import {navigate} from '../config/NavigationService';
@@ -25,7 +26,16 @@ const Controls = ({
   return (
     <Pressable
       style={style.container}
-      onPress={() => navigate('FullScreenControls')}>
+      onPress={() => {
+        DataStore.playerShown = false;
+        navigate('FullScreenControls', {
+          data,
+          loading,
+          paused,
+          onPressPlay,
+          onPressPause,
+        });
+      }}>
       <View style={style.right}>
         <View style={style.image_content}>
           <Image
@@ -46,20 +56,20 @@ const Controls = ({
 
       <View style={style.left}>
         <TouchableOpacity onPress={() => DataStore.likeOrDislike(data)}>
-          <Icon
-            name={index !== -1 ? 'heart' : 'heart-o'}
+          <OIcon
+            name={index !== -1 ? 'star-fill' : 'star'}
             color={index !== -1 ? '#FF8F00' : '#fff'}
-            size={20}
+            size={22}
           />
         </TouchableOpacity>
-        {loading && <ActivityIndicator color={'#FF8F00'} />}
+        {loading && <ActivityIndicator color={'#fff'} />}
         {!loading && (
           <View style={style.playbar}>
             <TouchableOpacity onPress={paused ? onPressPlay : onPressPause}>
               {paused ? (
-                <Icon name="play" color={'#fff'} size={20} />
+                <Icon name="play" color={'#fff'} size={25} />
               ) : (
-                <Icon name="pause" color={'#fff'} size={20} />
+                <Icon name="pause" color={'#fff'} size={25} />
               )}
             </TouchableOpacity>
           </View>
@@ -90,18 +100,19 @@ const style = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
+    fontFamily: 'Roboto-Bold',
     color: '#fff',
-    fontWeight: 'bold',
   },
   description: {
-    color: '#BDBDBD',
-    fontWeight: '600',
+    fontFamily: 'Roboto-Light',
+    color: '#fff',
   },
   left: {
     flexDirection: 'row',
     flex: 1,
     justifyContent: 'space-between',
     marginRight: 15,
+    alignItems: 'center',
   },
   playbar: {},
 });
