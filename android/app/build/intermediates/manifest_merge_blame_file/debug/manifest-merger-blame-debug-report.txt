@@ -1,0 +1,754 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.novasoftware.radiofm"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:3:5-67
+11-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:3:22-64
+12    <uses-permission android:name="com.android.vending.BILLING" />
+12-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:4:5-67
+12-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:4:22-64
+13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+13-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:5:5-77
+13-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:5:22-74
+14
+15    <meta-data
+15-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:6:5-111
+16        android:name="com.reactnative.googlecast.RECEIVER_APPLICATION_ID"
+16-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:6:16-81
+17        android:value="RAdioWorld" />
+17-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:6:82-108
+18
+19    <uses-permission android:name="android.permission.VIBRATE" />
+19-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:7:5-66
+19-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:7:22-63
+20    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+20-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:8:5-80
+20-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:8:22-78
+21    <uses-permission android:name="android.permission.WAKE_LOCK" />
+21-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:9:5-67
+21-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:9:22-65
+22    <uses-permission
+22-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:10:5-85
+23        android:name="android.permission.ACCESS_NOTIFICATION_POLICY"
+23-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:10:22-82
+24        android:minSdkVersion="23" />
+24-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:24:9-35
+25    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+25-->[:react-native-community_netinfo] D:\RadioApp\node_modules\@react-native-community\netinfo\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:7:5-79
+25-->[:react-native-community_netinfo] D:\RadioApp\node_modules\@react-native-community\netinfo\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:7:22-76
+26    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+26-->[:react-native-community_netinfo] D:\RadioApp\node_modules\@react-native-community\netinfo\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:8:5-76
+26-->[:react-native-community_netinfo] D:\RadioApp\node_modules\@react-native-community\netinfo\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:8:22-73
+27    <!--
+28    This manifest file is used only by Gradle to configure debug-only capabilities
+29    for React Native Apps.
+30    -->
+31    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+31-->[com.facebook.react:react-android:0.73.6] C:\Users\Emirhan\.gradle\caches\transforms-3\e1231b5b187cb579b629117f9511a862\transformed\jetified-react-android-0.73.6-debug\AndroidManifest.xml:16:5-78
+31-->[com.facebook.react:react-android:0.73.6] C:\Users\Emirhan\.gradle\caches\transforms-3\e1231b5b187cb579b629117f9511a862\transformed\jetified-react-android-0.73.6-debug\AndroidManifest.xml:16:22-75
+32    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+32-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:26:5-79
+32-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:26:22-76
+33    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
+33-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:27:5-82
+33-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:27:22-79
+34    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
+34-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:28:5-88
+34-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:28:22-85
+35    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" /> <!-- Android package visibility setting -->
+35-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:29:5-83
+35-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:29:22-80
+36    <queries>
+36-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:35:5-51:15
+37
+38        <!-- For browser content -->
+39        <intent>
+39-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:38:9-44:18
+40            <action android:name="android.intent.action.VIEW" />
+40-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:39:13-65
+40-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:39:21-62
+41
+42            <category android:name="android.intent.category.BROWSABLE" />
+42-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:41:13-74
+42-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:41:23-71
+43
+44            <data android:scheme="https" />
+44-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:43:13-44
+44-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:43:19-41
+45        </intent>
+46        <!-- End of browser content -->
+47        <!-- For CustomTabsService -->
+48        <intent>
+48-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:47:9-49:18
+49            <action android:name="android.support.customtabs.action.CustomTabsService" />
+49-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:48:13-90
+49-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:48:21-87
+50        </intent>
+51        <!-- End of CustomTabsService -->
+52        <intent>
+52-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:13:9-15:18
+53            <action android:name="com.android.vending.billing.InAppBillingService.BIND" />
+53-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:14:13-91
+53-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:14:21-88
+54        </intent>
+55    </queries>
+56
+57    <permission
+57-->[androidx.core:core:1.9.0] C:\Users\Emirhan\.gradle\caches\transforms-3\13659b94c66de92d98d7f8af61234b95\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+58        android:name="com.novasoftware.radiofm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+58-->[androidx.core:core:1.9.0] C:\Users\Emirhan\.gradle\caches\transforms-3\13659b94c66de92d98d7f8af61234b95\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+59        android:protectionLevel="signature" />
+59-->[androidx.core:core:1.9.0] C:\Users\Emirhan\.gradle\caches\transforms-3\13659b94c66de92d98d7f8af61234b95\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+60
+61    <uses-permission android:name="com.novasoftware.radiofm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+61-->[androidx.core:core:1.9.0] C:\Users\Emirhan\.gradle\caches\transforms-3\13659b94c66de92d98d7f8af61234b95\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+61-->[androidx.core:core:1.9.0] C:\Users\Emirhan\.gradle\caches\transforms-3\13659b94c66de92d98d7f8af61234b95\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+62    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+62-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:9:5-77
+62-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:9:22-74
+63    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+63-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:16:5-81
+63-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:16:22-78
+64    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+64-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:17:5-79
+64-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:17:22-76
+65    <uses-permission
+65-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:18:5-20:38
+66        android:name="android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS"
+66-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:19:9-73
+67        android:maxSdkVersion="30" />
+67-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:20:9-35
+68
+69    <application
+69-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:12:5-35:19
+70        android:name="com.radioapp.MainApplication"
+70-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:13:7-38
+71        android:allowBackup="false"
+71-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:17:7-34
+72        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+72-->[androidx.core:core:1.9.0] C:\Users\Emirhan\.gradle\caches\transforms-3\13659b94c66de92d98d7f8af61234b95\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+73        android:debuggable="true"
+74        android:extractNativeLibs="true"
+75        android:icon="@mipmap/ic_launcher"
+75-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:15:7-41
+76        android:label="@string/app_name"
+76-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:14:7-39
+77        android:roundIcon="@mipmap/ic_launcher_round"
+77-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:16:7-52
+78        android:theme="@style/AppTheme"
+78-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:18:7-38
+79        android:usesCleartextTraffic="true" >
+79-->D:\RadioApp\android\app\src\debug\AndroidManifest.xml:6:9-44
+80        <meta-data
+80-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:19:9-21:76
+81            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+81-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:20:5-85
+82            android:value="com.reactnative.googlecast.GoogleCastOptionsProvider" />
+82-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:21:5-73
+83
+84        <activity
+84-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:22:7-34:18
+85            android:name="com.radioapp.MainActivity"
+85-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:23:9-37
+86            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+86-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:25:9-118
+87            android:exported="true"
+87-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:28:9-32
+88            android:label="@string/app_name"
+88-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:24:9-41
+89            android:launchMode="singleTask"
+89-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:26:9-40
+90            android:theme="@style/BootTheme"
+90-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:29:9-41
+91            android:windowSoftInputMode="adjustResize" >
+91-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:27:9-51
+92            <intent-filter>
+92-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:30:9-33:25
+93                <action android:name="android.intent.action.MAIN" />
+93-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:31:13-65
+93-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:31:21-62
+94
+95                <category android:name="android.intent.category.LAUNCHER" />
+95-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:32:13-73
+95-->D:\RadioApp\android\app\src\main\AndroidManifest.xml:32:23-70
+96            </intent-filter>
+97        </activity>
+98
+99        <provider
+99-->[:notifee_react-native] D:\RadioApp\node_modules\@notifee\react-native\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:8:9-12:40
+100            android:name="io.invertase.notifee.NotifeeInitProvider"
+100-->[:notifee_react-native] D:\RadioApp\node_modules\@notifee\react-native\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:13-68
+101            android:authorities="com.novasoftware.radiofm.notifee-init-provider"
+101-->[:notifee_react-native] D:\RadioApp\node_modules\@notifee\react-native\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:13-73
+102            android:exported="false"
+102-->[:notifee_react-native] D:\RadioApp\node_modules\@notifee\react-native\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-37
+103            android:initOrder="-100" />
+103-->[:notifee_react-native] D:\RadioApp\node_modules\@notifee\react-native\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:13-37
+104
+105        <meta-data
+105-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:9-14:70
+106            android:name="com.google.android.gms.ads.APPLICATION_ID"
+106-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:13:13-69
+107            android:value="ca-app-pub-7806664132415144~7943803779" />
+107-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:14:13-67
+108        <meta-data
+108-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:9-17:37
+109            android:name="com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
+109-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:13-81
+110            android:value="false" />
+110-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:13-34
+111        <meta-data
+111-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:9-20:36
+112            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+112-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:19:13-83
+113            android:value="true" />
+113-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:13-33
+114        <meta-data
+114-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:21:9-23:36
+115            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+115-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:22:13-79
+116            android:value="true" />
+116-->[:react-native-google-mobile-ads] D:\RadioApp\node_modules\react-native-google-mobile-ads\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:23:13-33
+117
+118        <provider
+118-->[:react-native-share] D:\RadioApp\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:8:9-16:20
+119            android:name="cl.json.RNShareFileProvider"
+119-->[:react-native-share] D:\RadioApp\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:13-55
+120            android:authorities="com.novasoftware.radiofm.rnshare.fileprovider"
+120-->[:react-native-share] D:\RadioApp\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:13-72
+121            android:exported="false"
+121-->[:react-native-share] D:\RadioApp\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-37
+122            android:grantUriPermissions="true" >
+122-->[:react-native-share] D:\RadioApp\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:13-47
+123            <meta-data
+123-->[:react-native-share] D:\RadioApp\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:13:13-15:64
+124                android:name="android.support.FILE_PROVIDER_PATHS"
+124-->[:react-native-share] D:\RadioApp\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:14:17-67
+125                android:resource="@xml/share_download_paths" />
+125-->[:react-native-share] D:\RadioApp\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:17-61
+126        </provider>
+127
+128        <activity
+128-->[com.facebook.react:react-android:0.73.6] C:\Users\Emirhan\.gradle\caches\transforms-3\e1231b5b187cb579b629117f9511a862\transformed\jetified-react-android-0.73.6-debug\AndroidManifest.xml:19:9-21:40
+129            android:name="com.facebook.react.devsupport.DevSettingsActivity"
+129-->[com.facebook.react:react-android:0.73.6] C:\Users\Emirhan\.gradle\caches\transforms-3\e1231b5b187cb579b629117f9511a862\transformed\jetified-react-android-0.73.6-debug\AndroidManifest.xml:20:13-77
+130            android:exported="false" />
+130-->[com.facebook.react:react-android:0.73.6] C:\Users\Emirhan\.gradle\caches\transforms-3\e1231b5b187cb579b629117f9511a862\transformed\jetified-react-android-0.73.6-debug\AndroidManifest.xml:21:13-37
+131
+132        <receiver
+132-->[com.revenuecat.purchases:purchases-store-amazon:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\eb084888e540eeb9227fdef26b34d636\transformed\jetified-purchases-store-amazon-7.8.1\AndroidManifest.xml:8:9-15:20
+133            android:name="com.amazon.device.iap.ResponseReceiver"
+133-->[com.revenuecat.purchases:purchases-store-amazon:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\eb084888e540eeb9227fdef26b34d636\transformed\jetified-purchases-store-amazon-7.8.1\AndroidManifest.xml:9:13-66
+134            android:exported="true"
+134-->[com.revenuecat.purchases:purchases-store-amazon:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\eb084888e540eeb9227fdef26b34d636\transformed\jetified-purchases-store-amazon-7.8.1\AndroidManifest.xml:10:13-36
+135            android:permission="com.amazon.inapp.purchasing.Permission.NOTIFY" >
+135-->[com.revenuecat.purchases:purchases-store-amazon:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\eb084888e540eeb9227fdef26b34d636\transformed\jetified-purchases-store-amazon-7.8.1\AndroidManifest.xml:11:13-79
+136            <intent-filter>
+136-->[com.revenuecat.purchases:purchases-store-amazon:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\eb084888e540eeb9227fdef26b34d636\transformed\jetified-purchases-store-amazon-7.8.1\AndroidManifest.xml:12:13-14:29
+137                <action android:name="com.amazon.inapp.purchasing.NOTIFY" />
+137-->[com.revenuecat.purchases:purchases-store-amazon:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\eb084888e540eeb9227fdef26b34d636\transformed\jetified-purchases-store-amazon-7.8.1\AndroidManifest.xml:13:17-77
+137-->[com.revenuecat.purchases:purchases-store-amazon:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\eb084888e540eeb9227fdef26b34d636\transformed\jetified-purchases-store-amazon-7.8.1\AndroidManifest.xml:13:25-74
+138            </intent-filter>
+139        </receiver>
+140
+141        <activity
+141-->[com.revenuecat.purchases:purchases:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\b26b073c874a73494f92b097fad98aff\transformed\jetified-purchases-7.8.1\AndroidManifest.xml:10:9-13:75
+142            android:name="com.revenuecat.purchases.amazon.purchasing.ProxyAmazonBillingActivity"
+142-->[com.revenuecat.purchases:purchases:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\b26b073c874a73494f92b097fad98aff\transformed\jetified-purchases-7.8.1\AndroidManifest.xml:11:13-97
+143            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+143-->[com.revenuecat.purchases:purchases:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\b26b073c874a73494f92b097fad98aff\transformed\jetified-purchases-7.8.1\AndroidManifest.xml:12:13-96
+144            android:theme="@android:style/Theme.Translucent.NoTitleBar" /> <!-- Include the AdActivity and InAppPurchaseActivity configChanges and themes. -->
+144-->[com.revenuecat.purchases:purchases:7.8.1] C:\Users\Emirhan\.gradle\caches\transforms-3\b26b073c874a73494f92b097fad98aff\transformed\jetified-purchases-7.8.1\AndroidManifest.xml:13:13-72
+145        <activity
+145-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:56:9-61:43
+146            android:name="com.google.android.gms.ads.AdActivity"
+146-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:57:13-65
+147            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+147-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:58:13-122
+148            android:exported="false"
+148-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:59:13-37
+149            android:theme="@android:style/Theme.Translucent" />
+149-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:60:13-61
+150
+151        <provider
+151-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:63:9-68:43
+152            android:name="com.google.android.gms.ads.MobileAdsInitProvider"
+152-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:64:13-76
+153            android:authorities="com.novasoftware.radiofm.mobileadsinitprovider"
+153-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:65:13-73
+154            android:exported="false"
+154-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:66:13-37
+155            android:initOrder="100" />
+155-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:67:13-36
+156
+157        <service
+157-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:70:9-74:43
+158            android:name="com.google.android.gms.ads.AdService"
+158-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:71:13-64
+159            android:enabled="true"
+159-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:72:13-35
+160            android:exported="false" />
+160-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:73:13-37
+161
+162        <activity
+162-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:76:9-80:43
+163            android:name="com.google.android.gms.ads.OutOfContextTestingActivity"
+163-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:77:13-82
+164            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+164-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:78:13-122
+165            android:exported="false" />
+165-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:79:13-37
+166        <activity
+166-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:81:9-88:43
+167            android:name="com.google.android.gms.ads.NotificationHandlerActivity"
+167-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:82:13-82
+168            android:excludeFromRecents="true"
+168-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:83:13-46
+169            android:exported="false"
+169-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:84:13-37
+170            android:launchMode="singleTask"
+170-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:85:13-44
+171            android:taskAffinity=""
+171-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:86:13-36
+172            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+172-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:87:13-72
+173
+174        <property
+174-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:90:9-92:62
+175            android:name="android.adservices.AD_SERVICES_CONFIG"
+175-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:91:13-65
+176            android:resource="@xml/gma_ad_services_config" />
+176-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\832a4d9d45a42105ae0378097ef00a1b\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:92:13-59
+177
+178        <provider
+178-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:29:9-37:20
+179            android:name="androidx.startup.InitializationProvider"
+179-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:30:13-67
+180            android:authorities="com.novasoftware.radiofm.androidx-startup"
+180-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:31:13-68
+181            android:exported="false" >
+181-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:32:13-37
+182            <meta-data
+182-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:34:13-36:52
+183                android:name="androidx.work.WorkManagerInitializer"
+183-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:35:17-68
+184                android:value="androidx.startup" />
+184-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:36:17-49
+185            <meta-data
+185-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Emirhan\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+186                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+186-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Emirhan\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+187                android:value="androidx.startup" />
+187-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Emirhan\.gradle\caches\transforms-3\faa3592d2fc203d6c74b9a5f601058a1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+188            <meta-data
+188-->[androidx.lifecycle:lifecycle-process:2.5.0] C:\Users\Emirhan\.gradle\caches\transforms-3\e53fe579136914f8890d578411922f06\transformed\jetified-lifecycle-process-2.5.0\AndroidManifest.xml:31:13-33:52
+189                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+189-->[androidx.lifecycle:lifecycle-process:2.5.0] C:\Users\Emirhan\.gradle\caches\transforms-3\e53fe579136914f8890d578411922f06\transformed\jetified-lifecycle-process-2.5.0\AndroidManifest.xml:32:17-78
+190                android:value="androidx.startup" />
+190-->[androidx.lifecycle:lifecycle-process:2.5.0] C:\Users\Emirhan\.gradle\caches\transforms-3\e53fe579136914f8890d578411922f06\transformed\jetified-lifecycle-process-2.5.0\AndroidManifest.xml:33:17-49
+191        </provider>
+192
+193        <service
+193-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:39:9-45:35
+194            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+194-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:40:13-88
+195            android:directBootAware="false"
+195-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:41:13-44
+196            android:enabled="@bool/enable_system_alarm_service_default"
+196-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:42:13-72
+197            android:exported="false" />
+197-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:43:13-37
+198        <service
+198-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:46:9-52:35
+199            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+199-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:47:13-84
+200            android:directBootAware="false"
+200-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:48:13-44
+201            android:enabled="@bool/enable_system_job_service_default"
+201-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:49:13-70
+202            android:exported="true"
+202-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:50:13-36
+203            android:permission="android.permission.BIND_JOB_SERVICE" />
+203-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:51:13-69
+204        <service
+204-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:53:9-59:35
+205            android:name="androidx.work.impl.foreground.SystemForegroundService"
+205-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:54:13-81
+206            android:directBootAware="false"
+206-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:55:13-44
+207            android:enabled="@bool/enable_system_foreground_service_default"
+207-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:56:13-77
+208            android:exported="false" />
+208-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:57:13-37
+209
+210        <receiver
+210-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:61:9-66:35
+211            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+211-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:62:13-88
+212            android:directBootAware="false"
+212-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:63:13-44
+213            android:enabled="true"
+213-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:64:13-35
+214            android:exported="false" />
+214-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:65:13-37
+215        <receiver
+215-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:67:9-77:20
+216            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+216-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:68:13-106
+217            android:directBootAware="false"
+217-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:69:13-44
+218            android:enabled="false"
+218-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:70:13-36
+219            android:exported="false" >
+219-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:71:13-37
+220            <intent-filter>
+220-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:73:13-76:29
+221                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+221-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:74:17-87
+221-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:74:25-84
+222                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+222-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:75:17-90
+222-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:75:25-87
+223            </intent-filter>
+224        </receiver>
+225        <receiver
+225-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:78:9-88:20
+226            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+226-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:79:13-104
+227            android:directBootAware="false"
+227-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:80:13-44
+228            android:enabled="false"
+228-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:81:13-36
+229            android:exported="false" >
+229-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:82:13-37
+230            <intent-filter>
+230-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:84:13-87:29
+231                <action android:name="android.intent.action.BATTERY_OKAY" />
+231-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:85:17-77
+231-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:85:25-74
+232                <action android:name="android.intent.action.BATTERY_LOW" />
+232-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:86:17-76
+232-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:86:25-73
+233            </intent-filter>
+234        </receiver>
+235        <receiver
+235-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:89:9-99:20
+236            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+236-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:90:13-104
+237            android:directBootAware="false"
+237-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:91:13-44
+238            android:enabled="false"
+238-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:92:13-36
+239            android:exported="false" >
+239-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:93:13-37
+240            <intent-filter>
+240-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:95:13-98:29
+241                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+241-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:96:17-83
+241-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:96:25-80
+242                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+242-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:97:17-82
+242-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:97:25-79
+243            </intent-filter>
+244        </receiver>
+245        <receiver
+245-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:100:9-109:20
+246            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+246-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:101:13-103
+247            android:directBootAware="false"
+247-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:102:13-44
+248            android:enabled="false"
+248-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:103:13-36
+249            android:exported="false" >
+249-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:104:13-37
+250            <intent-filter>
+250-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:106:13-108:29
+251                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+251-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:107:17-79
+251-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:107:25-76
+252            </intent-filter>
+253        </receiver>
+254        <receiver
+254-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:110:9-121:20
+255            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+255-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:111:13-88
+256            android:directBootAware="false"
+256-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:112:13-44
+257            android:enabled="false"
+257-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:113:13-36
+258            android:exported="false" >
+258-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:114:13-37
+259            <intent-filter>
+259-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:116:13-120:29
+260                <action android:name="android.intent.action.BOOT_COMPLETED" />
+260-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:117:17-79
+260-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:117:25-76
+261                <action android:name="android.intent.action.TIME_SET" />
+261-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:118:17-73
+261-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:118:25-70
+262                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+262-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:119:17-81
+262-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:119:25-78
+263            </intent-filter>
+264        </receiver>
+265        <receiver
+265-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:122:9-131:20
+266            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+266-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:123:13-99
+267            android:directBootAware="false"
+267-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:124:13-44
+268            android:enabled="@bool/enable_system_alarm_service_default"
+268-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:125:13-72
+269            android:exported="false" >
+269-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:126:13-37
+270            <intent-filter>
+270-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:128:13-130:29
+271                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+271-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:129:17-98
+271-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:129:25-95
+272            </intent-filter>
+273        </receiver>
+274        <receiver
+274-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:132:9-142:20
+275            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+275-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:133:13-78
+276            android:directBootAware="false"
+276-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:134:13-44
+277            android:enabled="true"
+277-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:135:13-35
+278            android:exported="true"
+278-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:136:13-36
+279            android:permission="android.permission.DUMP" >
+279-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:137:13-57
+280            <intent-filter>
+280-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:139:13-141:29
+281                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+281-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:140:17-88
+281-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:140:25-85
+282            </intent-filter>
+283        </receiver>
+284
+285        <service
+285-->[androidx.room:room-runtime:2.5.0] C:\Users\Emirhan\.gradle\caches\transforms-3\c05ccfaeffae772f708c8a44b278c20d\transformed\room-runtime-2.5.0\AndroidManifest.xml:24:9-28:63
+286            android:name="androidx.room.MultiInstanceInvalidationService"
+286-->[androidx.room:room-runtime:2.5.0] C:\Users\Emirhan\.gradle\caches\transforms-3\c05ccfaeffae772f708c8a44b278c20d\transformed\room-runtime-2.5.0\AndroidManifest.xml:25:13-74
+287            android:directBootAware="true"
+287-->[androidx.room:room-runtime:2.5.0] C:\Users\Emirhan\.gradle\caches\transforms-3\c05ccfaeffae772f708c8a44b278c20d\transformed\room-runtime-2.5.0\AndroidManifest.xml:26:13-43
+288            android:exported="false" />
+288-->[androidx.room:room-runtime:2.5.0] C:\Users\Emirhan\.gradle\caches\transforms-3\c05ccfaeffae772f708c8a44b278c20d\transformed\room-runtime-2.5.0\AndroidManifest.xml:27:13-37
+289
+290        <meta-data
+290-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:19:9-21:37
+291            android:name="com.google.android.play.billingclient.version"
+291-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:20:13-73
+292            android:value="6.1.0" />
+292-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:21:13-34
+293
+294        <activity
+294-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:23:9-27:75
+295            android:name="com.android.billingclient.api.ProxyBillingActivity"
+295-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:24:13-78
+296            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+296-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:25:13-96
+297            android:exported="false"
+297-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:26:13-37
+298            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+298-->[com.android.billingclient:billing:6.1.0] C:\Users\Emirhan\.gradle\caches\transforms-3\8121b1c63b553daa9e59962b5ccc207a\transformed\jetified-billing-6.1.0\AndroidManifest.xml:27:13-72
+299
+300        <uses-library
+300-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\Emirhan\.gradle\caches\transforms-3\7017ea45ccdfdb6f77c879ee467f5831\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:23:9-25:40
+301            android:name="android.ext.adservices"
+301-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\Emirhan\.gradle\caches\transforms-3\7017ea45ccdfdb6f77c879ee467f5831\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:24:13-50
+302            android:required="false" />
+302-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\Emirhan\.gradle\caches\transforms-3\7017ea45ccdfdb6f77c879ee467f5831\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:25:13-37
+303
+304        <receiver
+304-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:13:9-15:40
+305            android:name="com.google.android.gms.cast.framework.media.MediaIntentReceiver"
+305-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:14:13-91
+306            android:exported="false" />
+306-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:15:13-37
+307
+308        <service
+308-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:17:9-20:61
+309            android:name="com.google.android.gms.cast.framework.media.MediaNotificationService"
+309-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:18:13-96
+310            android:exported="false"
+310-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:19:13-37
+311            android:foregroundServiceType="mediaPlayback" />
+311-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:20:13-58
+312        <service
+312-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:21:9-23:40
+313            android:name="com.google.android.gms.cast.framework.ReconnectionService"
+313-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:22:13-85
+314            android:exported="false" />
+314-->[com.google.android.gms:play-services-cast-framework:21.0.0] C:\Users\Emirhan\.gradle\caches\transforms-3\06ebb8c8b5b9f2bf8fdf58b72c91185a\transformed\jetified-play-services-cast-framework-21.0.0\AndroidManifest.xml:23:13-37
+315
+316        <activity
+316-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Emirhan\.gradle\caches\transforms-3\5fd09da4e3ebb73eb4f507c78659d4b6\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:20:9-22:45
+317            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+317-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Emirhan\.gradle\caches\transforms-3\5fd09da4e3ebb73eb4f507c78659d4b6\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:20:19-85
+318            android:exported="false"
+318-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Emirhan\.gradle\caches\transforms-3\5fd09da4e3ebb73eb4f507c78659d4b6\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:22:19-43
+319            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+319-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Emirhan\.gradle\caches\transforms-3\5fd09da4e3ebb73eb4f507c78659d4b6\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:21:19-78
+320
+321        <meta-data
+321-->[com.google.android.gms:play-services-basement:18.2.0] C:\Users\Emirhan\.gradle\caches\transforms-3\68162890c105b1624553f01ae691581f\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:21:9-23:69
+322            android:name="com.google.android.gms.version"
+322-->[com.google.android.gms:play-services-basement:18.2.0] C:\Users\Emirhan\.gradle\caches\transforms-3\68162890c105b1624553f01ae691581f\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:22:13-58
+323            android:value="@integer/google_play_services_version" />
+323-->[com.google.android.gms:play-services-basement:18.2.0] C:\Users\Emirhan\.gradle\caches\transforms-3\68162890c105b1624553f01ae691581f\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:23:13-66
+324
+325        <service
+325-->[:react-native-music-control] D:\RadioApp\node_modules\react-native-music-control\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:8:9-11:43
+326            android:name="com.tanguyantoine.react.MusicControlNotification$NotificationService"
+326-->[:react-native-music-control] D:\RadioApp\node_modules\react-native-music-control\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:13-96
+327            android:foregroundServiceType="mediaPlayback"
+327-->[:react-native-music-control] D:\RadioApp\node_modules\react-native-music-control\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:13-58
+328            android:stopWithTask="true" />
+328-->[:react-native-music-control] D:\RadioApp\node_modules\react-native-music-control\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-40
+329        <service
+329-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\6bc482e8b4a77d076310679e20c19b56\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
+330            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+330-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\6bc482e8b4a77d076310679e20c19b56\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
+331            android:exported="false" >
+331-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\6bc482e8b4a77d076310679e20c19b56\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
+332            <meta-data
+332-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\6bc482e8b4a77d076310679e20c19b56\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
+333                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+333-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\6bc482e8b4a77d076310679e20c19b56\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
+334                android:value="cct" />
+334-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\6bc482e8b4a77d076310679e20c19b56\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
+335        </service>
+336        <service
+336-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\32dfa9c01d154c22dcb991d3a5b36201\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
+337            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+337-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\32dfa9c01d154c22dcb991d3a5b36201\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
+338            android:exported="false"
+338-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\32dfa9c01d154c22dcb991d3a5b36201\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
+339            android:permission="android.permission.BIND_JOB_SERVICE" >
+339-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\32dfa9c01d154c22dcb991d3a5b36201\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
+340        </service>
+341
+342        <receiver
+342-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\32dfa9c01d154c22dcb991d3a5b36201\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
+343            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+343-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\32dfa9c01d154c22dcb991d3a5b36201\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
+344            android:exported="false" />
+344-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\Emirhan\.gradle\caches\transforms-3\32dfa9c01d154c22dcb991d3a5b36201\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
+345
+346        <meta-data
+346-->[com.facebook.soloader:soloader:0.10.5] C:\Users\Emirhan\.gradle\caches\transforms-3\03d018e18e7118763cc731de8f689ba0\transformed\jetified-soloader-0.10.5\AndroidManifest.xml:12:9-14:37
+347            android:name="com.facebook.soloader.enabled"
+347-->[com.facebook.soloader:soloader:0.10.5] C:\Users\Emirhan\.gradle\caches\transforms-3\03d018e18e7118763cc731de8f689ba0\transformed\jetified-soloader-0.10.5\AndroidManifest.xml:13:13-57
+348            android:value="false" /> <!-- Receiver Service -->
+348-->[com.facebook.soloader:soloader:0.10.5] C:\Users\Emirhan\.gradle\caches\transforms-3\03d018e18e7118763cc731de8f689ba0\transformed\jetified-soloader-0.10.5\AndroidManifest.xml:14:13-34
+349        <service
+349-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:29:9-31:40
+350            android:name="app.notifee.core.ReceiverService"
+350-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:30:13-60
+351            android:exported="false" />
+351-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:31:13-37
+352
+353        <activity
+353-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:33:9-39:75
+354            android:name="app.notifee.core.NotificationReceiverActivity"
+354-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:34:13-73
+355            android:excludeFromRecents="true"
+355-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:35:13-46
+356            android:exported="true"
+356-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:36:13-36
+357            android:noHistory="true"
+357-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:37:13-37
+358            android:taskAffinity=""
+358-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:38:13-36
+359            android:theme="@android:style/Theme.Translucent.NoTitleBar" /> <!-- Foreground Service -->
+359-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:39:13-72
+360        <service
+360-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:42:9-44:40
+361            android:name="app.notifee.core.ForegroundService"
+361-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:43:13-62
+362            android:exported="false" />
+362-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:44:13-37
+363
+364        <receiver
+364-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:46:9-54:20
+365            android:name="app.notifee.core.RebootBroadcastReceiver"
+365-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:47:13-68
+366            android:exported="false" >
+366-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:48:13-37
+367            <intent-filter>
+367-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:49:13-53:29
+368                <action android:name="android.intent.action.BOOT_COMPLETED" />
+368-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:117:17-79
+368-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:117:25-76
+369                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+369-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:51:17-82
+369-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:51:25-79
+370                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+370-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:52:17-82
+370-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:52:25-79
+371            </intent-filter>
+372        </receiver>
+373        <receiver
+373-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:55:9-61:20
+374            android:name="app.notifee.core.AlarmPermissionBroadcastReceiver"
+374-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:56:13-77
+375            android:exported="true" >
+375-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:57:13-36
+376            <intent-filter>
+376-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:58:13-60:29
+377                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+377-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:59:17-107
+377-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:59:25-104
+378            </intent-filter>
+379        </receiver>
+380        <receiver
+380-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:62:9-70:20
+381            android:name="app.notifee.core.NotificationAlarmReceiver"
+381-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:63:13-70
+382            android:exported="false" >
+382-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:64:13-37
+383            <intent-filter>
+383-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:49:13-53:29
+384                <action android:name="android.intent.action.BOOT_COMPLETED" />
+384-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:117:17-79
+384-->[androidx.work:work-runtime:2.8.0] C:\Users\Emirhan\.gradle\caches\transforms-3\aaf9f1f00356f69b7acfd03c3c45a870\transformed\work-runtime-2.8.0\AndroidManifest.xml:117:25-76
+385                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+385-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:51:17-82
+385-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:51:25-79
+386                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+386-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:52:17-82
+386-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:52:25-79
+387            </intent-filter>
+388        </receiver> <!-- Broadcast Receiver -->
+389        <receiver
+389-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:73:9-81:20
+390            android:name="app.notifee.core.BlockStateBroadcastReceiver"
+390-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:74:13-72
+391            android:exported="false" >
+391-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:75:13-37
+392            <intent-filter>
+392-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:76:13-80:29
+393                <action android:name="android.app.action.APP_BLOCK_STATE_CHANGED" />
+393-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:77:17-85
+393-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:77:25-82
+394                <action android:name="android.app.action.NOTIFICATION_CHANNEL_BLOCK_STATE_CHANGED" />
+394-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:78:17-102
+394-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:78:25-99
+395                <action android:name="android.app.action.NOTIFICATION_CHANNEL_GROUP_BLOCK_STATE_CHANGED" />
+395-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:79:17-108
+395-->[app.notifee:core:202108261754] C:\Users\Emirhan\.gradle\caches\transforms-3\23f64fbe2c55c07302a58d9467e677ae\transformed\jetified-core-202108261754\AndroidManifest.xml:79:25-105
+396            </intent-filter>
+397        </receiver>
+398    </application>
+399
+400</manifest>

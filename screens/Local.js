@@ -1,0 +1,276 @@
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  Image,
+  ActivityIndicator,
+  Pressable,
+  StatusBar,
+} from 'react-native';
+import Header from '../components/shared/Header';
+import CustomHeader from '../components/Local/Header';
+import { country } from '../helper/Country';
+import SmallBannerAds from '../components/Ads/SmallBannerAds';
+import { observer, inject } from 'mobx-react';
+import { PlayerStore } from '../store/Player';
+import axios from 'axios';
+import RadioList from '../components/shared/RadioList';
+import { Color } from '../GlobalStyles';
+import Adverts from "../middleware/Adverts";
+import ConnectionModal from '../components/shared/ConnectionModal';
+import { fetchInitialData } from '../helper/helper';
+import { getPaginatedData, loadMoreData } from '../helper/Pagination';
+
+const ITEMS_PER_PAGE = 30;
+
+
+const Local = ({ navigation, ThemeStore }) => {
+  const theme = ThemeStore.currentMode;
+  const BanneradsId = "ca-app-pub-7806664132415144/3035083569"
+  const [countryData, setCountry] = useState([]);
+  const [cacheChanells, setCacheChanells] = useState([]);
+  const [chanells, setChanells] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [chanellsPageShow, setChanellsPage] = useState(false);
+
+  React.useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      Adverts("ca-app-pub-7806664132415144/2672121482");
+    });
+    return unsubscribe;
+  }, [navigation]);
+
+  useEffect(() => {
+    const data = Object.keys(country).map(key => country[key]);
+    setCountry(data);
+    setLoading(false);
+  }, []);
+
+  const fetchData = async (data) => {
+    await fetchInitialData(data, currentPage, setChanells, setLoading, getPaginatedData, ITEMS_PER_PAGE);
+  };
+
+
+
+  //datayı güncelle
+  const handleLoadMoreData = () => {
+    loadMoreData(currentPage, setCurrentPage, setChanells, getPaginatedData, cacheChanells);
+  };
+
+
+
+
+  const style = StyleSheet.create({
+    content: {
+      backgroundColor: theme === 'light' ? '#fff' : '#111B21',
+      flex: 1,
+    },
+
+    section: {
+      //marginTop: 10,
+    },
+    loadingContent: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: theme === 'light' ? '#fff' : '#111B21',
+    },
+    category_content: {
+      paddingVertical: 15,
+    },
+
+    category_content_first: {
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+      backgroundColor: '#E5E5E5',
+      marginLeft: 15,
+      marginRight: 7,
+      borderRadius: 5,
+    },
+    category_content_first_icon: {
+      fontSize: 20,
+      color: '#000',
+    },
+    section_content: {
+    },
+    left: {
+      flex: 1,
+      flexDirection: 'row',
+    },
+    content_image: {
+      height: 50,
+      width: 50,
+      borderRadius: 10,
+      resizeMode: 'contain',
+    },
+    description_area: {
+      marginLeft: 15,
+      justifyContent: 'center',
+    },
+    description_title: {
+      fontFamily: 'Roboto-Bold',
+      color: theme === 'light' ? '#3b4a54' : '#fff',
+      fontSize: 17,
+    },
+    description_subtitle: {
+      color: theme === 'light' ? '#3b4a54' : '#8696a0',
+      fontSize: 11,
+      fontWeight: 'normal',
+      marginTop: 2,
+    },
+    right: {
+      justifyContent: 'center',
+    },
+    icon: {
+      color: theme === 'light' ? '#3b4a54' : '#8696a0',
+    },
+    active_icon: {
+      color: theme === 'light' ? '#FF8F00' : '#8696a0',
+    },
+    adsBanner: {
+      paddingBottom: 25,
+      paddingBottom: 25,
+    },
+  });
+
+  const chanceCountry = async (id) => {
+    setLoading(true)
+    PlayerStore.showBar();
+    Adverts("ca-app-pub-7806664132415144/2672121482");
+    const response = await axios.get(`https://radiofm-test-default-rtdb.firebaseio.com/category/${id}/stations.json`);
+    const data = Object.values(response.data);
+    setCacheChanells(data);
+    fetchData(data);
+    setChanellsPage(true);
+    setLoading(false);
+  }
+
+
+
+
+  const renderCountry = ({ item, index }) => {
+
+    const styles = StyleSheet.create({
+      section_item: {
+        flexDirection: 'row',
+        paddingVertical: 15,
+        paddingHorizontal: 15,
+        marginBottom: (index === countryData.length - 1 && PlayerStore.player !== null) && 80,
+      },
+    })
+
+    const advertComponent = () => {
+      if (index === 4) {
+        return <SmallBannerAds unitId={BanneradsId} />
+      }
+      return null;
+    };
+
+    return (
+      <>
+        {advertComponent()}
+        <Pressable
+          style={styles.section_item}
+          android_ripple={{ color: '#ccc' }}
+          onPress={() => chanceCountry(item.country_id)}>
+          <View style={style.left}>
+            <View>
+              <Image
+                style={style.content_image}
+                source={{
+                  uri: item.country_flag,
+                }}
+              />
+            </View>
+            <View style={style.description_area}>
+              <Text style={style.description_title}>{item.country_name}</Text>
+              <Text style={style.description_subtitle}>
+                <Text>
+                  {item.total_radios} radyo mevcuttur
+                </Text>
+              </Text>
+            </View>
+          </View>
+
+
+        </Pressable>
+      </>
+    )
+  };
+
+  const renderChanells = ({ item, index }) => {
+    return <RadioList item={item} index={index} length={chanells.length} />;
+  };
+
+  const refreshPage = () => {
+    setLoading(true)
+    Adverts("ca-app-pub-7806664132415144/2672121482");
+    setChanellsPage(false)
+    setTimeout(() => {
+      setLoading(false)
+    }, 500);
+
+  }
+
+  return (
+    <>
+      <StatusBar
+        backgroundColor={theme === 'light' ? Color.primaryColor : '#222E35'}
+        barStyle={'light-content'}
+      />
+      {
+        !chanellsPageShow ? (
+          <Header />
+        ) : (
+          <CustomHeader refreshChanells={() => refreshPage()} />
+        )
+      }
+      {loading ? (
+        <View style={style.loadingContent}>
+          <ActivityIndicator size={50} color={Color.googleİndicatorColor} />
+        </View>
+      ) : (
+        <>
+
+          <View style={style.content}>
+            <View style={style.container}>
+              <View>
+                {
+                  !chanellsPageShow ? (
+                    <View style={style.section}>
+                      <View style={style.section_content}>
+                        <FlatList keyExtractor={(item, index) => index.toString()} showsVerticalScrollIndicator={false} data={countryData} renderItem={renderCountry} />
+                      </View>
+                    </View>
+                  ) : (
+                    <View style={style.section}>
+                      <View style={style.section_content}>
+                        <FlatList
+                          keyExtractor={(item, index) => index.toString()}
+                          showsVerticalScrollIndicator={false}
+                          data={chanells}
+                          renderItem={renderChanells}
+                          onEndReached={handleLoadMoreData}
+                          onEndReachedThreshold={0.5}
+                          initialNumToRender={30}
+                        />
+                      </View>
+                    </View>
+                  )
+                }
+              </View>
+            </View>
+          </View>
+        </>
+      )}
+      <ConnectionModal />
+    </>
+  );
+};
+
+export default inject(
+  'ThemeStore',
+)(observer(Local));

@@ -1,0 +1,132 @@
+{
+  "language_name": "English",
+  "app_title": "Radio World",
+  "search": {
+    "inputPlaceholder": "What do you want to listen to?",
+    "notFoundTitle": "Not Found",
+    "notFoundDescription": "Try again with a different spelling or keyword.",
+    "RecentSearchesLabel": "Recent Searches",
+    "emptyContentTitle": "Listen to your favorite radio",
+    "emptyContentDescription": "Search for the radio name and more."
+  },
+  "favorite": {
+    "notFoundTitle": "You have no favorites yet.",
+    "notFoundDescription": "You can add your favorite radios using the heart icons in the list and access them easily from here."
+  },
+  "drawer": {
+    "allChanellBtn": "All Radios",
+    "FavoriteChanellBtn": "Favorites",
+    "CategoryChanellBtn": "Categories",
+    "ThemeBtn": "Theme",
+    "appLanguageBtn": "App Language",
+    "sleepModeBtn": "Sleep Mode",
+    "sleepModeClosed": "Closed",
+    "settingsBtn": "Settings",
+    "commentWriteBtn": "Write Comment",
+    "followWeBtn": "Follow Us",
+    "PremiumBtnTitle": "Premium"
+  },
+  "settings": {
+    "update_title": "Update Application",
+    "update_subtitle": "Check for updates",
+    "premium_btn": "Upgrade to Premium",
+    "premium_active_btn": "Premium Active",
+    "title": "Settings",
+    "mode_title": "Theme",
+    "country_title": "Country",
+    "language_title": "Language Options",
+    "privacy_title": "Privacy Policy",
+    "terms_title": "Terms of Use",
+    "rating_title": "Rate Us",
+    "comeback_message_Title": "Feedback"
+  },
+  "LoadingModal": {
+    "loader": "Verifying...",
+    "noUpdate": "You're up to date"
+  },
+  "mode": {
+    "title": "Choose Theme",
+    "systemTitle": "Use Device Theme",
+    "lightTitle": "Light Theme",
+    "darkTitle": "Dark Theme"
+  },
+  "language": {
+    "title": "Language Options"
+  },
+  "country": {
+    "title": "Default Country"
+  },
+  "ratingModal": {
+    "emptyRatingMessage": "We are working hard to provide you with the best application. We would be very happy if you could rate us.",
+    "badRating": {
+      "title": "No, it can't be",
+      "message": "Please leave us some feedback."
+    },
+    "goodRating": {
+      "title": "We like you too",
+      "message": "Thank you for your feedback"
+    },
+    "bottomSubtitle": "The best we can find :)",
+    "ratingButton": "Rate",
+    "ratingPlayStoreButton": "Rate on Google Play"
+  },
+  "senReportModal": {
+    "title": "Tell us about the problem you encountered",
+    "placeholder": "Write something",
+    "sendButton": "Send",
+    "cancelButton": "Later",
+    "mailTitle": "My suggestion about the weather app"
+  },
+  "message": {
+    "title": "Feedback",
+    "placeholder": "Write something",
+    "sendButton": "Send",
+    "mailTitle": "My suggestion about the weather app"
+  },
+  "pay": {
+    "loginError": "We cannot continue your transaction. You need to sign in to your Google account...",
+    "propertyTitle1": "7-day free trial",
+    "propertyTitle2": "Sleep Timer",
+    "PropertyDescription2": "Fall asleep with your favorite radio stations.",
+    "propertyTitle3": "No Visual Ads",
+    "PropertyDescription3": "No banner and full-screen ads will be shown.",
+    "propertyTitle4": "Listen in the Background",
+    "PropertyDescription4": "Allows you to listen even when your phone is off.",
+    "propertyTitle5": "Priority Customer Support",
+    "PropertyDescription5": "24/7 live support service",
+    "seperatorText": "Choose a Plan",
+    "payItemDiscount": "Best Option 60% Discount",
+    "annualType": "annual",
+    "mouthlyType": "monthly",
+    "moutlyPrice": "Monthly",
+    "yearlyPrice": "Yearly",
+    "paymentBtn": "Free Trial",
+    "planStepheaderTitle": "How does the free trial work",
+    "planStepTitle1": "Today",
+    "planStepDescription1": "Your trial period begins, enjoy RadioFm Pro features.",
+    "planStepDescription2": "Your trial period ends. You won't be charged if you cancel on the last day.",
+    "planStepDescription3": "Your account is charged. Your subscription will automatically renew for the same period unless canceled.",
+    "BottomDescription": "Your monthly or yearly subscription will automatically renew at the end of the current period, at least 24 hours before the end of the current period. Your subscription will be charged to your Google Play account. You can cancel at any time from the Subscriptions section on Google Play.",
+    "BottomTermsTitle": "View Terms and Conditions",
+    "buyScreen": {
+      "TitlefirstText": "Unlock",
+      "TitlesecondText": "Radio World",
+      "description": "7 days free, then {{priceString}} yearly.",
+      "subdescription": "You can always cancel.",
+      "button": "Continue"
+    }
+  },
+  "sleepModal": {
+    "title": "Sleep Timer",
+    "closed": "Closed",
+    "firstBtn": "Add 1 Minute",
+    "SecondBtn": "Add 5 Minutes",
+    "Thirdbtn": "Add 30 Minutes",
+    "fourthBtn": "Disable Sleep Mode"
+  },
+  "share": {
+    "title": "Share the Application",
+    "message": "Experience free radio and podcasts from around the world with RadioFM! Click now to listen to your favorite music, discover interesting podcasts, and more."
+  },
+  "PremiumIconTitle": "Pro"
+}

@@ -1,0 +1,150 @@
+{
+  "language_name" : "Türkçe",
+  "app_title" : "Radyo Dünyası",
+  "connectionModal": {
+    "title": "Lütfen İnternete Bağlanınız",
+    "description": "Sunucuya bağlanılamıyor , sunucu çevrimdışı veya internete bağlı değilsiniz."
+  },
+  "search": {
+    "inputPlaceholder": "Ne dinlemek istiyorsun?",
+    "notFoundTitle": "Bulunamadı",
+    "notFoundDescription": "Farklı bir yazım veya anahtar kelime kullanarak tekrar aramayı deneyin.",
+    "RecentSearchesLabel": "Son aramalar",
+    "emptyContentTitle": "Sevdiğiniz radyoyu dinleyin",
+    "emptyContentDescription": "Radyo adını ve daha fazlasını arayın."
+  },
+  "favorite": {
+    "notFoundTitle": "Henüz hiç favoriniz yok.",
+    "notFoundDescription": "Listedeki kalp ikonlarını kullanarak istediğiniz radyoları favorilere ekleyebilir, buradan kolayca ulaşabilirsin."
+  },
+  "drawer": {
+    "allChanellBtn": "Tüm Radyolar",
+    "FavoriteChanellBtn": "Favoriler",
+    "CategoryChanellBtn": "Kategoriler",
+    "ThemeBtn": "Görünüm",
+    "appLanguageBtn": "Uygulama Dili",
+    "sleepModeBtn": "Uyku Modu",
+    "sleepModeClosed": "Kapalı",
+    "settingsBtn": "Seçenekler",
+    "commentWriteBtn": "Yorum  Yaz",
+    "followWeBtn": "Bizi Takip Et",
+    "PremiumBtnTitle" : "Premium"
+  },
+  "settings": {
+    "update_title": "Uygulamayı Güncelle",
+    "update_subtitle": "Güncellemeri kontrol et",
+    "premium_btn": "Premium'a Geçin",
+    "premium_active_btn": "Premium Aktif",
+    "title": "Ayarlar",
+    "mode_title" : "Görünüm",
+    "country_title" : "Bölge",
+    "language_title": "Dil Seçenekleri",
+    "privacy_title": "Gizlilik Politikası",
+    "terms_title": "Kullanım Şartları",
+    "rating_title": "Bize oy ver",
+    "comeback_message_Title": "Geri Bildirim"
+  },
+  "LoadingModal": {
+    "loader": "Doğrulanıyor...",
+    "noUpdate": "Güncelsiniz"
+  },
+  "mode" : {
+    "title" : "Tema Seç",
+    "systemTitle" : "Cihaz temasını kullan",
+    "lightTitle" : "Açık tema",
+    "darkTitle" : "Koyu tema"
+  },
+  "language": {
+    "title": "Dil Seçenekleri"
+  },
+  "country" : {
+    "title" : "Varsayılan Bölge"
+  },
+  "ratingModal": {
+    "emptyRatingMessage": "Daha iyi bir uygulama sunmak için canla başla çalışıyoruz. Bizi değerlendirebilirseniz çok memnun oluruz.",
+    "badRating": {
+      "title": "Hayır, olamaz",
+      "message": "Lütfen bize bir geri bildirim bırakın."
+    },
+    "goodRating": {
+      "title": "Biz de sizi beğeniyoruz",
+      "message": "Geri bildiriminiz için teşekkürler"
+    },
+    "bottomSubtitle": "Bulabileceğimizin en iyisi :)",
+    "ratingButton": "Değerlendir",
+    "ratingPlayStoreButton": "Google Play üzeri değerlendir"
+  },
+  "senReportModal": {
+    "title": "Bize karşılaştığınız sorunu anlatın",
+    "placeholder": "Bir şey yaz",
+    "sendButton": "Gönder",
+    "cancelButton": "Daha sonra",
+    "mailTitle": "Hava durumu uygulaması hakkında önerim"
+  },
+  "message": {
+    "title": "Geri Bildirim",
+    "placeholder": "Bir şey yaz",
+    "sendButton": "Gönder",
+    "mailTitle": "Hava durumu uygulaması hakkında önerim"
+  },
+  "pay": {
+    "loginError" : "İşleminize devam edemiyoruz. Google hesabınıza giriş yapmanız gerekiyor...",
+    "propertyTitle1": "7 günlük ücretsiz deneme",
+    "propertyTitle2": "Uyku Zamanlayıcı",
+    "PropertyDescription2": "Favori radyo istasyonlarınla uyuyun.",
+    "propertyTitle3": "Görsel Reklam Yok",
+    "PropertyDescription3": "Tüm banner ve tam ekran reklamlar gösterilmeyecek.",
+    "propertyTitle4": "Arkaplanda dinleme",
+    "PropertyDescription4": "Telefonunuz kapalıyken bile dinlemenize olanak sağlar.",
+    "propertyTitle5": "Öncelikli Müşteri Desteği",
+    "PropertyDescription5": "7/24 canlı destek hizmeti",
+    "seperatorText": "Plan Seç",
+    "payItemDiscount": "En İyi Seçenek %60 İndirim",
+    "annualType": "yıllık",
+    "mouthlyType": "aylık",
+    "moutlyPrice": "Aylık",
+    "yearlyPrice": "Yıllık",
+    "paymentBtn": "Ücretsiz Deneme",
+    "planStepheaderTitle": "Ücretsiz deneme nasıl işler",
+    "planStepTitle1": "Bugün",
+    "planStepDescription1": "Deneme süreniz başlar, RadioFm Pro özelliklerinin tadını çıkarın.",
+    "planStepDescription2": "Deneme süreniz sona erer. Son gün önce iptal ederseniz ücretlendirilmezsiniz.",
+    "planStepDescription3": "Hesabınız ücretlendirilir. Aboneliğiniz otomatik olarak aynı süre için yenilenecek, iptal etmezseniz.",
+    "BottomDescription": "Yıllık veya aylık aboneliğiniz, mevcut sürenin sonuna en az 24 saat kala iptal etmezseniz otomatik olarak yenilenecektir. İptal edildiğinde aboneliğiniz, mevcut sürenin sonunda sona erecektir. Google Play'deki Abonelikler bölümünden istediğiniz zaman iptal edebilirsiniz.",
+    "BottomTermsTitle": "Koşulları ve Şartları Görüntüle",
+    "buyScreen": {
+      "TitlefirstText": "Kilidi Aç",
+      "TitlesecondText": "Radyo Dünyası",
+      "description": "7 gün ücretsiz, sonra yıllık {{priceString}}.",
+      "subdescription": "Her zaman iptal edebilirsiniz.",
+      "button": "Devam"
+    }
+  },
+  "sleepModal" : {
+    "title": "Uyku Zamanlayıcısı",
+    "closed": "Kapalı",
+    "firstBtn": "1 Dakika Ekle",
+    "SecondBtn": "5 Dakika Ekle",
+    "Thirdbtn": " 30 Dakika Ekle",
+    "fourthBtn" : "Uyku Modunu Pasif Et"
+  },
+  "share": {
+    "title" : "Uygulamayı Paylaş",
+    "message": "Radyo Dünyası ile dünya genelinden ücretsiz radyo ve podcast keyfini yaşa! En sevdiğin müzikleri dinle, ilgi çekici podcast'leri keşfet ve daha fazlasını keşfetmek için hemen tıkla."
+  },
+  "PremiumIconTitle" : "Pro",
+  "notifications" : {
+    "radio" : {
+      "title" : "{{chanellName}} Radyosunu Dinlemeye Devam Edin!",
+      "description" : "Radyonuzu kaldığınız yerden dinlemeye devam edin. {{chanellName}} radyosuyla gününüzü renklendirin."
+    },
+    "empty" : {
+      "title" : "Radyo Keyfini Kaçırdınız mı?",
+      "description" : "Harika müzikler ve ilginç programlar sizi bekliyor. Kulaklıklarını tak ve en sevdiğin şarkıları dinle!"
+    },
+    "discover" : {
+      "title" : "Keşfetmeye hazır mısınız?",
+      "description" : "Yeni radyolarla harika müzikler ve programlar sizleri bekliyor!"
+    }
+  }
+}

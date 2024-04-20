@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.radioapp-mergeReleaseResources-52:/values-v29/values-v29.xml",
+            "map": [
+                {
+                    "source": "D:\\RadioApp\\node_modules\\react-native-bootsplash\\android\\build\\intermediates\\packaged_res\\release\\values-v29\\values-v29.xml",
+                    "from": {
+                        "startLines": "2,5",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,205",
+                        "endLines": "4,15",
+                        "endColumns": "12,12",
+                        "endOffsets": "200,847"
+                    }
+                }
+            ]
+        }
+    ]
+}
