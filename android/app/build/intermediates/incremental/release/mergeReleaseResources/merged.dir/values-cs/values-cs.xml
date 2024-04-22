@@ -34,6 +34,7 @@
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"Sdílet s aplikací <ns1:g id="APPLICATION_NAME">%s</ns1:g>"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"Sbalit"</string>
     <string gender="unknown" name="alert_description">Výstraha</string>
+    <string name="app_name">Rádio Svět</string>
     <string name="bottomsheet_action_collapse">Sbalit spodní tabulku</string>
     <string name="bottomsheet_action_expand">Rozbalit spodní tabulku</string>
     <string name="bottomsheet_action_expand_halfway">Rozbalit napůl</string>

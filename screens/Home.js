@@ -32,7 +32,7 @@ const Home = ({PlayerStore, ThemeStore }) => {
 
   useFocusEffect(
     React.useCallback(() => {
-      Adverts("ca-app-pub-7806664132415144/5296416837");
+      
       PlayerStore.showBar();
       if (DataStore.refreshhomepageChanells) {
         DataStore.refreshhomepageChanells = false;
@@ -41,6 +41,9 @@ const Home = ({PlayerStore, ThemeStore }) => {
         setTimeout(() => {
            fetchData();
         }, 500);
+      }
+      else {
+        Adverts("ca-app-pub-7806664132415144/5296416837");
       }
 
       return () => {
@@ -67,6 +70,7 @@ const Home = ({PlayerStore, ThemeStore }) => {
 
   const fetchData = async () => {
     await fetchInitialData(DataStore.homepageChanells, currentPage, setChanells, setLoading, getPaginatedData, ITEMS_PER_PAGE);
+    Adverts("ca-app-pub-7806664132415144/5296416837" , 100);
   };
 
 

@@ -1,0 +1,151 @@
+{
+    "language_name": "한국어",
+    "app_title": "라디오 월드",
+    "connectionModal": {
+      "title": "인터넷에 연결하세요",
+      "description": "서버에 연결할 수 없습니다. 서버가 오프라인이거나 인터넷에 연결되어 있지 않습니다."
+    },
+    "search": {
+      "inputPlaceholder": "무엇을 듣고 싶으세요?",
+      "notFoundTitle": "찾을 수 없음",
+      "notFoundDescription": "다른 철자나 키워드를 사용하여 다시 검색해보세요.",
+      "RecentSearchesLabel": "최근 검색",
+      "emptyContentTitle": "즐겨 듣는 라디오를 들으세요",
+      "emptyContentDescription": "라디오 이름 및 기타를 검색하세요."
+    },
+    "favorite": {
+      "notFoundTitle": "아직 즐겨찾기가 없습니다.",
+      "notFoundDescription": "하트 아이콘을 사용하여 즐겨찾는 라디오를 추가하고 여기에서 쉽게 찾을 수 있습니다."
+    },
+    "drawer": {
+      "allChanellBtn": "모든 라디오",
+      "FavoriteChanellBtn": "즐겨찾기",
+      "CategoryChanellBtn": "카테고리",
+      "ThemeBtn": "테마",
+      "appLanguageBtn": "앱 언어",
+      "sleepModeBtn": "수면 모드",
+      "sleepModeClosed": "닫힘",
+      "settingsBtn": "설정",
+      "commentWriteBtn": "코멘트 쓰기",
+      "followWeBtn": "팔로우하기",
+      "PremiumBtnTitle": "프리미엄"
+    },
+    "settings": {
+      "update_title": "앱 업데이트",
+      "update_subtitle": "업데이트 확인",
+      "premium_btn": "프리미엄으로 전환",
+      "premium_active_btn": "프리미엄 활성화",
+      "title": "설정",
+      "mode_title": "테마",
+      "country_title": "지역",
+      "language_title": "언어 옵션",
+      "privacy_title": "개인정보 보호정책",
+      "terms_title": "이용 약관",
+      "rating_title": "평가해주세요",
+      "comeback_message_Title": "피드백"
+    },
+    "LoadingModal": {
+      "loader": "확인 중...",
+      "noUpdate": "최신 상태입니다"
+    },
+    "mode": {
+      "title": "테마 선택",
+      "systemTitle": "기기 테마 사용",
+      "lightTitle": "라이트 테마",
+      "darkTitle": "다크 테마"
+    },
+    "language": {
+      "title": "언어 옵션"
+    },
+    "country": {
+      "title": "기본 지역"
+    },
+    "ratingModal": {
+      "emptyRatingMessage": "가능한 최고의 앱을 제공하기 위해 노력하고 있습니다. 평가해 주시면 감사하겠습니다.",
+      "badRating": {
+        "title": "아니요, 안됩니다",
+        "message": "피드백을 남겨주세요."
+      },
+      "goodRating": {
+        "title": "우리도 당신을 좋아합니다",
+        "message": "피드백 감사합니다."
+      },
+      "bottomSubtitle": "찾을 수 있는 최고를 보여드리겠습니다 :)",
+      "ratingButton": "평가",
+      "ratingPlayStoreButton": "Google Play에서 평가하기"
+    },
+    "senReportModal": {
+      "title": "마주친 문제에 대해 알려주세요",
+      "placeholder": "무언가를 입력하세요",
+      "sendButton": "보내기",
+      "cancelButton": "나중에",
+      "mailTitle": "날씨 앱에 대한 제안"
+    },
+    "message": {
+      "title": "피드백",
+      "placeholder": "무언가를 입력하세요",
+      "sendButton": "보내기",
+      "mailTitle": "날씨 앱에 대한 제안"
+    },
+    "pay": {
+      "loginError": "계속할 수 없습니다. Google 계정에 로그인해야 합니다...",
+      "propertyTitle1": "7일 무료 평가판",
+      "propertyTitle2": "수면 타이머",
+      "PropertyDescription2": "즐겨찾는 라디오로 잠들기",
+      "propertyTitle3": "비주얼 광고 없음",
+      "PropertyDescription3": "배너 및 전체 화면 광고가 표시되지 않습니다.",
+      "propertyTitle4": "백그라운드 재생",
+      "PropertyDescription4": "전화가 꺼져 있어도 듣기 가능합니다.",
+      "propertyTitle5": "우선 고객 지원",
+      "PropertyDescription5": "24/7 라이브 지원 서비스",
+      "seperatorText": "플랜 선택",
+      "payItemDiscount": "최고 옵션 60% 할인",
+      "annualType": "연간",
+      "mouthlyType": "월간",
+      "moutlyPrice": "월별",
+      "yearlyPrice": "연간",
+      "paymentBtn": "무료 평가판",
+      "planStepheaderTitle": "무료 평가판 작동 방법",
+      "planStepTitle1": "오늘",
+      "planStepDescription1": "평가판 기간이 시작됩니다. RadioFm Pro 기능을 즐겨보세요.",
+      "planStepDescription2": "평가판 기간이 종료됩니다. 마지막 날 전에 취소하면 요금이 청구되지 않습니다.",
+      "planStepDescription3": "계정이 청구됩니다. 구독이 자동으로 동일 기간에 갱신되며 취소하지 않으면.",
+      "BottomDescription": "연간 또는 월간 구독은 현재 기간의 종료 전 최소 24시간 전에 자동으로 갱신됩니다. 취소될 때 구독은 현재 기간의 종료 시 종료됩니다. Google Play의 구독 섹션에서 언제든지 취소할 수 있습니다.",
+      "BottomTermsTitle": "이용 약관 보기",
+      "buyScreen": {
+        "TitlefirstText": "잠금 해제",
+        "TitlesecondText": "라디오 월드",
+        "description": "7일 무료, 그 후 연간 {{priceString}}.",
+        "subdescription": "언제든지 취소할 수 있습니다.",
+        "button": "계속"
+      }
+    },
+    "sleepModal": {
+      "title": "수면 타이머",
+      "closed": "닫기",
+      "firstBtn": "1분 추가",
+      "SecondBtn": "5분 추가",
+      "Thirdbtn": "30분 추가",
+      "fourthBtn": "수면 모드 비활성화"
+    },
+    "share": {
+      "title": "앱 공유",
+      "message": "라디오 월드로 전 세계의 무료 라디오와 팟캐스트를 즐겨보세요! 좋아하는 음악을 듣고 흥미로운 팟캐스트를 찾아보세요."
+    },
+    "PremiumIconTitle": "프리미엄",
+    "notifications": {
+      "radio": {
+        "title": "{{chanellName}} 라디오 계속 듣기!",
+        "description": "중단한 곳에서 계속 들으세요. {{chanellName}} 라디오로 하루를 즐겁게 보내세요."
+      },
+      "empty": {
+        "title": "라디오 즐거움을 놓쳤나요?",
+        "description": "멋진 음악과 흥미로운 프로그램이 기다리고 있습니다! 헤드폰을 착용하고 좋아하는 노래를 들어보세요!"
+      },
+      "discover": {
+        "title": "발견 준비 되셨나요?",
+        "description": "새로운 라디오로 멋진 음악과 프로그램이 기다리고 있습니다!"
+      }
+    }
+  }
+  

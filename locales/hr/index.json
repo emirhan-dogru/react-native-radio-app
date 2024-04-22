@@ -1,0 +1,151 @@
+{
+    "language_name": "Hrvatski",
+    "app_title": "Radio Svijet",
+    "connectionModal": {
+      "title": "Molimo Vas, spojite se na internet",
+      "description": "Nije moguće povezati se na poslužitelj, poslužitelj je nedostupan ili niste spojeni na internet."
+    },
+    "search": {
+      "inputPlaceholder": "Što želite slušati?",
+      "notFoundTitle": "Nije pronađeno",
+      "notFoundDescription": "Pokušajte ponovno pretražiti koristeći drugačiji pravopis ili ključnu riječ.",
+      "RecentSearchesLabel": "Nedavne pretrage",
+      "emptyContentTitle": "Slušajte svoj omiljeni radio",
+      "emptyContentDescription": "Pretražite radijske postaje i još više."
+    },
+    "favorite": {
+      "notFoundTitle": "Još uvijek nemate favorite.",
+      "notFoundDescription": "Možete dodati svoje omiljene radijske postaje pomoću ikona srca na popisu i lako im pristupiti."
+    },
+    "drawer": {
+      "allChanellBtn": "Sve radio stanice",
+      "FavoriteChanellBtn": "Favoriti",
+      "CategoryChanellBtn": "Kategorije",
+      "ThemeBtn": "Tema",
+      "appLanguageBtn": "Jezik aplikacije",
+      "sleepModeBtn": "Način spavanja",
+      "sleepModeClosed": "Zatvoreno",
+      "settingsBtn": "Postavke",
+      "commentWriteBtn": "Napiši komentar",
+      "followWeBtn": "Pratite nas",
+      "PremiumBtnTitle": "Premium"
+    },
+    "settings": {
+      "update_title": "Ažuriraj aplikaciju",
+      "update_subtitle": "Provjerite ažuriranja",
+      "premium_btn": "Pređite na Premium",
+      "premium_active_btn": "Premium Aktivan",
+      "title": "Postavke",
+      "mode_title": "Tema",
+      "country_title": "Regija",
+      "language_title": "Jezik Opcije",
+      "privacy_title": "Politika privatnosti",
+      "terms_title": "Uvjeti korištenja",
+      "rating_title": "Ocijenite nas",
+      "comeback_message_Title": "Povratne informacije"
+    },
+    "LoadingModal": {
+      "loader": "Provjerava se...",
+      "noUpdate": "Ažurirani ste"
+    },
+    "mode": {
+      "title": "Odaberite temu",
+      "systemTitle": "Koristi temu uređaja",
+      "lightTitle": "Svijetla tema",
+      "darkTitle": "Tamna tema"
+    },
+    "language": {
+      "title": "Jezik Opcije"
+    },
+    "country": {
+      "title": "Zadana regija"
+    },
+    "ratingModal": {
+      "emptyRatingMessage": "Trudimo se pružiti najbolju moguću aplikaciju. Bili bismo zahvalni ako biste nas ocijenili.",
+      "badRating": {
+        "title": "Ne, to ne može biti",
+        "message": "Molimo vas ostavite nam komentar."
+      },
+      "goodRating": {
+        "title": "Mi također cijenimo vas",
+        "message": "Hvala vam na povratnim informacijama."
+      },
+      "bottomSubtitle": "Najbolje što smo mogli pronaći :)",
+      "ratingButton": "Ocijenite",
+      "ratingPlayStoreButton": "Ocijenite na Google Playu"
+    },
+    "senReportModal": {
+      "title": "Recite nam o problemu s kojim ste se susreli",
+      "placeholder": "Napišite nešto",
+      "sendButton": "Pošalji",
+      "cancelButton": "Kasnije",
+      "mailTitle": "Moja preporuka o aplikaciji za vrijeme"
+    },
+    "message": {
+      "title": "Povratne informacije",
+      "placeholder": "Napišite nešto",
+      "sendButton": "Pošalji",
+      "mailTitle": "Moja preporuka o aplikaciji za vrijeme"
+    },
+    "pay": {
+      "loginError": "Ne možemo nastaviti s vašom transakcijom. Morate se prijaviti na svoj Google račun...",
+      "propertyTitle1": "7-dnevno besplatno isprobavanje",
+      "propertyTitle2": "Timer spavanja",
+      "PropertyDescription2": "Spavajte s omiljenim radio stanicama.",
+      "propertyTitle3": "Nema vizualnih oglasa",
+      "PropertyDescription3": "Svi banneri i oglasi na punom zaslonu neće se prikazivati.",
+      "propertyTitle4": "Prijenosno slušanje",
+      "PropertyDescription4": "Omogućuje vam slušanje čak i kada vam je telefon isključen.",
+      "propertyTitle5": "Prioritetna korisnička podrška",
+      "PropertyDescription5": "Podrška uživo 24 sata, 7 dana u tjednu",
+      "seperatorText": "Odaberite plan",
+      "payItemDiscount": "Najbolja opcija s 60% popusta",
+      "annualType": "godina",
+      "mouthlyType": "mjesec",
+      "moutlyPrice": "Mjesečno",
+      "yearlyPrice": "Godišnje",
+      "paymentBtn": "Besplatno isprobavanje",
+      "planStepheaderTitle": "Kako funkcionira besplatno isprobavanje",
+      "planStepTitle1": "Danas",
+      "planStepDescription1": "Vaše besplatno iskustvo počinje, uživajte u RadioFm Pro značajkama.",
+      "planStepDescription2": "Vaše besplatno iskustvo ističe. Ako otkažete prije zadnjeg dana, neće vam biti naplaćeno.",
+      "planStepDescription3": "Vaš račun će biti naplaćen. Vaša pretplata će se automatski obnoviti za isto razdoblje ako je ne otkažete.",
+      "BottomDescription": "Vaša godišnja ili mjesečna pretplata automatski će se obnoviti za isto razdoblje, osim ako je ne otkažete najmanje 24 sata prije isteka trenutnog razdoblja. Otkazivanjem pretplate, ona će isteći na kraju trenutnog razdoblja. U bilo kojem trenutku možete otkazati pretplatu u odjeljku Pretplate na Google Playu.",
+      "BottomTermsTitle": "Pogledajte Uvjete i odredbe",
+      "buyScreen": {
+        "TitlefirstText": "Otključajte",
+        "TitlesecondText": "Radio Svijet",
+        "description": "7 dana besplatno, zatim {{priceString}} godišnje.",
+        "subdescription": "Uvijek možete otkazati.",
+        "button": "Nastavite"
+      }
+    },
+    "sleepModal": {
+      "title": "Timer spavanja",
+      "closed": "Zatvoreno",
+      "firstBtn": "Dodaj 1 minutu",
+      "SecondBtn": "Dodaj 5 minuta",
+      "Thirdbtn": "Dodaj 30 minuta",
+      "fourthBtn": "Isključi način spavanja"
+    },
+    "share": {
+      "title": "Podijeli aplikaciju",
+      "message": "Uživajte u besplatnim radio stanicama i podcastima iz cijelog svijeta s Radio Svijetom! Slušajte svoju omiljenu glazbu, otkrijte zanimljive podcaste i još mnogo toga."
+    },
+    "PremiumIconTitle": "Premium",
+    "notifications": {
+      "radio": {
+        "title": "Nastavite slušati {{chanellName}} Radio!",
+        "description": "Nastavite slušati gdje ste stali. Uljepšajte dan sa radio postajom {{chanellName}}."
+      },
+      "empty": {
+        "title": "Propustili ste zabavu na radiju?",
+        "description": "Tu su odlična glazba i zanimljivi programi koji vas čekaju! Stavite slušalice i slušajte svoje omiljene pjesme!"
+      },
+      "discover": {
+        "title": "Spremni za otkrivanje?",
+        "description": "Tu su odlična glazba i programi koji vas čekaju s novim radio postajama!"
+      }
+    }
+  }
+  

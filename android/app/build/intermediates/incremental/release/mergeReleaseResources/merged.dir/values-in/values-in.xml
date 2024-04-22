@@ -32,6 +32,7 @@
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"Bagikan dengan <ns1:g id="APPLICATION_NAME">%s</ns1:g>"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"Ciutkan"</string>
     <string gender="unknown" name="alert_description">Peringatan</string>
+    <string name="app_name">Radio Dunia</string>
     <string name="bottomsheet_action_collapse">Menciutkan sheet bawah</string>
     <string name="bottomsheet_action_expand">Meluaskan sheet bawah</string>
     <string name="bottomsheet_action_expand_halfway">Luaskan setengah</string>

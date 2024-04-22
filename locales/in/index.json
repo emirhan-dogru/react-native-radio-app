@@ -1,0 +1,151 @@
+{
+    "language_name": "Indonesia",
+    "app_title": "Dunia Radio",
+    "connectionModal": {
+      "title": "Silakan Hubungkan ke Internet",
+      "description": "Tidak dapat terhubung ke server, server tidak tersedia atau Anda tidak terhubung ke internet."
+    },
+    "search": {
+      "inputPlaceholder": "Apa yang ingin Anda dengarkan?",
+      "notFoundTitle": "Tidak Ditemukan",
+      "notFoundDescription": "Coba lagi dengan ejaan yang berbeda atau kata kunci yang berbeda.",
+      "RecentSearchesLabel": "Pencarian Terbaru",
+      "emptyContentTitle": "Dengarkan radio favorit Anda",
+      "emptyContentDescription": "Cari stasiun radio dan lebih banyak lagi."
+    },
+    "favorite": {
+      "notFoundTitle": "Anda belum memiliki favorit.",
+      "notFoundDescription": "Anda dapat menambahkan stasiun radio favorit Anda dengan ikon hati di daftar dan mengaksesnya dengan mudah."
+    },
+    "drawer": {
+      "allChanellBtn": "Semua Stasiun Radio",
+      "FavoriteChanellBtn": "Favorit",
+      "CategoryChanellBtn": "Kategori",
+      "ThemeBtn": "Tema",
+      "appLanguageBtn": "Bahasa Aplikasi",
+      "sleepModeBtn": "Mode Tidur",
+      "sleepModeClosed": "Tutup",
+      "settingsBtn": "Pengaturan",
+      "commentWriteBtn": "Tulis Komentar",
+      "followWeBtn": "Ikuti Kami",
+      "PremiumBtnTitle": "Premium"
+    },
+    "settings": {
+      "update_title": "Perbarui Aplikasi",
+      "update_subtitle": "Periksa Pembaruan",
+      "premium_btn": "Beralih ke Premium",
+      "premium_active_btn": "Premium Aktif",
+      "title": "Pengaturan",
+      "mode_title": "Tema",
+      "country_title": "Wilayah",
+      "language_title": "Opsi Bahasa",
+      "privacy_title": "Kebijakan Privasi",
+      "terms_title": "Syarat Penggunaan",
+      "rating_title": "Beri Kami Penilaian",
+      "comeback_message_Title": "Umpan Balik"
+    },
+    "LoadingModal": {
+      "loader": "Memeriksa...",
+      "noUpdate": "Anda Telah Diperbarui"
+    },
+    "mode": {
+      "title": "Pilih Tema",
+      "systemTitle": "Gunakan Tema Perangkat",
+      "lightTitle": "Tema Terang",
+      "darkTitle": "Tema Gelap"
+    },
+    "language": {
+      "title": "Opsi Bahasa"
+    },
+    "country": {
+      "title": "Wilayah Default"
+    },
+    "ratingModal": {
+      "emptyRatingMessage": "Kami berusaha menyediakan aplikasi terbaik yang kami bisa. Kami akan senang jika Anda menilai kami.",
+      "badRating": {
+        "title": "Tidak, Itu Tidak Boleh",
+        "message": "Silakan tinggalkan kami komentar."
+      },
+      "goodRating": {
+        "title": "Kami Juga Menghargai Anda",
+        "message": "Terima kasih atas umpan balik Anda."
+      },
+      "bottomSubtitle": "Yang Terbaik yang Kami Temukan :)",
+      "ratingButton": "Nilai",
+      "ratingPlayStoreButton": "Beri Nilai di Google Play"
+    },
+    "senReportModal": {
+      "title": "Beritahu Kami Masalah yang Anda Temui",
+      "placeholder": "Tulis Sesuatu",
+      "sendButton": "Kirim",
+      "cancelButton": "Nanti",
+      "mailTitle": "Saran Saya tentang Aplikasi Cuaca"
+    },
+    "message": {
+      "title": "Umpan Balik",
+      "placeholder": "Tulis Sesuatu",
+      "sendButton": "Kirim",
+      "mailTitle": "Saran Saya tentang Aplikasi Cuaca"
+    },
+    "pay": {
+      "loginError": "Kami tidak dapat melanjutkan transaksi Anda. Anda harus masuk ke akun Google Anda...",
+      "propertyTitle1": "Percobaan Gratis 7 Hari",
+      "propertyTitle2": "Timer Tidur",
+      "PropertyDescription2": "Tidur dengan stasiun radio favorit Anda.",
+      "propertyTitle3": "Tidak Ada Iklan Visual",
+      "PropertyDescription3": "Semua iklan banner dan layar penuh tidak akan ditampilkan.",
+      "propertyTitle4": "Pemutaran Latar Belakang",
+      "PropertyDescription4": "Memungkinkan Anda mendengarkan bahkan saat ponsel Anda dimatikan.",
+      "propertyTitle5": "Dukungan Pelanggan Prioritas",
+      "PropertyDescription5": "Dukungan langsung 24/7",
+      "seperatorText": "Pilih Paket",
+      "payItemDiscount": "Pilihan Terbaik dengan Diskon 60%",
+      "annualType": "tahunan",
+      "mouthlyType": "bulanan",
+      "moutlyPrice": "Bulanan",
+      "yearlyPrice": "Tahunan",
+      "paymentBtn": "Coba Gratis",
+      "planStepheaderTitle": "Bagaimana Percobaan Gratis Bekerja",
+      "planStepTitle1": "Hari Ini",
+      "planStepDescription1": "Periode percobaan Anda dimulai, nikmati fitur RadioFm Pro.",
+      "planStepDescription2": "Periode percobaan Anda berakhir. Jika Anda membatalkan sebelum hari terakhir, Anda tidak akan dikenakan biaya.",
+      "planStepDescription3": "Akun Anda akan dikenakan biaya. Langganan Anda akan diperbarui secara otomatis untuk periode yang sama jika Anda tidak membatalkannya.",
+      "BottomDescription": "Langganan tahunan atau bulanan Anda akan diperbarui secara otomatis untuk periode yang sama, kecuali jika Anda membatalkannya setidaknya 24 jam sebelum akhir periode berlaku. Jika dibatalkan, langganan Anda akan berakhir pada akhir periode berlaku. Anda dapat membatalkan langganan Anda kapan saja di bagian Langganan di Google Play.",
+      "BottomTermsTitle": "Lihat Syarat dan Ketentuan",
+      "buyScreen": {
+        "TitlefirstText": "Buka Kunci",
+        "TitlesecondText": "Dunia Radio",
+        "description": "Gratis selama 7 hari, kemudian {{priceString}} per tahun.",
+        "subdescription": "Selalu dapat Anda batalkan.",
+        "button": "Lanjutkan"
+      }
+    },
+    "sleepModal": {
+      "title": "Timer Tidur",
+      "closed": "Tutup",
+      "firstBtn": "Tambah 1 Menit",
+      "SecondBtn": "Tambah 5 Menit",
+      "Thirdbtn": "Tambah 30 Menit",
+      "fourthBtn": "Nonaktifkan Mode Tidur"
+    },
+    "share": {
+      "title": "Bagikan Aplikasi",
+      "message": "Nikmati stasiun radio dan podcast gratis dari seluruh dunia dengan Dunia Radio! Dengarkan musik favorit Anda, temukan podcast menarik, dan masih banyak lagi."
+    },
+    "PremiumIconTitle": "Premium",
+    "notifications": {
+      "radio": {
+        "title": "Lanjutkan Mendengarkan Radio {{chanellName}}!",
+        "description": "Lanjutkan mendengarkan dari mana Anda tinggalkan. Warna-warni hari Anda dengan radio {{chanellName}}."
+      },
+      "empty": {
+        "title": "Apakah Anda Kehilangan Keseruan Radio?",
+        "description": "Ada musik bagus dan program menarik yang menunggu Anda! Pasang headphone dan dengarkan lagu favorit Anda!"
+      },
+      "discover": {
+        "title": "Siap untuk Menemukan?",
+        "description": "Ada musik bagus dan program menunggu Anda dengan stasiun radio baru!"
+      }
+    }
+  }
+  

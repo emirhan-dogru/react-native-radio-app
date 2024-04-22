@@ -27,23 +27,23 @@ export const ENTITLEMENT_ID = 'pro';
 
 export const API_KEY = 'goog_bMVgfOyFsdIgEWosZWRaoyoUUdT'
 
-export const OpenPrivacy =  (language) => {
+export const OpenPrivacy = (language) => {
   axios.get(FIREBASE_KEY + "/app/config/social.json").then((response) => {
     Linking.openURL(`${response.data.privacy}/${language}/`);
   })
 };
 
-export const OpenTerms =  (language) => {
+export const OpenTerms = (language) => {
   axios.get(FIREBASE_KEY + "/app/config/social.json").then((response) => {
     Linking.openURL(`${response.data.terms}/${language}/`);
   })
 };
 
-export const SendMail = (title , description) => {
+export const SendMail = (title, description) => {
   axios.get(FIREBASE_KEY + "/app/config/social.json").then((response) => {
     Linking.openURL(`mailto:${response.data.mail}?subject=${title}&body=${description}`)
   })
- 
+
 }
 
 export const playStoreUrl = () => {
@@ -56,10 +56,10 @@ export const playStoreFullUrl = () => {
   axios.get(FIREBASE_KEY + "/app/version.json").then((response) => {
     return `https://play.google.com/store/apps/details?id=${response.data.googlePlayUrl}`;
   })
- 
+
 }
 
-export const InstagramProfile = async() => {
+export const InstagramProfile = async () => {
   const response = await axios.get(FIREBASE_KEY + "/app/config/social.json")
   const instagramUsername = response.data.instagram;
   const instagramURL = `instagram://user?username=${instagramUsername}`;

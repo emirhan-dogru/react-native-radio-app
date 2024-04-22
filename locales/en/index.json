@@ -1,17 +1,21 @@
 {
   "language_name": "English",
   "app_title": "Radio World",
+  "connectionModal": {
+    "title": "Please Connect to the Internet",
+    "description": "Cannot connect to the server, server is offline or you are not connected to the internet."
+  },
   "search": {
     "inputPlaceholder": "What do you want to listen to?",
     "notFoundTitle": "Not Found",
-    "notFoundDescription": "Try again with a different spelling or keyword.",
+    "notFoundDescription": "Try searching again with a different spelling or keyword.",
     "RecentSearchesLabel": "Recent Searches",
-    "emptyContentTitle": "Listen to your favorite radio",
-    "emptyContentDescription": "Search for the radio name and more."
+    "emptyContentTitle": "Listen to Your Favorite Radio",
+    "emptyContentDescription": "Search for radio names and more."
   },
   "favorite": {
-    "notFoundTitle": "You have no favorites yet.",
-    "notFoundDescription": "You can add your favorite radios using the heart icons in the list and access them easily from here."
+    "notFoundTitle": "You don't have any favorites yet.",
+    "notFoundDescription": "You can add your favorite radios to favorites using the heart icons in the list, and access them easily."
   },
   "drawer": {
     "allChanellBtn": "All Radios",
@@ -27,13 +31,13 @@
     "PremiumBtnTitle": "Premium"
   },
   "settings": {
-    "update_title": "Update Application",
-    "update_subtitle": "Check for updates",
-    "premium_btn": "Upgrade to Premium",
+    "update_title": "Update the App",
+    "update_subtitle": "Check for Updates",
+    "premium_btn": "Go Premium",
     "premium_active_btn": "Premium Active",
     "title": "Settings",
     "mode_title": "Theme",
-    "country_title": "Country",
+    "country_title": "Region",
     "language_title": "Language Options",
     "privacy_title": "Privacy Policy",
     "terms_title": "Terms of Use",
@@ -42,10 +46,10 @@
   },
   "LoadingModal": {
     "loader": "Verifying...",
-    "noUpdate": "You're up to date"
+    "noUpdate": "You are up to date"
   },
   "mode": {
-    "title": "Choose Theme",
+    "title": "Select Theme",
     "systemTitle": "Use Device Theme",
     "lightTitle": "Light Theme",
     "darkTitle": "Dark Theme"
@@ -54,24 +58,24 @@
     "title": "Language Options"
   },
   "country": {
-    "title": "Default Country"
+    "title": "Default Region"
   },
   "ratingModal": {
-    "emptyRatingMessage": "We are working hard to provide you with the best application. We would be very happy if you could rate us.",
+    "emptyRatingMessage": "We're working hard to provide you with the best app possible. We would be delighted if you could rate us.",
     "badRating": {
-      "title": "No, it can't be",
+      "title": "No, can't do",
       "message": "Please leave us some feedback."
     },
     "goodRating": {
       "title": "We like you too",
-      "message": "Thank you for your feedback"
+      "message": "Thank you for your feedback."
     },
     "bottomSubtitle": "The best we can find :)",
     "ratingButton": "Rate",
     "ratingPlayStoreButton": "Rate on Google Play"
   },
   "senReportModal": {
-    "title": "Tell us about the problem you encountered",
+    "title": "Tell Us About the Issue You Encountered",
     "placeholder": "Write something",
     "sendButton": "Send",
     "cancelButton": "Later",
@@ -84,35 +88,35 @@
     "mailTitle": "My suggestion about the weather app"
   },
   "pay": {
-    "loginError": "We cannot continue your transaction. You need to sign in to your Google account...",
-    "propertyTitle1": "7-day free trial",
+    "loginError": "We cannot proceed with your transaction. You need to sign in to your Google account...",
+    "propertyTitle1": "7-day Free Trial",
     "propertyTitle2": "Sleep Timer",
     "PropertyDescription2": "Fall asleep with your favorite radio stations.",
     "propertyTitle3": "No Visual Ads",
-    "PropertyDescription3": "No banner and full-screen ads will be shown.",
-    "propertyTitle4": "Listen in the Background",
-    "PropertyDescription4": "Allows you to listen even when your phone is off.",
+    "PropertyDescription3": "No banner or fullscreen ads will be shown.",
+    "propertyTitle4": "Background Listening",
+    "PropertyDescription4": "Allows you to listen even when your phone is locked.",
     "propertyTitle5": "Priority Customer Support",
     "PropertyDescription5": "24/7 live support service",
-    "seperatorText": "Choose a Plan",
-    "payItemDiscount": "Best Option 60% Discount",
+    "seperatorText": "Select Plan",
+    "payItemDiscount": "Best Option 60% Off",
     "annualType": "annual",
     "mouthlyType": "monthly",
     "moutlyPrice": "Monthly",
-    "yearlyPrice": "Yearly",
+    "yearlyPrice": "Annual",
     "paymentBtn": "Free Trial",
-    "planStepheaderTitle": "How does the free trial work",
+    "planStepheaderTitle": "How Free Trial Works",
     "planStepTitle1": "Today",
-    "planStepDescription1": "Your trial period begins, enjoy RadioFm Pro features.",
-    "planStepDescription2": "Your trial period ends. You won't be charged if you cancel on the last day.",
-    "planStepDescription3": "Your account is charged. Your subscription will automatically renew for the same period unless canceled.",
-    "BottomDescription": "Your monthly or yearly subscription will automatically renew at the end of the current period, at least 24 hours before the end of the current period. Your subscription will be charged to your Google Play account. You can cancel at any time from the Subscriptions section on Google Play.",
+    "planStepDescription1": "Your trial period begins, enjoy the features of RadioFm Pro.",
+    "planStepDescription2": "Your trial period ends. You won't be charged if you cancel before the last day.",
+    "planStepDescription3": "Your account will be charged. Your subscription will automatically renew for the same period, unless canceled.",
+    "BottomDescription": "Your yearly or monthly subscription will automatically renew at the end of the current period, at least 24 hours before the end of the current period. Your subscription will end at the end of the current period if canceled. You can cancel anytime from Subscriptions in Google Play.",
     "BottomTermsTitle": "View Terms and Conditions",
     "buyScreen": {
       "TitlefirstText": "Unlock",
       "TitlesecondText": "Radio World",
       "description": "7 days free, then {{priceString}} yearly.",
-      "subdescription": "You can always cancel.",
+      "subdescription": "You can cancel anytime.",
       "button": "Continue"
     }
   },
@@ -122,11 +126,25 @@
     "firstBtn": "Add 1 Minute",
     "SecondBtn": "Add 5 Minutes",
     "Thirdbtn": "Add 30 Minutes",
-    "fourthBtn": "Disable Sleep Mode"
+    "fourthBtn": "Deactivate Sleep Mode"
   },
   "share": {
-    "title": "Share the Application",
-    "message": "Experience free radio and podcasts from around the world with RadioFM! Click now to listen to your favorite music, discover interesting podcasts, and more."
+    "title": "Share the App",
+    "message": "Experience free radio and podcasts from around the world with Radio World! Listen to your favorite music, discover interesting podcasts, and more."
   },
-  "PremiumIconTitle": "Pro"
+  "PremiumIconTitle": "Pro",
+  "notifications": {
+    "radio": {
+      "title": "Continue Listening to {{chanellName}} Radio!",
+      "description": "Continue listening to your radio from where you left off. Add some color to your day with {{chanellName}} radio."
+    },
+    "empty": {
+      "title": "Missed out on Radio Fun?",
+      "description": "Great music and interesting programs are waiting for you. Put on your headphones and listen to your favorite songs!"
+    },
+    "discover": {
+      "title": "Ready to Explore?",
+      "description": "Great music and programs await you with new radios!"
+    }
+  }
 }

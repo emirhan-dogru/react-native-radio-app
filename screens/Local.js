@@ -22,6 +22,7 @@ import Adverts from "../middleware/Adverts";
 import ConnectionModal from '../components/shared/ConnectionModal';
 import { fetchInitialData } from '../helper/helper';
 import { getPaginatedData, loadMoreData } from '../helper/Pagination';
+import { useFocusEffect } from '@react-navigation/core';
 
 const ITEMS_PER_PAGE = 30;
 
@@ -36,12 +37,36 @@ const Local = ({ navigation, ThemeStore }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [chanellsPageShow, setChanellsPage] = useState(false);
 
-  React.useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
+  useEffect(() => {
+    const unsubscribeFocus = navigation.addListener('focus', () => {
+      PlayerStore.showBar();
       Adverts("ca-app-pub-7806664132415144/2672121482");
     });
-    return unsubscribe;
+
+    const unsubscribeBlur = navigation.addListener('blur', () => {
+      refreshPage();
+    });
+
+    return () => {
+      // Temizlik fonksiyonu: component unmount edildiğinde listener'ları kaldır
+      unsubscribeFocus();
+      unsubscribeBlur();
+    };
   }, [navigation]);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const onTabPress = () => {
+        refreshPage();
+      };
+
+      // Tab'a tıklama olayını dinleyen listener'ı ekleyin
+      const unsubscribe = navigation.addListener('tabPress', onTabPress);
+
+      // Component unmounted olduğunda listener'ı kaldırın
+      return unsubscribe;
+    }, [])
+  );
 
   useEffect(() => {
     const data = Object.keys(country).map(key => country[key]);
@@ -138,7 +163,6 @@ const Local = ({ navigation, ThemeStore }) => {
 
   const chanceCountry = async (id) => {
     setLoading(true)
-    PlayerStore.showBar();
     Adverts("ca-app-pub-7806664132415144/2672121482");
     const response = await axios.get(`https://radiofm-test-default-rtdb.firebaseio.com/category/${id}/stations.json`);
     const data = Object.values(response.data);

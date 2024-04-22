@@ -1,0 +1,151 @@
+{
+    "language_name": "日本語",
+    "app_title": "ラジオワールド",
+    "connectionModal": {
+      "title": "インターネットに接続してください",
+      "description": "サーバーに接続できません。サーバーがオフラインであるか、インターネットに接続されていません。"
+    },
+    "search": {
+      "inputPlaceholder": "何を聴きたいですか？",
+      "notFoundTitle": "見つかりません",
+      "notFoundDescription": "異なる綴りやキーワードを使用して再度検索してください。",
+      "RecentSearchesLabel": "最近の検索",
+      "emptyContentTitle": "お気に入りのラジオを聴く",
+      "emptyContentDescription": "ラジオ局やその他を検索してください。"
+    },
+    "favorite": {
+      "notFoundTitle": "お気に入りはまだありません。",
+      "notFoundDescription": "リスト内のハートアイコンを使用してお気に入りのラジオ局を追加し、簡単にアクセスできます。"
+    },
+    "drawer": {
+      "allChanellBtn": "すべてのラジオ",
+      "FavoriteChanellBtn": "お気に入り",
+      "CategoryChanellBtn": "カテゴリ",
+      "ThemeBtn": "テーマ",
+      "appLanguageBtn": "アプリ言語",
+      "sleepModeBtn": "スリープモード",
+      "sleepModeClosed": "閉じる",
+      "settingsBtn": "設定",
+      "commentWriteBtn": "コメントを書く",
+      "followWeBtn": "フォローする",
+      "PremiumBtnTitle": "プレミアム"
+    },
+    "settings": {
+      "update_title": "アプリを更新",
+      "update_subtitle": "更新を確認",
+      "premium_btn": "プレミアムに切り替え",
+      "premium_active_btn": "プレミアム有効",
+      "title": "設定",
+      "mode_title": "テーマ",
+      "country_title": "地域",
+      "language_title": "言語オプション",
+      "privacy_title": "プライバシーポリシー",
+      "terms_title": "利用規約",
+      "rating_title": "評価してください",
+      "comeback_message_Title": "フィードバック"
+    },
+    "LoadingModal": {
+      "loader": "確認中...",
+      "noUpdate": "最新の情報です"
+    },
+    "mode": {
+      "title": "テーマを選択",
+      "systemTitle": "デバイスのテーマを使用",
+      "lightTitle": "ライトテーマ",
+      "darkTitle": "ダークテーマ"
+    },
+    "language": {
+      "title": "言語オプション"
+    },
+    "country": {
+      "title": "デフォルトの地域"
+    },
+    "ratingModal": {
+      "emptyRatingMessage": "できる限り最高のアプリを提供するために努力しています。評価していただけると嬉しいです。",
+      "badRating": {
+        "title": "いいえ、できません",
+        "message": "フィードバックを残してください。"
+      },
+      "goodRating": {
+        "title": "私たちもあなたを好きです",
+        "message": "フィードバックありがとうございます。"
+      },
+      "bottomSubtitle": "最高を見つけるために :)",
+      "ratingButton": "評価",
+      "ratingPlayStoreButton": "Google Playで評価"
+    },
+    "senReportModal": {
+      "title": "遭遇した問題を教えてください",
+      "placeholder": "何かを書く",
+      "sendButton": "送信",
+      "cancelButton": "後で",
+      "mailTitle": "天気アプリに関する提案"
+    },
+    "message": {
+      "title": "フィードバック",
+      "placeholder": "何かを書く",
+      "sendButton": "送信",
+      "mailTitle": "天気アプリに関する提案"
+    },
+    "pay": {
+      "loginError": "お支払いを続行できません。Googleアカウントにログインする必要があります...",
+      "propertyTitle1": "7日間の無料トライアル",
+      "propertyTitle2": "スリープタイマー",
+      "PropertyDescription2": "お気に入りのラジオ局で眠ります。",
+      "propertyTitle3": "ビジュアル広告なし",
+      "PropertyDescription3": "すべてのバナーやフルスクリーン広告は表示されません。",
+      "propertyTitle4": "バックグラウンド再生",
+      "PropertyDescription4": "電話がオフの場合でも聴くことができます。",
+      "propertyTitle5": "優先顧客サポート",
+      "PropertyDescription5": "24時間365日ライブサポート",
+      "seperatorText": "プランを選択",
+      "payItemDiscount": "最高のオプション 60％割引",
+      "annualType": "年間",
+      "mouthlyType": "月間",
+      "moutlyPrice": "月額",
+      "yearlyPrice": "年額",
+      "paymentBtn": "無料トライアル",
+      "planStepheaderTitle": "無料トライアルの仕組み",
+      "planStepTitle1": "今日",
+      "planStepDescription1": "トライアル期間が始まります。RadioFm Proの機能をお楽しみください。",
+      "planStepDescription2": "トライアル期間が終了します。最終日までキャンセルすれば料金は発生しません。",
+      "planStepDescription3": "アカウントが請求されます。キャンセルしない限り、サブスクリプションは自動的に同じ期間で更新されます。",
+      "BottomDescription": "年間または月間のサブスクリプションは、現在の期間の終了の少なくとも24時間前にキャンセルしない限り、自動的に更新されます。キャンセルされると、サブスクリプションは現在の期間の終了時に終了します。Google Playのサブスクリプションセクションからいつでもキャンセルできます。",
+      "BottomTermsTitle": "利用規約を表示",
+      "buyScreen": {
+        "TitlefirstText": "ロックを解除",
+        "TitlesecondText": "ラジオワールド",
+        "description": "7日間無料で、その後{{priceString}}の年間。",
+        "subdescription": "いつでもキャンセルできます。",
+        "button": "続行"
+      }
+    },
+    "sleepModal": {
+      "title": "スリープタイマー",
+      "closed": "閉じる",
+      "firstBtn": "1分追加",
+      "SecondBtn": "5分追加",
+      "Thirdbtn": "30分追加",
+      "fourthBtn": "スリープモードを無効にする"
+    },
+    "share": {
+      "title": "アプリを共有",
+      "message": "Radio Worldで世界中からの無料のラジオとポッドキャストを楽しんでください！お気に入りの音楽を聴いたり、興味深いポッドキャストを見つけたりしてください。"
+    },
+    "PremiumIconTitle": "プレミアム",
+    "notifications": {
+      "radio": {
+        "title": "{{chanellName}} ラジオを聴き続けてください！",
+        "description": "中断した場所から聴き続けてください。{{chanellName}} ラジオで日常を彩ってください。"
+      },
+      "empty": {
+        "title": "ラジオの楽しみを逃しましたか？",
+        "description": "素晴らしい音楽や興味深いプログラムが待っています！ヘッドフォンを装着してお気に入りの曲を聴いてください！"
+      },
+      "discover": {
+        "title": "発見する準備ができていますか？",
+        "description": "新しいラジオ局で素晴らしい音楽やプログラムが待っています！"
+      }
+    }
+  }
+  
