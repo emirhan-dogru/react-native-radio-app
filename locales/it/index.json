@@ -1,151 +1,153 @@
 {
-    "language_name": "Italiano",
-    "app_title": "Mondo della Radio",
-    "connectionModal": {
-      "title": "Si prega di collegarsi a Internet",
-      "description": "Impossibile connettersi al server, il server non è disponibile o non sei connesso a Internet."
+  "language_name": "Italiano",
+  "app_title": "Mondo della Radio",
+  "connectionModal": {
+    "title": "Si prega di collegarsi a Internet",
+    "description": "Impossibile connettersi al server, il server non è disponibile o non sei connesso a Internet."
+  },
+  "ads": {
+    "title": "Pubblicità"
+  },
+  "search": {
+    "inputPlaceholder": "Cosa vuoi ascoltare?",
+    "notFoundTitle": "Non Trovato",
+    "notFoundDescription": "Prova a cercare di nuovo utilizzando una diversa ortografia o parola chiave.",
+    "RecentSearchesLabel": "Ricerche Recenti",
+    "emptyContentTitle": "Ascolta la tua radio preferita",
+    "emptyContentDescription": "Cerca stazioni radio e altro ancora."
+  },
+  "favorite": {
+    "notFoundTitle": "Non hai ancora preferiti.",
+    "notFoundDescription": "Puoi aggiungere le tue stazioni radio preferite utilizzando le icone a forma di cuore nell'elenco e accedervi facilmente."
+  },
+  "drawer": {
+    "allChanellBtn": "Tutte le Stazioni Radio",
+    "FavoriteChanellBtn": "Preferiti",
+    "CategoryChanellBtn": "Categorie",
+    "ThemeBtn": "Tema",
+    "appLanguageBtn": "Lingua dell'App",
+    "sleepModeBtn": "Modalità Sonno",
+    "sleepModeClosed": "Chiuso",
+    "settingsBtn": "Impostazioni",
+    "commentWriteBtn": "Scrivi un Commento",
+    "followWeBtn": "Seguici",
+    "PremiumBtnTitle": "Premium"
+  },
+  "settings": {
+    "update_title": "Aggiorna l'App",
+    "update_subtitle": "Controlla gli Aggiornamenti",
+    "premium_btn": "Passa a Premium",
+    "premium_active_btn": "Premium Attivo",
+    "title": "Impostazioni",
+    "mode_title": "Tema",
+    "country_title": "Regione",
+    "language_title": "Opzioni di Lingua",
+    "privacy_title": "Informativa sulla Privacy",
+    "terms_title": "Condizioni d'Uso",
+    "rating_title": "Valutaci",
+    "comeback_message_Title": "Feedback"
+  },
+  "LoadingModal": {
+    "loader": "Verifica in corso...",
+    "noUpdate": "Sei Aggiornato"
+  },
+  "mode": {
+    "title": "Seleziona il Tema",
+    "systemTitle": "Usa il Tema del Dispositivo",
+    "lightTitle": "Tema Chiaro",
+    "darkTitle": "Tema Scuro"
+  },
+  "language": {
+    "title": "Opzioni di Lingua"
+  },
+  "country": {
+    "title": "Regione Predefinita"
+  },
+  "ratingModal": {
+    "emptyRatingMessage": "Ci impegniamo a fornire la migliore app possibile. Saremmo grati se ci lasciassi una valutazione.",
+    "badRating": {
+      "title": "No, Non Può Essere",
+      "message": "Per favore, lasciaci un commento."
     },
-    "search": {
-      "inputPlaceholder": "Cosa vuoi ascoltare?",
-      "notFoundTitle": "Non Trovato",
-      "notFoundDescription": "Prova a cercare di nuovo utilizzando una diversa ortografia o parola chiave.",
-      "RecentSearchesLabel": "Ricerche Recenti",
-      "emptyContentTitle": "Ascolta la tua radio preferita",
-      "emptyContentDescription": "Cerca stazioni radio e altro ancora."
+    "goodRating": {
+      "title": "Anche Noi Ti Apprezziamo",
+      "message": "Grazie per il tuo feedback."
     },
-    "favorite": {
-      "notFoundTitle": "Non hai ancora preferiti.",
-      "notFoundDescription": "Puoi aggiungere le tue stazioni radio preferite utilizzando le icone a forma di cuore nell'elenco e accedervi facilmente."
+    "bottomSubtitle": "Il Meglio che Abbiamo Trovato :)",
+    "ratingButton": "Valuta",
+    "ratingPlayStoreButton": "Valuta su Google Play"
+  },
+  "senReportModal": {
+    "title": "Raccontaci il Problema che Hai Riscontrato",
+    "placeholder": "Scrivi Qualcosa",
+    "sendButton": "Invia",
+    "cancelButton": "Dopo",
+    "mailTitle": "Il Mio Suggerimento sull'App Meteo"
+  },
+  "message": {
+    "title": "Feedback",
+    "placeholder": "Scrivi Qualcosa",
+    "sendButton": "Invia",
+    "mailTitle": "Il Mio Suggerimento sull'App Meteo"
+  },
+  "pay": {
+    "loginError": "Non possiamo procedere con la tua transazione. Devi accedere al tuo account Google...",
+    "propertyTitle1": "Prova Gratuita di 7 Giorni",
+    "propertyTitle2": "Timer di Sonno",
+    "PropertyDescription2": "Dormi con le tue stazioni radio preferite.",
+    "propertyTitle3": "Nessuna Pubblicità Visiva",
+    "PropertyDescription3": "Tutti i banner e gli annunci a schermo intero non verranno visualizzati.",
+    "propertyTitle4": "Ascolto in Background",
+    "PropertyDescription4": "Ti consente di ascoltare anche quando il tuo telefono è spento.",
+    "propertyTitle5": "Supporto Clienti Prioritario",
+    "PropertyDescription5": "Supporto live 24/7",
+    "seperatorText": "Scegli il Piano",
+    "payItemDiscount": "La Migliore Opzione con il 60% di Sconto",
+    "annualType": "annuale",
+    "mouthlyType": "mensile",
+    "moutlyPrice": "Mensile",
+    "yearlyPrice": "Annuale",
+    "paymentBtn": "Prova Gratuita",
+    "planStepheaderTitle": "Come Funziona la Prova Gratuita",
+    "planStepTitle1": "Oggi",
+    "planStepDescription1": "Il tuo periodo di prova inizia, goditi le funzionalità di RadioFm Pro.",
+    "planStepDescription2": "Il tuo periodo di prova termina. Se annulli prima dell'ultimo giorno, non ti verrà addebitato alcun costo.",
+    "planStepDescription3": "Il tuo account verrà addebitato. Il tuo abbonamento verrà rinnovato automaticamente per lo stesso periodo se non lo annulli.",
+    "BottomDescription": "Il tuo abbonamento annuale o mensile verrà rinnovato automaticamente per lo stesso periodo, a meno che non lo annulli almeno 24 ore prima della fine del periodo in corso. Se annullato, il tuo abbonamento terminerà alla fine del periodo in corso. Puoi annullare il tuo abbonamento in qualsiasi momento nella sezione Abbonamenti su Google Play.",
+    "BottomTermsTitle": "Visualizza Termini e Condizioni",
+    "buyScreen": {
+      "TitlefirstText": "Sblocca",
+      "TitlesecondText": "Mondo della Radio",
+      "description": "Gratis per 7 giorni, poi {{priceString}} all'anno.",
+      "subdescription": "Puoi sempre annullarlo.",
+      "button": "Continua"
+    }
+  },
+  "sleepModal": {
+    "title": "Timer di Sonno",
+    "closed": "Chiuso",
+    "firstBtn": "Aggiungi 1 Minuto",
+    "SecondBtn": "Aggiungi 5 Minuti",
+    "Thirdbtn": "Aggiungi 30 Minuti",
+    "fourthBtn": "Disattiva la Modalità Sonno"
+  },
+  "share": {
+    "title": "Condividi l'App",
+    "message": "Goditi stazioni radio e podcast gratuiti da tutto il mondo con Mondo della Radio! Ascolta la tua musica preferita, scopri podcast interessanti e molto altro."
+  },
+  "PremiumIconTitle": "Premium",
+  "notifications": {
+    "radio": {
+      "title": "Continua ad Ascoltare {{chanellName}} Radio!",
+      "description": "Continua a ascoltare da dove hai interrotto. Rallegra la tua giornata con la radio {{chanellName}}."
     },
-    "drawer": {
-      "allChanellBtn": "Tutte le Stazioni Radio",
-      "FavoriteChanellBtn": "Preferiti",
-      "CategoryChanellBtn": "Categorie",
-      "ThemeBtn": "Tema",
-      "appLanguageBtn": "Lingua dell'App",
-      "sleepModeBtn": "Modalità Sonno",
-      "sleepModeClosed": "Chiuso",
-      "settingsBtn": "Impostazioni",
-      "commentWriteBtn": "Scrivi un Commento",
-      "followWeBtn": "Seguici",
-      "PremiumBtnTitle": "Premium"
+    "empty": {
+      "title": "Hai Perso il Divertimento della Radio?",
+      "description": "Ci sono ottima musica e programmi interessanti che ti aspettano! Metti le cuffie e ascolta le tue canzoni preferite!"
     },
-    "settings": {
-      "update_title": "Aggiorna l'App",
-      "update_subtitle": "Controlla gli Aggiornamenti",
-      "premium_btn": "Passa a Premium",
-      "premium_active_btn": "Premium Attivo",
-      "title": "Impostazioni",
-      "mode_title": "Tema",
-      "country_title": "Regione",
-      "language_title": "Opzioni di Lingua",
-      "privacy_title": "Informativa sulla Privacy",
-      "terms_title": "Condizioni d'Uso",
-      "rating_title": "Valutaci",
-      "comeback_message_Title": "Feedback"
-    },
-    "LoadingModal": {
-      "loader": "Verifica in corso...",
-      "noUpdate": "Sei Aggiornato"
-    },
-    "mode": {
-      "title": "Seleziona il Tema",
-      "systemTitle": "Usa il Tema del Dispositivo",
-      "lightTitle": "Tema Chiaro",
-      "darkTitle": "Tema Scuro"
-    },
-    "language": {
-      "title": "Opzioni di Lingua"
-    },
-    "country": {
-      "title": "Regione Predefinita"
-    },
-    "ratingModal": {
-      "emptyRatingMessage": "Ci impegniamo a fornire la migliore app possibile. Saremmo grati se ci lasciassi una valutazione.",
-      "badRating": {
-        "title": "No, Non Può Essere",
-        "message": "Per favore, lasciaci un commento."
-      },
-      "goodRating": {
-        "title": "Anche Noi Ti Apprezziamo",
-        "message": "Grazie per il tuo feedback."
-      },
-      "bottomSubtitle": "Il Meglio che Abbiamo Trovato :)",
-      "ratingButton": "Valuta",
-      "ratingPlayStoreButton": "Valuta su Google Play"
-    },
-    "senReportModal": {
-      "title": "Raccontaci il Problema che Hai Riscontrato",
-      "placeholder": "Scrivi Qualcosa",
-      "sendButton": "Invia",
-      "cancelButton": "Dopo",
-      "mailTitle": "Il Mio Suggerimento sull'App Meteo"
-    },
-    "message": {
-      "title": "Feedback",
-      "placeholder": "Scrivi Qualcosa",
-      "sendButton": "Invia",
-      "mailTitle": "Il Mio Suggerimento sull'App Meteo"
-    },
-    "pay": {
-      "loginError": "Non possiamo procedere con la tua transazione. Devi accedere al tuo account Google...",
-      "propertyTitle1": "Prova Gratuita di 7 Giorni",
-      "propertyTitle2": "Timer di Sonno",
-      "PropertyDescription2": "Dormi con le tue stazioni radio preferite.",
-      "propertyTitle3": "Nessuna Pubblicità Visiva",
-      "PropertyDescription3": "Tutti i banner e gli annunci a schermo intero non verranno visualizzati.",
-      "propertyTitle4": "Ascolto in Background",
-      "PropertyDescription4": "Ti consente di ascoltare anche quando il tuo telefono è spento.",
-      "propertyTitle5": "Supporto Clienti Prioritario",
-      "PropertyDescription5": "Supporto live 24/7",
-      "seperatorText": "Scegli il Piano",
-      "payItemDiscount": "La Migliore Opzione con il 60% di Sconto",
-      "annualType": "annuale",
-      "mouthlyType": "mensile",
-      "moutlyPrice": "Mensile",
-      "yearlyPrice": "Annuale",
-      "paymentBtn": "Prova Gratuita",
-      "planStepheaderTitle": "Come Funziona la Prova Gratuita",
-      "planStepTitle1": "Oggi",
-      "planStepDescription1": "Il tuo periodo di prova inizia, goditi le funzionalità di RadioFm Pro.",
-      "planStepDescription2": "Il tuo periodo di prova termina. Se annulli prima dell'ultimo giorno, non ti verrà addebitato alcun costo.",
-      "planStepDescription3": "Il tuo account verrà addebitato. Il tuo abbonamento verrà rinnovato automaticamente per lo stesso periodo se non lo annulli.",
-      "BottomDescription": "Il tuo abbonamento annuale o mensile verrà rinnovato automaticamente per lo stesso periodo, a meno che non lo annulli almeno 24 ore prima della fine del periodo in corso. Se annullato, il tuo abbonamento terminerà alla fine del periodo in corso. Puoi annullare il tuo abbonamento in qualsiasi momento nella sezione Abbonamenti su Google Play.",
-      "BottomTermsTitle": "Visualizza Termini e Condizioni",
-      "buyScreen": {
-        "TitlefirstText": "Sblocca",
-        "TitlesecondText": "Mondo della Radio",
-        "description": "Gratis per 7 giorni, poi {{priceString}} all'anno.",
-        "subdescription": "Puoi sempre annullarlo.",
-        "button": "Continua"
-      }
-    },
-    "sleepModal": {
-      "title": "Timer di Sonno",
-      "closed": "Chiuso",
-      "firstBtn": "Aggiungi 1 Minuto",
-      "SecondBtn": "Aggiungi 5 Minuti",
-      "Thirdbtn": "Aggiungi 30 Minuti",
-      "fourthBtn": "Disattiva la Modalità Sonno"
-    },
-    "share": {
-      "title": "Condividi l'App",
-      "message": "Goditi stazioni radio e podcast gratuiti da tutto il mondo con Mondo della Radio! Ascolta la tua musica preferita, scopri podcast interessanti e molto altro."
-    },
-    "PremiumIconTitle": "Premium",
-    "notifications": {
-      "radio": {
-        "title": "Continua ad Ascoltare {{chanellName}} Radio!",
-        "description": "Continua a ascoltare da dove hai interrotto. Rallegra la tua giornata con la radio {{chanellName}}."
-      },
-      "empty": {
-        "title": "Hai Perso il Divertimento della Radio?",
-        "description": "Ci sono ottima musica e programmi interessanti che ti aspettano! Metti le cuffie e ascolta le tue canzoni preferite!"
-      },
-      "discover": {
-        "title": "Pronto a Scoprire?",
-        "description": "Ci sono ottima musica e programmi che ti aspettano con nuove stazioni radio!"
-      }
+    "discover": {
+      "title": "Pronto a Scoprire?",
+      "description": "Ci sono ottima musica e programmi che ti aspettano con nuove stazioni radio!"
     }
   }
-  
+}

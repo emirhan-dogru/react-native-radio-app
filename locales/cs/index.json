@@ -1,151 +1,153 @@
 {
-    "language_name": "Čeština",
-    "app_title": "Svět rádií",
-    "connectionModal": {
-      "title": "Prosím, připojte se k internetu",
-      "description": "Nelze se připojit k serveru, server je offline nebo nejste připojeni k internetu."
+  "language_name": "Čeština",
+  "app_title": "Svět rádií",
+  "connectionModal": {
+    "title": "Prosím, připojte se k internetu",
+    "description": "Nelze se připojit k serveru, server je offline nebo nejste připojeni k internetu."
+  },
+  "ads": {
+    "title": "Reklamy"
+  },
+  "search": {
+    "inputPlaceholder": "Co chcete poslouchat?",
+    "notFoundTitle": "Nenalezeno",
+    "notFoundDescription": "Zkuste znovu hledat s jiným pravopisem nebo klíčovým slovem.",
+    "RecentSearchesLabel": "Nedávné vyhledávání",
+    "emptyContentTitle": "Poslouchejte své oblíbené rádio",
+    "emptyContentDescription": "Hledejte názvy rádií a další."
+  },
+  "favorite": {
+    "notFoundTitle": "Ještě nemáte žádné oblíbené.",
+    "notFoundDescription": "Pomocí srdcových ikon v seznamu můžete přidat svá oblíbená rádia do oblíbených a snadno k nim přistupovat."
+  },
+  "drawer": {
+    "allChanellBtn": "Všechna rádia",
+    "FavoriteChanellBtn": "Oblíbené",
+    "CategoryChanellBtn": "Kategorie",
+    "ThemeBtn": "Téma",
+    "appLanguageBtn": "Jazyk aplikace",
+    "sleepModeBtn": "Režim spánku",
+    "sleepModeClosed": "Zavřeno",
+    "settingsBtn": "Nastavení",
+    "commentWriteBtn": "Napsat komentář",
+    "followWeBtn": "Sledujte nás",
+    "PremiumBtnTitle": "Prémiové"
+  },
+  "settings": {
+    "update_title": "Aktualizovat aplikaci",
+    "update_subtitle": "Zkontrolovat aktualizace",
+    "premium_btn": "Přejít na prémiovou",
+    "premium_active_btn": "Prémiová aktivní",
+    "title": "Nastavení",
+    "mode_title": "Téma",
+    "country_title": "Region",
+    "language_title": "Jazykové možnosti",
+    "privacy_title": "Zásady ochrany osobních údajů",
+    "terms_title": "Podmínky užívání",
+    "rating_title": "Ohodnoťte nás",
+    "comeback_message_Title": "Zpětná vazba"
+  },
+  "LoadingModal": {
+    "loader": "Probíhá ověření...",
+    "noUpdate": "Jste aktuální"
+  },
+  "mode": {
+    "title": "Vyberte téma",
+    "systemTitle": "Použít téma zařízení",
+    "lightTitle": "Světlé téma",
+    "darkTitle": "Tmavé téma"
+  },
+  "language": {
+    "title": "Jazykové možnosti"
+  },
+  "country": {
+    "title": "Výchozí region"
+  },
+  "ratingModal": {
+    "emptyRatingMessage": "Snažíme se poskytnout co nejlepší aplikaci. Budeme rádi, když nás ohodnotíte.",
+    "badRating": {
+      "title": "Ne, to nejde",
+      "message": "Prosím, nechte nám nějakou zpětnou vazbu."
     },
-    "search": {
-      "inputPlaceholder": "Co chcete poslouchat?",
-      "notFoundTitle": "Nenalezeno",
-      "notFoundDescription": "Zkuste znovu hledat s jiným pravopisem nebo klíčovým slovem.",
-      "RecentSearchesLabel": "Nedávné vyhledávání",
-      "emptyContentTitle": "Poslouchejte své oblíbené rádio",
-      "emptyContentDescription": "Hledejte názvy rádií a další."
+    "goodRating": {
+      "title": "My také rádi vás",
+      "message": "Děkujeme vám za vaši zpětnou vazbu."
     },
-    "favorite": {
-      "notFoundTitle": "Ještě nemáte žádné oblíbené.",
-      "notFoundDescription": "Pomocí srdcových ikon v seznamu můžete přidat svá oblíbená rádia do oblíbených a snadno k nim přistupovat."
+    "bottomSubtitle": "To nejlepší, co jsme mohli najít :)",
+    "ratingButton": "Ohodnotit",
+    "ratingPlayStoreButton": "Ohodnotit v Google Play"
+  },
+  "senReportModal": {
+    "title": "Řekněte nám o problému, se kterým jste se setkali",
+    "placeholder": "Napište něco",
+    "sendButton": "Odeslat",
+    "cancelButton": "Později",
+    "mailTitle": "Můj návrh ohledně aplikace počasí"
+  },
+  "message": {
+    "title": "Zpětná vazba",
+    "placeholder": "Napište něco",
+    "sendButton": "Odeslat",
+    "mailTitle": "Můj návrh ohledně aplikace počasí"
+  },
+  "pay": {
+    "loginError": "Nemůžeme pokračovat ve vaší transakci. Musíte se přihlásit do svého účtu Google...",
+    "propertyTitle1": "7denní bezplatný zkušební",
+    "propertyTitle2": "Časovač spánku",
+    "PropertyDescription2": "Uspěte se svými oblíbenými rádii.",
+    "propertyTitle3": "Bez vizuální reklamy",
+    "PropertyDescription3": "Všechny bannerové a celoobrazovkové reklamy nebudou zobrazeny.",
+    "propertyTitle4": "Poslech na pozadí",
+    "PropertyDescription4": "Umožní vám poslouchat i při vypnutém telefonu.",
+    "propertyTitle5": "Přednostní zákaznická podpora",
+    "PropertyDescription5": "24/7 živá podpora",
+    "seperatorText": "Vybrat plán",
+    "payItemDiscount": "Nejlepší volba s 60% slevou",
+    "annualType": "roční",
+    "mouthlyType": "měsíční",
+    "moutlyPrice": "Měsíčně",
+    "yearlyPrice": "Ročně",
+    "paymentBtn": "Bezplatná zkušební verze",
+    "planStepheaderTitle": "Jak funguje bezplatná zkušební verze",
+    "planStepTitle1": "Dnes",
+    "planStepDescription1": "Začíná vaše zkušební doba, užívejte si funkce RadioFm Pro.",
+    "planStepDescription2": "Končí vaše zkušební doba. Pokud před posledním dnem zrušíte, nebude vám účtováno.",
+    "planStepDescription3": "Váš účet bude účtován. Vaše předplatné se automaticky obnoví na stejnou dobu, pokud jej nezrušíte.",
+    "BottomDescription": "Váš roční nebo měsíční předplatný se automaticky obnoví na stejnou dobu, pokud zbývající čas před skončením zrušíte nejméně 24 hodin před koncem. Když je zrušen, předplatné skončí na konci zbývající doby. Kdykoli si můžete předplatné zrušit v části Předplatné v Google Play.",
+    "BottomTermsTitle": "Zobrazit Podmínky",
+    "buyScreen": {
+      "TitlefirstText": "Odemkněte",
+      "TitlesecondText": "Svět rádií",
+      "description": "7 dní zdarma, poté ročně {{priceString}}.",
+      "subdescription": "Můžete kdykoli zrušit.",
+      "button": "Pokračovat"
+    }
+  },
+  "sleepModal": {
+    "title": "Časovač spánku",
+    "closed": "Zavřeno",
+    "firstBtn": "Přidat 1 minutu",
+    "SecondBtn": "Přidat 5 minut",
+    "Thirdbtn": "Přidat 30 minut",
+    "fourthBtn": "Deaktivovat režim spánku"
+  },
+  "share": {
+    "title": "Sdílet aplikaci",
+    "message": "Užijte si zdarma rádia a podcasty z celého světa s Radio Dünyası! Poslouchejte svou oblíbenou hudbu, objevujte zajímavé podcasty a mnohem víc."
+  },
+  "PremiumIconTitle": "Prémiové",
+  "notifications": {
+    "radio": {
+      "title": "Pokračujte v poslechu rádia {{chanellName}}!",
+      "description": "Pokračujte ve svém poslechu tam, kde jste skončili. Obohaťte svůj den s rádiem {{chanellName}}."
     },
-    "drawer": {
-      "allChanellBtn": "Všechna rádia",
-      "FavoriteChanellBtn": "Oblíbené",
-      "CategoryChanellBtn": "Kategorie",
-      "ThemeBtn": "Téma",
-      "appLanguageBtn": "Jazyk aplikace",
-      "sleepModeBtn": "Režim spánku",
-      "sleepModeClosed": "Zavřeno",
-      "settingsBtn": "Nastavení",
-      "commentWriteBtn": "Napsat komentář",
-      "followWeBtn": "Sledujte nás",
-      "PremiumBtnTitle": "Prémiové"
+    "empty": {
+      "title": "Zmeškali jste zábavu rádia?",
+      "description": "Skvělá hudba a zajímavé programy na vás čekají. Připojte sluchátka a poslouchejte své oblíbené písničky!"
     },
-    "settings": {
-      "update_title": "Aktualizovat aplikaci",
-      "update_subtitle": "Zkontrolovat aktualizace",
-      "premium_btn": "Přejít na prémiovou",
-      "premium_active_btn": "Prémiová aktivní",
-      "title": "Nastavení",
-      "mode_title": "Téma",
-      "country_title": "Region",
-      "language_title": "Jazykové možnosti",
-      "privacy_title": "Zásady ochrany osobních údajů",
-      "terms_title": "Podmínky užívání",
-      "rating_title": "Ohodnoťte nás",
-      "comeback_message_Title": "Zpětná vazba"
-    },
-    "LoadingModal": {
-      "loader": "Probíhá ověření...",
-      "noUpdate": "Jste aktuální"
-    },
-    "mode": {
-      "title": "Vyberte téma",
-      "systemTitle": "Použít téma zařízení",
-      "lightTitle": "Světlé téma",
-      "darkTitle": "Tmavé téma"
-    },
-    "language": {
-      "title": "Jazykové možnosti"
-    },
-    "country": {
-      "title": "Výchozí region"
-    },
-    "ratingModal": {
-      "emptyRatingMessage": "Snažíme se poskytnout co nejlepší aplikaci. Budeme rádi, když nás ohodnotíte.",
-      "badRating": {
-        "title": "Ne, to nejde",
-        "message": "Prosím, nechte nám nějakou zpětnou vazbu."
-      },
-      "goodRating": {
-        "title": "My také rádi vás",
-        "message": "Děkujeme vám za vaši zpětnou vazbu."
-      },
-      "bottomSubtitle": "To nejlepší, co jsme mohli najít :)",
-      "ratingButton": "Ohodnotit",
-      "ratingPlayStoreButton": "Ohodnotit v Google Play"
-    },
-    "senReportModal": {
-      "title": "Řekněte nám o problému, se kterým jste se setkali",
-      "placeholder": "Napište něco",
-      "sendButton": "Odeslat",
-      "cancelButton": "Později",
-      "mailTitle": "Můj návrh ohledně aplikace počasí"
-    },
-    "message": {
-      "title": "Zpětná vazba",
-      "placeholder": "Napište něco",
-      "sendButton": "Odeslat",
-      "mailTitle": "Můj návrh ohledně aplikace počasí"
-    },
-    "pay": {
-      "loginError": "Nemůžeme pokračovat ve vaší transakci. Musíte se přihlásit do svého účtu Google...",
-      "propertyTitle1": "7denní bezplatný zkušební",
-      "propertyTitle2": "Časovač spánku",
-      "PropertyDescription2": "Uspěte se svými oblíbenými rádii.",
-      "propertyTitle3": "Bez vizuální reklamy",
-      "PropertyDescription3": "Všechny bannerové a celoobrazovkové reklamy nebudou zobrazeny.",
-      "propertyTitle4": "Poslech na pozadí",
-      "PropertyDescription4": "Umožní vám poslouchat i při vypnutém telefonu.",
-      "propertyTitle5": "Přednostní zákaznická podpora",
-      "PropertyDescription5": "24/7 živá podpora",
-      "seperatorText": "Vybrat plán",
-      "payItemDiscount": "Nejlepší volba s 60% slevou",
-      "annualType": "roční",
-      "mouthlyType": "měsíční",
-      "moutlyPrice": "Měsíčně",
-      "yearlyPrice": "Ročně",
-      "paymentBtn": "Bezplatná zkušební verze",
-      "planStepheaderTitle": "Jak funguje bezplatná zkušební verze",
-      "planStepTitle1": "Dnes",
-      "planStepDescription1": "Začíná vaše zkušební doba, užívejte si funkce RadioFm Pro.",
-      "planStepDescription2": "Končí vaše zkušební doba. Pokud před posledním dnem zrušíte, nebude vám účtováno.",
-      "planStepDescription3": "Váš účet bude účtován. Vaše předplatné se automaticky obnoví na stejnou dobu, pokud jej nezrušíte.",
-      "BottomDescription": "Váš roční nebo měsíční předplatný se automaticky obnoví na stejnou dobu, pokud zbývající čas před skončením zrušíte nejméně 24 hodin před koncem. Když je zrušen, předplatné skončí na konci zbývající doby. Kdykoli si můžete předplatné zrušit v části Předplatné v Google Play.",
-      "BottomTermsTitle": "Zobrazit Podmínky",
-      "buyScreen": {
-        "TitlefirstText": "Odemkněte",
-        "TitlesecondText": "Svět rádií",
-        "description": "7 dní zdarma, poté ročně {{priceString}}.",
-        "subdescription": "Můžete kdykoli zrušit.",
-        "button": "Pokračovat"
-      }
-    },
-    "sleepModal": {
-      "title": "Časovač spánku",
-      "closed": "Zavřeno",
-      "firstBtn": "Přidat 1 minutu",
-      "SecondBtn": "Přidat 5 minut",
-      "Thirdbtn": "Přidat 30 minut",
-      "fourthBtn": "Deaktivovat režim spánku"
-    },
-    "share": {
-      "title": "Sdílet aplikaci",
-      "message": "Užijte si zdarma rádia a podcasty z celého světa s Radio Dünyası! Poslouchejte svou oblíbenou hudbu, objevujte zajímavé podcasty a mnohem víc."
-    },
-    "PremiumIconTitle": "Prémiové",
-    "notifications": {
-      "radio": {
-        "title": "Pokračujte v poslechu rádia {{chanellName}}!",
-        "description": "Pokračujte ve svém poslechu tam, kde jste skončili. Obohaťte svůj den s rádiem {{chanellName}}."
-      },
-      "empty": {
-        "title": "Zmeškali jste zábavu rádia?",
-        "description": "Skvělá hudba a zajímavé programy na vás čekají. Připojte sluchátka a poslouchejte své oblíbené písničky!"
-      },
-      "discover": {
-        "title": "Jste připraveni objevovat?",
-        "description": "S novými rádii vás čeká skvělá hudba a programy!"
-      }
+    "discover": {
+      "title": "Jste připraveni objevovat?",
+      "description": "S novými rádii vás čeká skvělá hudba a programy!"
     }
   }
-  
+}

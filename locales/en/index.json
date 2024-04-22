@@ -5,6 +5,9 @@
     "title": "Please Connect to the Internet",
     "description": "Cannot connect to the server, server is offline or you are not connected to the internet."
   },
+  "ads": {
+    "title": "Advertisement"
+  },
   "search": {
     "inputPlaceholder": "What do you want to listen to?",
     "notFoundTitle": "Not Found",

@@ -1,9 +1,12 @@
 {
-  "language_name" : "Türkçe",
-  "app_title" : "Radyo Dünyası",
+  "language_name": "Türkçe",
+  "app_title": "Radyo Dünyası",
   "connectionModal": {
     "title": "Lütfen İnternete Bağlanınız",
     "description": "Sunucuya bağlanılamıyor , sunucu çevrimdışı veya internete bağlı değilsiniz."
+  },
+  "ads": {
+    "title": "Reklam"
   },
   "search": {
     "inputPlaceholder": "Ne dinlemek istiyorsun?",
@@ -28,7 +31,7 @@
     "settingsBtn": "Seçenekler",
     "commentWriteBtn": "Yorum  Yaz",
     "followWeBtn": "Bizi Takip Et",
-    "PremiumBtnTitle" : "Premium"
+    "PremiumBtnTitle": "Premium"
   },
   "settings": {
     "update_title": "Uygulamayı Güncelle",
@@ -36,8 +39,8 @@
     "premium_btn": "Premium'a Geçin",
     "premium_active_btn": "Premium Aktif",
     "title": "Ayarlar",
-    "mode_title" : "Görünüm",
-    "country_title" : "Bölge",
+    "mode_title": "Görünüm",
+    "country_title": "Bölge",
     "language_title": "Dil Seçenekleri",
     "privacy_title": "Gizlilik Politikası",
     "terms_title": "Kullanım Şartları",
@@ -48,17 +51,17 @@
     "loader": "Doğrulanıyor...",
     "noUpdate": "Güncelsiniz"
   },
-  "mode" : {
-    "title" : "Tema Seç",
-    "systemTitle" : "Cihaz temasını kullan",
-    "lightTitle" : "Açık tema",
-    "darkTitle" : "Koyu tema"
+  "mode": {
+    "title": "Tema Seç",
+    "systemTitle": "Cihaz temasını kullan",
+    "lightTitle": "Açık tema",
+    "darkTitle": "Koyu tema"
   },
   "language": {
     "title": "Dil Seçenekleri"
   },
-  "country" : {
-    "title" : "Varsayılan Bölge"
+  "country": {
+    "title": "Varsayılan Bölge"
   },
   "ratingModal": {
     "emptyRatingMessage": "Daha iyi bir uygulama sunmak için canla başla çalışıyoruz. Bizi değerlendirebilirseniz çok memnun oluruz.",
@@ -88,7 +91,7 @@
     "mailTitle": "Hava durumu uygulaması hakkında önerim"
   },
   "pay": {
-    "loginError" : "İşleminize devam edemiyoruz. Google hesabınıza giriş yapmanız gerekiyor...",
+    "loginError": "İşleminize devam edemiyoruz. Google hesabınıza giriş yapmanız gerekiyor...",
     "propertyTitle1": "7 günlük ücretsiz deneme",
     "propertyTitle2": "Uyku Zamanlayıcı",
     "PropertyDescription2": "Favori radyo istasyonlarınla uyuyun.",
@@ -120,31 +123,31 @@
       "button": "Devam"
     }
   },
-  "sleepModal" : {
+  "sleepModal": {
     "title": "Uyku Zamanlayıcısı",
     "closed": "Kapalı",
     "firstBtn": "1 Dakika Ekle",
     "SecondBtn": "5 Dakika Ekle",
     "Thirdbtn": " 30 Dakika Ekle",
-    "fourthBtn" : "Uyku Modunu Pasif Et"
+    "fourthBtn": "Uyku Modunu Pasif Et"
   },
   "share": {
-    "title" : "Uygulamayı Paylaş",
+    "title": "Uygulamayı Paylaş",
     "message": "Radyo Dünyası ile dünya genelinden ücretsiz radyo ve podcast keyfini yaşa! En sevdiğin müzikleri dinle, ilgi çekici podcast'leri keşfet ve daha fazlasını keşfetmek için hemen tıkla."
   },
-  "PremiumIconTitle" : "Pro",
-  "notifications" : {
-    "radio" : {
-      "title" : "{{chanellName}} Radyosunu Dinlemeye Devam Edin!",
-      "description" : "Radyonuzu kaldığınız yerden dinlemeye devam edin. {{chanellName}} radyosuyla gününüzü renklendirin."
+  "PremiumIconTitle": "Pro",
+  "notifications": {
+    "radio": {
+      "title": "{{chanellName}} Radyosunu Dinlemeye Devam Edin!",
+      "description": "Radyonuzu kaldığınız yerden dinlemeye devam edin. {{chanellName}} radyosuyla gününüzü renklendirin."
     },
-    "empty" : {
-      "title" : "Radyo Keyfini Kaçırdınız mı?",
-      "description" : "Harika müzikler ve ilginç programlar sizi bekliyor. Kulaklıklarını tak ve en sevdiğin şarkıları dinle!"
+    "empty": {
+      "title": "Radyo Keyfini Kaçırdınız mı?",
+      "description": "Harika müzikler ve ilginç programlar sizi bekliyor. Kulaklıklarını tak ve en sevdiğin şarkıları dinle!"
     },
-    "discover" : {
-      "title" : "Keşfetmeye hazır mısınız?",
-      "description" : "Yeni radyolarla harika müzikler ve programlar sizleri bekliyor!"
+    "discover": {
+      "title": "Keşfetmeye hazır mısınız?",
+      "description": "Yeni radyolarla harika müzikler ve programlar sizleri bekliyor!"
     }
   }
 }

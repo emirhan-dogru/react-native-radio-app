@@ -23,6 +23,7 @@ import ConnectionModal from '../components/shared/ConnectionModal';
 import { fetchInitialData } from '../helper/helper';
 import { getPaginatedData, loadMoreData } from '../helper/Pagination';
 import { useFocusEffect } from '@react-navigation/core';
+import { FIREBASE_KEY } from '../env';
 
 const ITEMS_PER_PAGE = 30;
 
@@ -164,7 +165,7 @@ const Local = ({ navigation, ThemeStore }) => {
   const chanceCountry = async (id) => {
     setLoading(true)
     Adverts("ca-app-pub-7806664132415144/2672121482");
-    const response = await axios.get(`https://radiofm-test-default-rtdb.firebaseio.com/category/${id}/stations.json`);
+    const response = await axios.get(`${FIREBASE_KEY}/category/${id}/stations.json`);
     const data = Object.values(response.data);
     setCacheChanells(data);
     fetchData(data);

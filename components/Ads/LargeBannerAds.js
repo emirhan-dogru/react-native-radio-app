@@ -1,14 +1,17 @@
 import React, { useMemo, useState } from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native"
+import { StyleSheet, Text, View } from "react-native"
 import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads';
 import { PremiumStore } from "../../store/Premium";
 import { inject, observer } from "mobx-react";
+import { useTranslation } from "react-i18next";
 
 const LargeBannerAds = ({ unitId , ThemeStore }) => {
 
     const [loaded, setLoaded] = useState(false);
 
     const { currentMode } = ThemeStore;
+
+    const { t } = useTranslation();
 
     const styles = StyleSheet.create({
         container: {
@@ -46,7 +49,7 @@ const LargeBannerAds = ({ unitId , ThemeStore }) => {
             {PremiumStore.premium === false ?
                 <View style={styles.container}>
                     <View style={styles.header}>
-                        <Text style={styles.adsTitle}>Reklam</Text>
+                        <Text style={styles.adsTitle}>{ t('ads.title') }</Text>
                     </View>
                     <View style={styles.content}>
                         <BannerAd

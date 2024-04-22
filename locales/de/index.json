@@ -1,151 +1,153 @@
 {
-    "language_name": "Deutsch",
-    "app_title": "Radio Welt",
-    "connectionModal": {
-      "title": "Bitte verbinden Sie sich mit dem Internet",
-      "description": "Es kann keine Verbindung zum Server hergestellt werden, der Server ist offline oder Sie sind nicht mit dem Internet verbunden."
+  "language_name": "Deutsch",
+  "app_title": "Radio Welt",
+  "connectionModal": {
+    "title": "Bitte verbinden Sie sich mit dem Internet",
+    "description": "Es kann keine Verbindung zum Server hergestellt werden, der Server ist offline oder Sie sind nicht mit dem Internet verbunden."
+  },
+  "ads": {
+    "title": "Werbung"
+  },
+  "search": {
+    "inputPlaceholder": "Was möchtest du hören?",
+    "notFoundTitle": "Nicht gefunden",
+    "notFoundDescription": "Versuchen Sie es erneut mit einer anderen Schreibweise oder einem anderen Schlüsselwort.",
+    "RecentSearchesLabel": "Letzte Suchanfragen",
+    "emptyContentTitle": "Hören Sie Ihr Lieblingsradio",
+    "emptyContentDescription": "Suchen Sie nach Radiosendern und mehr."
+  },
+  "favorite": {
+    "notFoundTitle": "Sie haben noch keine Favoriten.",
+    "notFoundDescription": "Sie können Ihre Lieblingsradiosender mit den Herzsymbolen in der Liste hinzufügen und leicht darauf zugreifen."
+  },
+  "drawer": {
+    "allChanellBtn": "Alle Radios",
+    "FavoriteChanellBtn": "Favoriten",
+    "CategoryChanellBtn": "Kategorien",
+    "ThemeBtn": "Thema",
+    "appLanguageBtn": "App-Sprache",
+    "sleepModeBtn": "Schlafmodus",
+    "sleepModeClosed": "Geschlossen",
+    "settingsBtn": "Einstellungen",
+    "commentWriteBtn": "Kommentar schreiben",
+    "followWeBtn": "Folge uns",
+    "PremiumBtnTitle": "Premium"
+  },
+  "settings": {
+    "update_title": "App aktualisieren",
+    "update_subtitle": "Aktualisierungen überprüfen",
+    "premium_btn": "Premium aktivieren",
+    "premium_active_btn": "Premium aktiv",
+    "title": "Einstellungen",
+    "mode_title": "Thema",
+    "country_title": "Region",
+    "language_title": "Sprachoptionen",
+    "privacy_title": "Datenschutzrichtlinie",
+    "terms_title": "Nutzungsbedingungen",
+    "rating_title": "Bewerten Sie uns",
+    "comeback_message_Title": "Feedback"
+  },
+  "LoadingModal": {
+    "loader": "Überprüfung läuft...",
+    "noUpdate": "Sie sind aktuell"
+  },
+  "mode": {
+    "title": "Thema auswählen",
+    "systemTitle": "Geräte-Thema verwenden",
+    "lightTitle": "Helles Thema",
+    "darkTitle": "Dunkles Thema"
+  },
+  "language": {
+    "title": "Sprachoptionen"
+  },
+  "country": {
+    "title": "Standardregion"
+  },
+  "ratingModal": {
+    "emptyRatingMessage": "Wir bemühen uns, die beste App zu bieten. Wir würden uns freuen, wenn Sie uns bewerten würden.",
+    "badRating": {
+      "title": "Nein, das geht nicht",
+      "message": "Bitte hinterlassen Sie uns ein Feedback."
     },
-    "search": {
-      "inputPlaceholder": "Was möchtest du hören?",
-      "notFoundTitle": "Nicht gefunden",
-      "notFoundDescription": "Versuchen Sie es erneut mit einer anderen Schreibweise oder einem anderen Schlüsselwort.",
-      "RecentSearchesLabel": "Letzte Suchanfragen",
-      "emptyContentTitle": "Hören Sie Ihr Lieblingsradio",
-      "emptyContentDescription": "Suchen Sie nach Radiosendern und mehr."
+    "goodRating": {
+      "title": "Wir mögen dich auch",
+      "message": "Vielen Dank für Ihr Feedback."
     },
-    "favorite": {
-      "notFoundTitle": "Sie haben noch keine Favoriten.",
-      "notFoundDescription": "Sie können Ihre Lieblingsradiosender mit den Herzsymbolen in der Liste hinzufügen und leicht darauf zugreifen."
+    "bottomSubtitle": "Das Beste, was wir finden konnten :)",
+    "ratingButton": "Bewerten",
+    "ratingPlayStoreButton": "Bewerten Sie im Google Play Store"
+  },
+  "senReportModal": {
+    "title": "Berichten Sie uns von einem Problem, auf das Sie gestoßen sind",
+    "placeholder": "Etwas schreiben",
+    "sendButton": "Senden",
+    "cancelButton": "Später",
+    "mailTitle": "Mein Vorschlag zur Wetter-App"
+  },
+  "message": {
+    "title": "Feedback",
+    "placeholder": "Etwas schreiben",
+    "sendButton": "Senden",
+    "mailTitle": "Mein Vorschlag zur Wetter-App"
+  },
+  "pay": {
+    "loginError": "Wir können mit Ihrer Transaktion nicht fortfahren. Sie müssen sich in Ihrem Google-Konto anmelden...",
+    "propertyTitle1": "7-tägige kostenlose Testversion",
+    "propertyTitle2": "Schlaf-Timer",
+    "PropertyDescription2": "Schlafen Sie mit Ihren Lieblingsradiosendern ein.",
+    "propertyTitle3": "Keine visuellen Anzeigen",
+    "PropertyDescription3": "Alle Banner- und Vollbildanzeigen werden nicht angezeigt.",
+    "propertyTitle4": "Hintergrundwiedergabe",
+    "PropertyDescription4": "Ermöglicht das Hören, auch wenn Ihr Telefon ausgeschaltet ist.",
+    "propertyTitle5": "Priorisierter Kundensupport",
+    "PropertyDescription5": "24/7 Live-Support",
+    "seperatorText": "Plan auswählen",
+    "payItemDiscount": "Beste Wahl mit 60% Rabatt",
+    "annualType": "jährlich",
+    "mouthlyType": "monatlich",
+    "moutlyPrice": "Monatlich",
+    "yearlyPrice": "Jährlich",
+    "paymentBtn": "Kostenlose Testversion",
+    "planStepheaderTitle": "Wie funktioniert die kostenlose Testversion",
+    "planStepTitle1": "Heute",
+    "planStepDescription1": "Ihre Testzeit beginnt, genießen Sie die Funktionen von RadioFm Pro.",
+    "planStepDescription2": "Ihre Testzeit endet. Wenn Sie vor dem letzten Tag kündigen, wird Ihnen nichts berechnet.",
+    "planStepDescription3": "Ihr Konto wird belastet. Ihr Abonnement wird automatisch für den gleichen Zeitraum verlängert, wenn Sie es nicht kündigen.",
+    "BottomDescription": "Ihr jährliches oder monatliches Abonnement wird automatisch für den gleichen Zeitraum verlängert, sofern Sie es nicht mindestens 24 Stunden vor Ablauf der aktuellen Laufzeit kündigen. Bei Kündigung endet das Abonnement am Ende der aktuellen Laufzeit. Sie können Ihr Abonnement jederzeit im Abschnitt Abonnements im Google Play Store kündigen.",
+    "BottomTermsTitle": "Allgemeine Geschäftsbedingungen anzeigen",
+    "buyScreen": {
+      "TitlefirstText": "Freischalten",
+      "TitlesecondText": "Radio Welt",
+      "description": "7 Tage kostenlos, danach jährlich {{priceString}}.",
+      "subdescription": "Sie können jederzeit kündigen.",
+      "button": "Fortsetzen"
+    }
+  },
+  "sleepModal": {
+    "title": "Schlaf-Timer",
+    "closed": "Geschlossen",
+    "firstBtn": "1 Minute hinzufügen",
+    "SecondBtn": "5 Minuten hinzufügen",
+    "Thirdbtn": "30 Minuten hinzufügen",
+    "fourthBtn": "Schlafmodus deaktivieren"
+  },
+  "share": {
+    "title": "App teilen",
+    "message": "Genießen Sie kostenlose Radios und Podcasts aus der ganzen Welt mit Radio Welt! Hören Sie Ihre Lieblingsmusik, entdecken Sie interessante Podcasts und vieles mehr."
+  },
+  "PremiumIconTitle": "Premium",
+  "notifications": {
+    "radio": {
+      "title": "Hören Sie weiterhin Radio {{chanellName}}!",
+      "description": "Hören Sie an der Stelle weiter, an der Sie aufgehört haben. Bereichern Sie Ihren Tag mit Radio {{chanellName}}."
     },
-    "drawer": {
-      "allChanellBtn": "Alle Radios",
-      "FavoriteChanellBtn": "Favoriten",
-      "CategoryChanellBtn": "Kategorien",
-      "ThemeBtn": "Thema",
-      "appLanguageBtn": "App-Sprache",
-      "sleepModeBtn": "Schlafmodus",
-      "sleepModeClosed": "Geschlossen",
-      "settingsBtn": "Einstellungen",
-      "commentWriteBtn": "Kommentar schreiben",
-      "followWeBtn": "Folge uns",
-      "PremiumBtnTitle": "Premium"
+    "empty": {
+      "title": "Haben Sie das Radiovergnügen verpasst?",
+      "description": "Tolle Musik und interessante Programme warten auf Sie. Stecken Sie Ihre Kopfhörer ein und hören Sie Ihre Lieblingssongs!"
     },
-    "settings": {
-      "update_title": "App aktualisieren",
-      "update_subtitle": "Aktualisierungen überprüfen",
-      "premium_btn": "Premium aktivieren",
-      "premium_active_btn": "Premium aktiv",
-      "title": "Einstellungen",
-      "mode_title": "Thema",
-      "country_title": "Region",
-      "language_title": "Sprachoptionen",
-      "privacy_title": "Datenschutzrichtlinie",
-      "terms_title": "Nutzungsbedingungen",
-      "rating_title": "Bewerten Sie uns",
-      "comeback_message_Title": "Feedback"
-    },
-    "LoadingModal": {
-      "loader": "Überprüfung läuft...",
-      "noUpdate": "Sie sind aktuell"
-    },
-    "mode": {
-      "title": "Thema auswählen",
-      "systemTitle": "Geräte-Thema verwenden",
-      "lightTitle": "Helles Thema",
-      "darkTitle": "Dunkles Thema"
-    },
-    "language": {
-      "title": "Sprachoptionen"
-    },
-    "country": {
-      "title": "Standardregion"
-    },
-    "ratingModal": {
-      "emptyRatingMessage": "Wir bemühen uns, die beste App zu bieten. Wir würden uns freuen, wenn Sie uns bewerten würden.",
-      "badRating": {
-        "title": "Nein, das geht nicht",
-        "message": "Bitte hinterlassen Sie uns ein Feedback."
-      },
-      "goodRating": {
-        "title": "Wir mögen dich auch",
-        "message": "Vielen Dank für Ihr Feedback."
-      },
-      "bottomSubtitle": "Das Beste, was wir finden konnten :)",
-      "ratingButton": "Bewerten",
-      "ratingPlayStoreButton": "Bewerten Sie im Google Play Store"
-    },
-    "senReportModal": {
-      "title": "Berichten Sie uns von einem Problem, auf das Sie gestoßen sind",
-      "placeholder": "Etwas schreiben",
-      "sendButton": "Senden",
-      "cancelButton": "Später",
-      "mailTitle": "Mein Vorschlag zur Wetter-App"
-    },
-    "message": {
-      "title": "Feedback",
-      "placeholder": "Etwas schreiben",
-      "sendButton": "Senden",
-      "mailTitle": "Mein Vorschlag zur Wetter-App"
-    },
-    "pay": {
-      "loginError": "Wir können mit Ihrer Transaktion nicht fortfahren. Sie müssen sich in Ihrem Google-Konto anmelden...",
-      "propertyTitle1": "7-tägige kostenlose Testversion",
-      "propertyTitle2": "Schlaf-Timer",
-      "PropertyDescription2": "Schlafen Sie mit Ihren Lieblingsradiosendern ein.",
-      "propertyTitle3": "Keine visuellen Anzeigen",
-      "PropertyDescription3": "Alle Banner- und Vollbildanzeigen werden nicht angezeigt.",
-      "propertyTitle4": "Hintergrundwiedergabe",
-      "PropertyDescription4": "Ermöglicht das Hören, auch wenn Ihr Telefon ausgeschaltet ist.",
-      "propertyTitle5": "Priorisierter Kundensupport",
-      "PropertyDescription5": "24/7 Live-Support",
-      "seperatorText": "Plan auswählen",
-      "payItemDiscount": "Beste Wahl mit 60% Rabatt",
-      "annualType": "jährlich",
-      "mouthlyType": "monatlich",
-      "moutlyPrice": "Monatlich",
-      "yearlyPrice": "Jährlich",
-      "paymentBtn": "Kostenlose Testversion",
-      "planStepheaderTitle": "Wie funktioniert die kostenlose Testversion",
-      "planStepTitle1": "Heute",
-      "planStepDescription1": "Ihre Testzeit beginnt, genießen Sie die Funktionen von RadioFm Pro.",
-      "planStepDescription2": "Ihre Testzeit endet. Wenn Sie vor dem letzten Tag kündigen, wird Ihnen nichts berechnet.",
-      "planStepDescription3": "Ihr Konto wird belastet. Ihr Abonnement wird automatisch für den gleichen Zeitraum verlängert, wenn Sie es nicht kündigen.",
-      "BottomDescription": "Ihr jährliches oder monatliches Abonnement wird automatisch für den gleichen Zeitraum verlängert, sofern Sie es nicht mindestens 24 Stunden vor Ablauf der aktuellen Laufzeit kündigen. Bei Kündigung endet das Abonnement am Ende der aktuellen Laufzeit. Sie können Ihr Abonnement jederzeit im Abschnitt Abonnements im Google Play Store kündigen.",
-      "BottomTermsTitle": "Allgemeine Geschäftsbedingungen anzeigen",
-      "buyScreen": {
-        "TitlefirstText": "Freischalten",
-        "TitlesecondText": "Radio Welt",
-        "description": "7 Tage kostenlos, danach jährlich {{priceString}}.",
-        "subdescription": "Sie können jederzeit kündigen.",
-        "button": "Fortsetzen"
-      }
-    },
-    "sleepModal": {
-      "title": "Schlaf-Timer",
-      "closed": "Geschlossen",
-      "firstBtn": "1 Minute hinzufügen",
-      "SecondBtn": "5 Minuten hinzufügen",
-      "Thirdbtn": "30 Minuten hinzufügen",
-      "fourthBtn": "Schlafmodus deaktivieren"
-    },
-    "share": {
-      "title": "App teilen",
-      "message": "Genießen Sie kostenlose Radios und Podcasts aus der ganzen Welt mit Radio Welt! Hören Sie Ihre Lieblingsmusik, entdecken Sie interessante Podcasts und vieles mehr."
-    },
-    "PremiumIconTitle": "Premium",
-    "notifications": {
-      "radio": {
-        "title": "Hören Sie weiterhin Radio {{chanellName}}!",
-        "description": "Hören Sie an der Stelle weiter, an der Sie aufgehört haben. Bereichern Sie Ihren Tag mit Radio {{chanellName}}."
-      },
-      "empty": {
-        "title": "Haben Sie das Radiovergnügen verpasst?",
-        "description": "Tolle Musik und interessante Programme warten auf Sie. Stecken Sie Ihre Kopfhörer ein und hören Sie Ihre Lieblingssongs!"
-      },
-      "discover": {
-        "title": "Bereit zum Entdecken?",
-        "description": "Mit neuen Radiosendern erwarten Sie großartige Musik und Programme!"
-      }
+    "discover": {
+      "title": "Bereit zum Entdecken?",
+      "description": "Mit neuen Radiosendern erwarten Sie großartige Musik und Programme!"
     }
   }
-  
+}
