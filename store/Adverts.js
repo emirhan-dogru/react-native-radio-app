@@ -20,7 +20,7 @@ class Adverts {
     if (this.ads <= 0) {
       PlayerStore.Pause();
       showAds(rawerd_id);
-      this.ads = 15;
+      this.ads = 20;
     }
   }
 
