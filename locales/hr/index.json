@@ -136,6 +136,20 @@
     "message": "Uživajte u besplatnim radio stanicama i podcastima iz cijelog svijeta s Radio Svijetom! Slušajte svoju omiljenu glazbu, otkrijte zanimljive podcaste i još mnogo toga."
   },
   "PremiumIconTitle": "Premium",
+  "mounths": {
+    "01": "Sij",
+    "02": "Vel",
+    "03": "Ožu",
+    "04": "Tra",
+    "05": "Svib",
+    "06": "Lip",
+    "07": "Srp",
+    "08": "Kol",
+    "09": "Ruj",
+    "10": "Lis",
+    "11": "Stu",
+    "12": "Pro"
+  },
   "notifications": {
     "radio": {
       "title": "Nastavite slušati {{chanellName}} Radio!",

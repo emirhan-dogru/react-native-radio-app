@@ -136,6 +136,20 @@
     "message": "Goditi stazioni radio e podcast gratuiti da tutto il mondo con Mondo della Radio! Ascolta la tua musica preferita, scopri podcast interessanti e molto altro."
   },
   "PremiumIconTitle": "Premium",
+  "mounths": {
+    "01": "Gen",
+    "02": "Feb",
+    "03": "Mar",
+    "04": "Apr",
+    "05": "Mag",
+    "06": "Giu",
+    "07": "Lug",
+    "08": "Ago",
+    "09": "Set",
+    "10": "Ott",
+    "11": "Nov",
+    "12": "Dic"
+  },
   "notifications": {
     "radio": {
       "title": "Continua ad Ascoltare {{chanellName}} Radio!",

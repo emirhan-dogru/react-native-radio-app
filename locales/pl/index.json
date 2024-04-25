@@ -136,6 +136,20 @@
     "message": "Ciesz się darmowym radiem i podcastami z całego świata dzięki Radio Świat! Słuchaj ulubionej muzyki, odkrywaj ciekawe podcasty i więcej."
   },
   "PremiumIconTitle": "Premium",
+  "mounths": {
+    "01": "Sty",
+    "02": "Lut",
+    "03": "Mar",
+    "04": "Kwi",
+    "05": "Maj",
+    "06": "Cze",
+    "07": "Lip",
+    "08": "Sie",
+    "09": "Wrz",
+    "10": "Paź",
+    "11": "Lis",
+    "12": "Gru"
+  },
   "notifications": {
     "radio": {
       "title": "Kontynuuj słuchanie radia {{chanellName}}!",

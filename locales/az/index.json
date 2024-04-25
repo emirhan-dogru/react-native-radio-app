@@ -136,6 +136,20 @@
     "message": "Radio Dünyası ilə dünyanın dəyişik yerlərindən pulsuz radio və podcastın tadını çıxarın! Sevimli musiqilərinizi dinləyin, maraqlı podcastləri kəşf edin və daha çoxunu öyrənin."
   },
   "PremiumIconTitle": "Pro",
+  "months": {
+    "01": "Yan",
+    "02": "Fev",
+    "03": "Mar",
+    "04": "Apr",
+    "05": "May",
+    "06": "İyn",
+    "07": "İyl",
+    "08": "Avq",
+    "09": "Sen",
+    "10": "Okt",
+    "11": "Noy",
+    "12": "Dek"
+  },
   "notifications": {
     "radio": {
       "title": "{{chanellName}} radiosunu dinləməyə davam edin!",

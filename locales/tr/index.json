@@ -136,6 +136,20 @@
     "message": "Radyo Dünyası ile dünya genelinden ücretsiz radyo ve podcast keyfini yaşa! En sevdiğin müzikleri dinle, ilgi çekici podcast'leri keşfet ve daha fazlasını keşfetmek için hemen tıkla."
   },
   "PremiumIconTitle": "Pro",
+  "mounths": {
+    "01": "Oca",
+    "02": "Şub",
+    "03": "Mar",
+    "04": "Nis",
+    "05": "May",
+    "06": "Haz",
+    "07": "Tem",
+    "08": "Ağu",
+    "09": "Eyl",
+    "10": "Eki",
+    "11": "Kas",
+    "12": "Ara"
+  },
   "notifications": {
     "radio": {
       "title": "{{chanellName}} Radyosunu Dinlemeye Devam Edin!",

@@ -136,6 +136,20 @@
     "message": "Užijte si zdarma rádia a podcasty z celého světa s Radio Dünyası! Poslouchejte svou oblíbenou hudbu, objevujte zajímavé podcasty a mnohem víc."
   },
   "PremiumIconTitle": "Prémiové",
+  "mounths": {
+    "01": "Led",
+    "02": "Úno",
+    "03": "Bře",
+    "04": "Dub",
+    "05": "Kvě",
+    "06": "Čvn",
+    "07": "Čvc",
+    "08": "Srp",
+    "09": "Zář",
+    "10": "Říj",
+    "11": "Lis",
+    "12": "Pro"
+  },
   "notifications": {
     "radio": {
       "title": "Pokračujte v poslechu rádia {{chanellName}}!",

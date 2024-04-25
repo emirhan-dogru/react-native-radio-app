@@ -136,6 +136,20 @@
     "message": "¡Disfruta de radios y podcasts gratuitos de todo el mundo con Mundo de la Radio! Escucha tu música favorita, descubre podcasts interesantes y mucho más."
   },
   "PremiumIconTitle": "Premium",
+  "mounths": {
+    "01": "Ene",
+    "02": "Feb",
+    "03": "Mar",
+    "04": "Abr",
+    "05": "May",
+    "06": "Jun",
+    "07": "Jul",
+    "08": "Ago",
+    "09": "Sep",
+    "10": "Oct",
+    "11": "Nov",
+    "12": "Dic"
+  },
   "notifications": {
     "radio": {
       "title": "¡Continúa escuchando {{chanellName}} Radio!",

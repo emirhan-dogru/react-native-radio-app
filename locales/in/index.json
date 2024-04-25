@@ -136,6 +136,20 @@
     "message": "Nikmati stasiun radio dan podcast gratis dari seluruh dunia dengan Dunia Radio! Dengarkan musik favorit Anda, temukan podcast menarik, dan masih banyak lagi."
   },
   "PremiumIconTitle": "Premium",
+  "months": {
+    "01": "Jan",
+    "02": "Feb",
+    "03": "Mar",
+    "04": "Apr",
+    "05": "Mei",
+    "06": "Jun",
+    "07": "Jul",
+    "08": "Agu",
+    "09": "Sep",
+    "10": "Okt",
+    "11": "Nov",
+    "12": "Des"
+  },
   "notifications": {
     "radio": {
       "title": "Lanjutkan Mendengarkan Radio {{chanellName}}!",
