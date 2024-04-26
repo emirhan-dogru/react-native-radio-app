@@ -121,7 +121,8 @@
       "description": "7日間無料で、その後{{priceString}}の年間。",
       "subdescription": "いつでもキャンセルできます。",
       "button": "続行"
-    }
+    },
+    "paySuccess" : "プレミアムがアクティブ化されました"
   },
   "sleepModal": {
     "title": "スリープタイマー",

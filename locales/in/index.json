@@ -121,7 +121,8 @@
       "description": "Gratis selama 7 hari, kemudian {{priceString}} per tahun.",
       "subdescription": "Selalu dapat Anda batalkan.",
       "button": "Lanjutkan"
-    }
+    },
+    "paySuccess" : "Premium telah diaktifkan"
   },
   "sleepModal": {
     "title": "Timer Tidur",

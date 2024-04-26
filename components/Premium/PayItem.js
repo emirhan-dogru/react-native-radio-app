@@ -2,7 +2,7 @@ import React from 'react';
 import {View, Text, Pressable, Alert, StyleSheet, ToastAndroid} from 'react-native';
 import Purchases from 'react-native-purchases';
 import {useNavigation} from '@react-navigation/native';
-import {ENTITLEMENT_ID} from '../env';
+import {ENTITLEMENT_ID} from '../../env';
 import {useTranslation} from 'react-i18next';
 import { PremiumStore } from "../../store/Premium";
 import { FontFamily, FontSize } from '../../GlobalStyles';
@@ -28,9 +28,9 @@ const PayItem = ({purchasePackage, setIsPurchasing}) => {
         typeof purchaseMade.customerInfo.entitlements.active[ENTITLEMENT_ID] !==
         'undefined'
       ) {
-        PremiumStore.premium = true;
+        PremiumStore.setPremium(true);
         ToastAndroid.showWithGravity(t('pay.paySuccess'), ToastAndroid.LONG, ToastAndroid.BOTTOM);
-        navigation.navigate('Home');
+        navigation.navigate('HomeStack');
       }
     } catch (e) {
       if (!e.userCancelled) {

@@ -121,7 +121,8 @@
       "description": "7 дней бесплатно, затем {{priceString}} в год.",
       "subdescription": "Всегда можно отменить.",
       "button": "Продолжить"
-    }
+    },
+    "paySuccess": "Премиум активирован"
   },
   "sleepModal": {
     "title": "Таймер сна",

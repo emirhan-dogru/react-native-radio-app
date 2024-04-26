@@ -121,7 +121,8 @@
       "description": "Bezpłatnie przez 7 dni, następnie roczna opłata w wysokości {{priceString}}.",
       "subdescription": "Możesz zawsze zrezygnować.",
       "button": "Kontynuuj"
-    }
+    },
+    "paySuccess" : "Premium aktywowane"
   },
   "sleepModal": {
     "title": "Timer snu",

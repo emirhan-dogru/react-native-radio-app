@@ -121,7 +121,8 @@
       "description": "7 gün pulsuz, sonra {{priceString}} illik.",
       "subdescription": "Hər zaman ləğv edə bilərsiniz.",
       "button": "Davam"
-    }
+    },
+    "paySuccess": "Premium aktiv edildi"
   },
   "sleepModal": {
     "title": "Yuxu Zamanlayıcısı",

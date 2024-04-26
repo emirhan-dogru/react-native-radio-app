@@ -121,7 +121,8 @@
       "description": "7 dagen gratis, daarna jaarlijks {{priceString}}.",
       "subdescription": "Altijd opzegbaar.",
       "button": "Doorgaan"
-    }
+    },
+    "paySuccess" : "Premium geactiveerd"
   },
   "sleepModal": {
     "title": "Slaaptimer",

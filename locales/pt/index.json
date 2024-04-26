@@ -121,7 +121,8 @@
       "description": "7 dias grátis, depois {{priceString}} por ano.",
       "subdescription": "Sempre cancelável.",
       "button": "Continuar"
-    }
+    },
+    "paySuccess" : "Premium ativado"
   },
   "sleepModal": {
     "title": "Timer de Sono",

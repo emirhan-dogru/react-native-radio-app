@@ -121,7 +121,8 @@
       "description": "Gratis per 7 giorni, poi {{priceString}} all'anno.",
       "subdescription": "Puoi sempre annullarlo.",
       "button": "Continua"
-    }
+    },
+    "paySuccess": "Premium attivato"
   },
   "sleepModal": {
     "title": "Timer di Sonno",

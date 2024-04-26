@@ -121,7 +121,8 @@
       "description": "7 gün ücretsiz, sonra yıllık {{priceString}}.",
       "subdescription": "Her zaman iptal edebilirsiniz.",
       "button": "Devam"
-    }
+    },
+    "paySuccess" : "Premium aktif edildi"
   },
   "sleepModal": {
     "title": "Uyku Zamanlayıcısı",

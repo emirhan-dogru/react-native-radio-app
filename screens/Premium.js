@@ -263,7 +263,7 @@ const PaywallScreen = ({ThemeStore}) => {
     },
     planStepRight: {
       borderRadius: 100,
-      borderColor: currentMode === 'light' ? '#6abff5' : Color.disabledColor,
+      borderColor: Color.disabledColor,
       borderWidth: 3,
       fontSize: 19,
       color: '#fff',

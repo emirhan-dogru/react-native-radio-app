@@ -121,7 +121,8 @@
       "description": "7 dana besplatno, zatim {{priceString}} godišnje.",
       "subdescription": "Uvijek možete otkazati.",
       "button": "Nastavite"
-    }
+    },
+    "paySuccess" : "Premium aktiviran"
   },
   "sleepModal": {
     "title": "Timer spavanja",

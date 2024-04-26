@@ -121,7 +121,8 @@
       "description": "7 días gratis, luego {{priceString}} anuales.",
       "subdescription": "Puedes cancelar en cualquier momento.",
       "button": "Continuar"
-    }
+    },
+    "paySuccess" : "Premium activado"
   },
   "sleepModal": {
     "title": "Temporizador de Reposo",

@@ -121,7 +121,8 @@
       "description": "7 dní zdarma, poté ročně {{priceString}}.",
       "subdescription": "Můžete kdykoli zrušit.",
       "button": "Pokračovat"
-    }
+    },
+    "paySuccess" : "Prémiová služba aktivována"
   },
   "sleepModal": {
     "title": "Časovač spánku",

@@ -8,7 +8,7 @@ import ConnectionModal from "../components/shared/ConnectionModal";
 import Purchases from 'react-native-purchases';
 import { PremiumStore } from '../store/Premium';
 import {observer, inject} from 'mobx-react';
-import { API_KEY } from '../env';
+import { API_KEY , ENTITLEMENT_ID } from '../env';
 import { PlayerStore } from "../store/Player";
 
 
@@ -199,9 +199,9 @@ const Buy = ({ navigation , ThemeStore }) => {
                     typeof purchaseMade.customerInfo.entitlements.active[ENTITLEMENT_ID] !==
                     'undefined'
                 ) {
-                    PremiumStore.premium = true;
+                    PremiumStore.setPremium(true);
                     ToastAndroid.showWithGravity(t('pay.paySuccess'), ToastAndroid.LONG, ToastAndroid.BOTTOM);
-                    navigation.navigate('Home');
+                    navigation.navigate('HomeStack');
                 }
             } catch (e) {
                 if (!e.userCancelled) {

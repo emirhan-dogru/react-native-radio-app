@@ -121,7 +121,8 @@
       "description": "7 jours gratuits, puis {{priceString}} annuels.",
       "subdescription": "Vous pouvez annuler à tout moment.",
       "button": "Continuer"
-    }
+    },
+    "paySuccess": "Premium activé"
   },
   "sleepModal": {
     "title": "Minuteur de Veille",

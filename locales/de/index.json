@@ -121,7 +121,8 @@
       "description": "7 Tage kostenlos, danach jährlich {{priceString}}.",
       "subdescription": "Sie können jederzeit kündigen.",
       "button": "Fortsetzen"
-    }
+    },
+    "paySuccess": "Premium aktiviert"
   },
   "sleepModal": {
     "title": "Schlaf-Timer",

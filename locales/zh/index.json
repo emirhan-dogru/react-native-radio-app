@@ -121,7 +121,8 @@
       "description": "7天免费试用，然后{{priceString}}每年。",
       "subdescription": "随时可取消。",
       "button": "继续"
-    }
+    },
+    "paySuccess" : "高级版已激活"
   },
   "sleepModal": {
     "title": "睡眠定时器",
