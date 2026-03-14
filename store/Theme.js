@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { observable, action, makeAutoObservable } from 'mobx';
+import { action, makeAutoObservable } from 'mobx';
 import { Appearance } from 'react-native';
 
 class Theme {

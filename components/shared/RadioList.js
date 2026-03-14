@@ -15,7 +15,7 @@ const RadioList = ({ item, index, length,DataStore, PlayerStore, ThemeStore }) =
       marginBottom: (index === length - 1 && PlayerStore.player !== null) && 80,
       paddingBottom: 10,
       paddingHorizontal: 15,
-      backgroundColor: item.radio_id === PlayerStore?.player?.radio_id ? Color.disabledColor : theme === 'light' ? Color.white0 : '#111B21'
+      backgroundColor: item.radio_id === PlayerStore?.player?.radio_id ? Color.statusBarPrimaryColor : theme === 'light' ? Color.white0 : '#111B21'
     },
     left: {
       flex: 1,

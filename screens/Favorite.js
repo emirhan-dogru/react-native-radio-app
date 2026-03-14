@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,12 +9,11 @@ import {
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import Header from '../components/shared/Header';
 import RadioList from '../components/shared/RadioList';
 import { observer, inject } from 'mobx-react';
 import Adverts from "../middleware/Adverts"
 import { PlayerStore } from '../store/Player';
-import { Color } from '../GlobalStyles';
+import { Color, FontFamily } from '../GlobalStyles';
 import ConnectionModal from '../components/shared/ConnectionModal';
 import { getPaginatedData } from '../helper/Pagination';
 import { fetchInitialData} from '../helper/helper';
@@ -25,7 +24,7 @@ const Favorite = ({ DataStore, ThemeStore }) => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState([]);
   const [currentPage, setCurrentPage] = useState([]);
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const theme = ThemeStore.currentMode
 
   useFocusEffect(
@@ -48,6 +47,25 @@ const Favorite = ({ DataStore, ThemeStore }) => {
   
 
   const style = StyleSheet.create({
+    header: {
+      justifyContent: "center",
+      flexDirection: "column",
+      paddingTop: 15,
+      paddingHorizontal: 15,
+      paddingBottom: 15,
+      backgroundColor: Color.primaryColor,
+      height : 66
+    },
+    normalHeader: {
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+    },
+      title: {
+        color: Color.white0,
+        fontFamily: FontFamily.circularStd,
+        fontSize: 20,
+      },
     content: {
       backgroundColor: theme === 'light' ? '#fff' : '#111B21',
       flex: 1,
@@ -91,10 +109,19 @@ const Favorite = ({ DataStore, ThemeStore }) => {
   return (
     <>
      <StatusBar
-        backgroundColor={theme === 'light' ? Color.primaryColor : '#222E35'}
+        backgroundColor={theme === 'light' ? Color.statusBarPrimaryColor : '#222E35'}
         barStyle={'light-content'}
       />
-      <Header />
+      {/* <Header /> */}
+         <View style={style.header}>
+      <View style={style.normalHeader}>
+                <View style={style.left}>
+                  <View style={style.titleContent}>
+                    <Text style={style.title}>{t('drawer.FavoriteChanellBtn')}</Text>
+                  </View>
+                </View>
+              </View>
+              </View>
       <View style={style.content}>
         {DataStore.favoriteChanells.length > 0 ? (
           <View style={style.container}>

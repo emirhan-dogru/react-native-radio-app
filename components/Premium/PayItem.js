@@ -5,7 +5,6 @@ import {useNavigation} from '@react-navigation/native';
 import {ENTITLEMENT_ID} from '../../env';
 import {useTranslation} from 'react-i18next';
 import { PremiumStore } from "../../store/Premium";
-import { FontFamily, FontSize } from '../../GlobalStyles';
 import { ThemeStore } from '../../store/Theme';
 
 const PayItem = ({purchasePackage, setIsPurchasing}) => {
@@ -15,7 +14,7 @@ const PayItem = ({purchasePackage, setIsPurchasing}) => {
   } = purchasePackage;
 
   const navigation = useNavigation();
-  const {t, i18n} = useTranslation();
+  const {t } = useTranslation();
   const {currentMode} = ThemeStore;
 
   const onSelection = async () => {

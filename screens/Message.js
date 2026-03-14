@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react"
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native"
+import React, { useEffect, useState } from "react"
+import { KeyboardAvoidingView, Platform, Pressable, StatusBar, StyleSheet, Text, TextInput, View } from "react-native"
 import { Color, FontFamily, FontSize } from "../GlobalStyles"
 import IonIcon from 'react-native-vector-icons/Ionicons'
 import { useTranslation } from 'react-i18next';
@@ -35,7 +35,7 @@ const Message = ({ navigation , ThemeStore }) => {
             paddingHorizontal: 15,
             paddingTop: 15,
             paddingBottom: 10,
-            backgroundColor : theme === 'light' ? '#fff' : Color.darkPrimaryColor
+            backgroundColor : theme === 'light' ? Color.primaryColor : Color.darkPrimaryColor
         },
         backButton: {
             flexDirection: 'row',
@@ -45,16 +45,16 @@ const Message = ({ navigation , ThemeStore }) => {
 
         backIcon: {
             textAlign: 'center',
-            fontSize: FontSize.size_13xl,
-            color: theme === 'light' ? '#000' : '#fff',
+            fontSize: 20,
+            color:  '#fff',
             fontFamily: FontFamily.circularStd,
+            paddingVertical: 5,
         },
         headerTitle: {
-            marginLeft: 20,
-            fontSize: FontSize.size_5xl,
+            marginLeft: 10,
+            fontSize: 20,
             fontFamily: FontFamily.circularStd,
-            color: theme === 'light' ? '#000' : '#fff',
-            textTransform: 'uppercase'
+            color: '#fff',
         },
         messageContent: {
             //marginTop: 10,
@@ -122,7 +122,11 @@ const Message = ({ navigation , ThemeStore }) => {
         }
     }, [description])
 
-    return (
+    return (<>
+        <StatusBar
+                backgroundColor={theme === 'light' ? Color.statusBarPrimaryColor : '#222E35'}
+                barStyle={'light-content'}
+              />
         <KeyboardAvoidingView
             style={styles.container}
             behavior={Platform.OS === "android" ? "height" : "padding"}
@@ -155,6 +159,7 @@ const Message = ({ navigation , ThemeStore }) => {
 
             <ConnectionModal />
         </KeyboardAvoidingView>
+        </>
     )
 }
 

@@ -21,13 +21,14 @@ export const Color = {
   white0: "#fff",
   colorKhaki: "#ffef9a",
   //primaryColor : '#fe6b03',
-  primaryColor : '#f34723',
+  primaryColor : '#3398db',
   //disabledColor : '#f5a26a',
-  disabledColor : '#ff996c',
-  indicatorColor : '#FF8F00',
+  disabledColor : '#1d3a6d',
+  indicatorColor : '#3398db',
   googleİndicatorColor : '#1a73e8',
   darkPrimaryColor : '#222E35',
-  darkSecondaryColor : '#111B21'
+  darkSecondaryColor : '#111B21',
+  statusBarPrimaryColor : "#2473BE",
 };
 /* Paddings */
 export const Padding = {

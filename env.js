@@ -8,6 +8,11 @@ import axios from "axios";
 // console.error(
 //   "Modify this property to reflect your app's API key, then comment this line out.",
 // );
+
+
+//storage country id cleanup version number
+export const CLEANUP_VERSION = "1"
+
 ThemeStore.getCurrentThemeName();
 ThemeStore.currentMode = Appearance.getColorScheme();
 

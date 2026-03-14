@@ -7,7 +7,7 @@ import { useNavigation } from '@react-navigation/native';
 import SleepModal from "./SleepModal";
 import { inject, observer } from "mobx-react";
 
-const HeaderItem = ({SleepStore , PremiumStore}) => {
+const HeaderItem = ({SleepStore , PremiumStore , setSearchVisible}) => {
     const currentMode = ThemeStore.currentMode;
     const { premium } = PremiumStore;
     const navigation = useNavigation();
@@ -122,6 +122,7 @@ const HeaderItem = ({SleepStore , PremiumStore}) => {
         <>
             <View></View>
             <View style={style.right}>
+           
                 <Pressable
                     style={style.header_btn}
                     onPress={() => {
@@ -134,9 +135,9 @@ const HeaderItem = ({SleepStore , PremiumStore}) => {
                 </Pressable>
                 <Pressable
                     style={style.header_btn}
-                    onPress={() => navigation.navigate('Settings')}
+                    onPress={setSearchVisible}
                     android_ripple={{ color: '#ccc', borderless: true }}>
-                    <Ionicon name="settings-outline" style={style.searchIcon} />
+                    <Ionicon name="search-outline" style={style.searchIcon} />
                 </Pressable>
             </View>
             <SleepModal

@@ -9,6 +9,7 @@
     "title": "Advertisement"
   },
   "search": {
+    "title": "Search",
     "inputPlaceholder": "What do you want to listen to?",
     "notFoundTitle": "Not Found",
     "notFoundDescription": "Try searching again with a different spelling or keyword.",
@@ -20,6 +21,10 @@
     "notFoundTitle": "You don't have any favorites yet.",
     "notFoundDescription": "You can add your favorite radios to favorites using the heart icons in the list, and access them easily."
   },
+    "Local": {
+      "radio_available": "1 radio available",
+      "radio_available_plural": "{{count}} radios available"
+    },
   "drawer": {
     "allChanellBtn": "All Radios",
     "FavoriteChanellBtn": "Favorites",
@@ -122,7 +127,7 @@
       "subdescription": "You can cancel anytime.",
       "button": "Continue"
     },
-    "paySuccess" : "Premium activated"
+    "paySuccess": "Premium activated"
   },
   "sleepModal": {
     "title": "Sleep Timer",
@@ -137,7 +142,7 @@
     "message": "Experience free radio and podcasts from around the world with Radio World! Listen to your favorite music, discover interesting podcasts, and more."
   },
   "PremiumIconTitle": "Pro",
-  "mounths" : {
+  "mounths": {
     "01": "Jan",
     "02": "Feb",
     "03": "Mar",

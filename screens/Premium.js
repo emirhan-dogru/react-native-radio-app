@@ -9,6 +9,8 @@ import {
   Linking,
   ActivityIndicator,
   StyleSheet,
+  StatusBar,
+  BackHandler,
 } from 'react-native';
 import Purchases from 'react-native-purchases';
 import PaymentItem from '../components/Premium/PayItem';
@@ -17,7 +19,7 @@ import MIcon from 'react-native-vector-icons/MaterialIcons';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import FeatherIcon from 'react-native-vector-icons/Feather';
 import {useTranslation} from 'react-i18next';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import ConnectionModal from '../components/shared/ConnectionModal';
 import { PremiumStore } from '../store/Premium';
 import { Color, FontFamily } from '../GlobalStyles';
@@ -38,12 +40,33 @@ const PaywallScreen = ({ThemeStore}) => {
   // - State for displaying an overlay view
   const [isPurchasing, setIsPurchasing] = useState(false);
 
+  useFocusEffect(
+    React.useCallback(() => {
+      
+      PlayerStore.hideBar();
+
+      return () => {
+      };
+    }, []),
+  );
+
+  useEffect(() => {
+    const backAction = () => {
+      goBack()
+      return true; // Geri tuşunu durdurur, eğer false döndürülürse varsayılan geri işlevi çalışır.
+    };
+
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+
+    return () => backHandler.remove(); // Bileşen kaldırıldığında dinleyiciyi temizler
+  }, []);
+
   const goBack = () => {
-    navigation.goBack();
+    navigation.navigate('Home');
   };
 
   useEffect(() => {
-    PlayerStore.hideBar();
+   
     if (premium) {
       navigation.navigate('Home');
     }
@@ -336,6 +359,10 @@ const PaywallScreen = ({ThemeStore}) => {
 
   return (
     <>
+    <StatusBar
+            backgroundColor={currentMode === 'light' ? Color.statusBarPrimaryColor : '#222E35'}
+            barStyle={'light-content'}
+          />
       {packages.length < 1 ? (
         <View style={style.loadingContent}>
           <ActivityIndicator size={50} color={Color.googleİndicatorColor} />

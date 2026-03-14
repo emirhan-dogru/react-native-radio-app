@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native"
 import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads';
 import { PremiumStore } from "../../store/Premium";

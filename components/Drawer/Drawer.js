@@ -52,7 +52,7 @@ const Drawer = ({ navigation, ThemeStore, SleepStore, PlayerStore, PremiumStore 
     content: {
       //paddingVertical: 20,
       height: '100%',
-      backgroundColor: theme === 'light' ? 'white' : '#222E35',
+      backgroundColor: theme === 'light' ? '#fafafa' : '#222E35',
     },
     header: {
       height: 80,
@@ -123,7 +123,7 @@ const Drawer = ({ navigation, ThemeStore, SleepStore, PlayerStore, PremiumStore 
     },
     title: {
       color: theme === 'light' ? Color.primaryColor : '#fff',
-      fontFamily : FontFamily.circularStd,
+      fontFamily : FontFamily.textMBold,
       fontSize: 20,
     },
 
@@ -131,8 +131,8 @@ const Drawer = ({ navigation, ThemeStore, SleepStore, PlayerStore, PremiumStore 
       padding: 5
     },
     customIcon: {
-      height: 20,
-      width: 20
+      height: 25,
+      width: 25
     }
   });
   const changeCurrentTheme = () => {
@@ -150,7 +150,7 @@ const Drawer = ({ navigation, ThemeStore, SleepStore, PlayerStore, PremiumStore 
   return (
     <>
       <StatusBar
-        backgroundColor={theme === 'light' ? !isDrawerOpen ? Color.white0 : Color.primaryColor : '#222E35'}
+        backgroundColor={theme === 'light' ? !isDrawerOpen ? Color.white0 : Color.statusBarPrimaryColor : '#222E35'}
         barStyle={theme === 'light' ? !isDrawerOpen ? 'dark-content' : 'light-content' : 'light-content'}
       />
       <View style={style.content}>
@@ -158,22 +158,22 @@ const Drawer = ({ navigation, ThemeStore, SleepStore, PlayerStore, PremiumStore 
           <View style={style.header}>
             <View style={style.headerRight}>
               <View style={style.logoContent}>
-                <Text style={style.title}>{ t('app_title') }</Text>
+                <Text style={style.title}>Rexis</Text>
               </View>
             </View>
-            <View style={style.headerLeft}>
+            {/* <View style={style.headerLeft}>
               <Pressable style={style.headerButton} android_ripple={{ color: '#ccc', borderless: true }}
                 onPress={() => navigation.navigate('Search')}>
                 <OIcon name="search" style={style.itemIcon} />
               </Pressable>
-            </View>
+            </View> */}
           </View>
           {!premium && (
               <Pressable
                 style={style.contentItem}
                 android_ripple={{ color: '#ccc' }}
                 onPress={() => {
-                  navigation.navigate('Premium')
+                  navigation.navigate('Buy')
                   navigation.closeDrawer()
                 }}>
                 <View style={style.left}>
@@ -191,7 +191,7 @@ const Drawer = ({ navigation, ThemeStore, SleepStore, PlayerStore, PremiumStore 
               android_ripple={{ color: '#ccc' }}
               onPress={() => navigation.navigate('Home')}>
               <View style={style.left}>
-                <Image source={theme === 'light' ? require('../../assets/logo_dark.png') : require('../../assets/logo_light.png')} style={style.customIcon} />
+                <IonIcon name="search-outline" style={style.itemIcon} />
               </View>
               <View style={style.right}>
                 <Text style={style.itemText}>{t('drawer.allChanellBtn')}</Text>
@@ -203,7 +203,7 @@ const Drawer = ({ navigation, ThemeStore, SleepStore, PlayerStore, PremiumStore 
               android_ripple={{ color: '#ccc' }}
               onPress={() => navigation.navigate('Favorite')}>
               <View style={style.left}>
-                <OIcon name="heart" style={style.itemIcon} />
+                <OIcon name="star" style={style.itemIcon} />
               </View>
               <View style={style.right}>
                 <Text style={style.itemText}>
@@ -214,13 +214,14 @@ const Drawer = ({ navigation, ThemeStore, SleepStore, PlayerStore, PremiumStore 
             <Pressable
               style={style.contentItem}
               android_ripple={{ color: '#ccc' }}
-              onPress={() => navigation.navigate('Local')}>
+              onPress={() => navigation.navigate('AllStations')}>
               <View style={style.left}>
-                <MIcon name="playlist-music-outline" style={style.itemIcon} />
+              <Image source={theme === 'light' ? require('../../assets/logo_dark.png') : require('../../assets/logo_light.png')} style={style.customIcon} />
+              <PremiumIcon />
               </View>
               <View style={style.right}>
                 <Text style={style.itemText}>
-                  Yerel
+                {t('drawer.allChanellBtn')}
                 </Text>
               </View>
             </Pressable>

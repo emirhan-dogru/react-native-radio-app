@@ -41,7 +41,7 @@ const App = ({ navigation , ThemeStore }) => {
             paddingBottom: 10,
             borderBottomColor: '#000',
             borderBottomWidth: 0.3,
-            backgroundColor: currentMode === 'light' ? '#fff' : Color.darkPrimaryColor,
+            backgroundColor: currentMode === 'light' ? Color.primaryColor : Color.darkPrimaryColor,
         },
         backButton: {
             flexDirection: 'row',
@@ -51,16 +51,16 @@ const App = ({ navigation , ThemeStore }) => {
 
         backIcon: {
             textAlign: 'center',
-            fontSize: FontSize.size_13xl,
-            color: currentMode === 'light' ? '#000' : '#fff',
+            fontSize: 20,
+            color: '#fff',
             fontFamily: FontFamily.circularStd,
+            paddingVertical: 5,
         },
         headerTitle: {
-            marginLeft: 20,
-            fontSize: 22,
+            marginLeft: 10,
+            fontSize: 20,
             fontFamily: FontFamily.circularStd,
-            color: currentMode === 'light' ? '#000' : '#fff',
-            textTransform: 'uppercase'
+            color: '#fff',
         },
         languages: {
            // marginTop: 10,
@@ -122,8 +122,8 @@ const App = ({ navigation , ThemeStore }) => {
 
     return <>
     <StatusBar
-        backgroundColor={currentMode === 'light' ? Color.white0 : Color.darkPrimaryColor}
-        barStyle={currentMode === 'light' ? 'dark-content' : 'light-content'}
+        backgroundColor={currentMode === 'light' ? Color.statusBarPrimaryColor : Color.darkPrimaryColor}
+        barStyle={'light-content'}
       />
         <View style={styles.header}>
             <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>

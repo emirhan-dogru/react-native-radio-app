@@ -9,6 +9,7 @@
     "title": "Reclame"
   },
   "search": {
+    "title": "Zoeken",
     "inputPlaceholder": "Wat wil je luisteren?",
     "notFoundTitle": "Niet gevonden",
     "notFoundDescription": "Probeer opnieuw te zoeken met een andere spelling of trefwoord.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "Nog geen favorieten.",
     "notFoundDescription": "Voeg radiostations toe aan uw favorieten met het hartpictogram en vind ze hier gemakkelijk terug."
+  },
+  "Local": {
+    "radio_available": "1 radio beschikbaar",
+    "radio_available_plural": "{{count}} radios beschikbaar"
   },
   "drawer": {
     "allChanellBtn": "Alle radio's",
@@ -122,7 +127,7 @@
       "subdescription": "Altijd opzegbaar.",
       "button": "Doorgaan"
     },
-    "paySuccess" : "Premium geactiveerd"
+    "paySuccess": "Premium geactiveerd"
   },
   "sleepModal": {
     "title": "Slaaptimer",

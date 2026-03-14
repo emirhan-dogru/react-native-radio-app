@@ -9,6 +9,7 @@
     "title": "広告"
   },
   "search": {
+    "title": "検索",
     "inputPlaceholder": "何を聴きたいですか？",
     "notFoundTitle": "見つかりません",
     "notFoundDescription": "異なる綴りやキーワードを使用して再度検索してください。",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "お気に入りはまだありません。",
     "notFoundDescription": "リスト内のハートアイコンを使用してお気に入りのラジオ局を追加し、簡単にアクセスできます。"
+  },
+  "Local": {
+    "radio_available": "1 ラジオが利用可能",
+    "radio_available_plural": "{{count}} ラジオが利用可能"
   },
   "drawer": {
     "allChanellBtn": "すべてのラジオ",
@@ -122,7 +127,7 @@
       "subdescription": "いつでもキャンセルできます。",
       "button": "続行"
     },
-    "paySuccess" : "プレミアムがアクティブ化されました"
+    "paySuccess": "プレミアムがアクティブ化されました"
   },
   "sleepModal": {
     "title": "スリープタイマー",

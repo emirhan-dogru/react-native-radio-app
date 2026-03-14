@@ -9,6 +9,7 @@
     "title": "Werbung"
   },
   "search": {
+    "title": "Suchen",
     "inputPlaceholder": "Was möchtest du hören?",
     "notFoundTitle": "Nicht gefunden",
     "notFoundDescription": "Versuchen Sie es erneut mit einer anderen Schreibweise oder einem anderen Schlüsselwort.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "Sie haben noch keine Favoriten.",
     "notFoundDescription": "Sie können Ihre Lieblingsradiosender mit den Herzsymbolen in der Liste hinzufügen und leicht darauf zugreifen."
+  },
+  "Local": {
+    "radio_available": "1 Radio verfügbar",
+    "radio_available_plural": "{{count}} Radios verfügbar"
   },
   "drawer": {
     "allChanellBtn": "Alle Radios",

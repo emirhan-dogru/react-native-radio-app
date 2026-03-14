@@ -100,8 +100,8 @@ android {
         applicationId "com.novasoftware.radiofm"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 24
-        versionName "2.1.6"
+        versionCode 27
+        versionName "3.0.2"
     }
     signingConfigs {
         debug {
@@ -138,6 +138,7 @@ dependencies {
     implementation("com.facebook.react:react-android")
     implementation("com.facebook.react:flipper-integration")
     implementation "com.google.android.gms:play-services-cast-framework:${safeExtGet('castFrameworkVersion', '+')}"
+    implementation 'org.jetbrains:annotations:16.0.2'
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

@@ -4,7 +4,7 @@ import { getCountryIdbyName } from "../helper/Country";
 
 export const getCountryId = async () => {
     if (await checkCountry()) {
-        return DataStore.getCountryId();
+        return await DataStore.getCountryId();
     }
     else {
         const countryId = await saveCountry();

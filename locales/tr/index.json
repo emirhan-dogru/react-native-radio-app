@@ -9,6 +9,7 @@
     "title": "Reklam"
   },
   "search": {
+    "title": "Ara",
     "inputPlaceholder": "Ne dinlemek istiyorsun?",
     "notFoundTitle": "Bulunamadı",
     "notFoundDescription": "Farklı bir yazım veya anahtar kelime kullanarak tekrar aramayı deneyin.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "Henüz hiç favoriniz yok.",
     "notFoundDescription": "Listedeki kalp ikonlarını kullanarak istediğiniz radyoları favorilere ekleyebilir, buradan kolayca ulaşabilirsin."
+  },
+  "Local": {
+    "radio_available": "1 radyo mevcut",
+    "radio_available_plural": "{{count}} radyo mevcut"
   },
   "drawer": {
     "allChanellBtn": "Tüm Radyolar",
@@ -122,7 +127,7 @@
       "subdescription": "Her zaman iptal edebilirsiniz.",
       "button": "Devam"
     },
-    "paySuccess" : "Premium aktif edildi"
+    "paySuccess": "Premium aktif edildi"
   },
   "sleepModal": {
     "title": "Uyku Zamanlayıcısı",

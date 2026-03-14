@@ -10,6 +10,7 @@ import { PremiumStore } from '../store/Premium';
 import {observer, inject} from 'mobx-react';
 import { API_KEY , ENTITLEMENT_ID } from '../env';
 import { PlayerStore } from "../store/Player";
+import { useFocusEffect } from "@react-navigation/core";
 
 
 const Buy = ({ navigation , ThemeStore }) => {
@@ -63,7 +64,7 @@ const Buy = ({ navigation , ThemeStore }) => {
         },
         line: {
             position: 'absolute',
-            top: 0,
+            top: 30,
             left: 0,
             width: 80,
             height: 80,
@@ -89,7 +90,7 @@ const Buy = ({ navigation , ThemeStore }) => {
             padding: 5
         },
         adsFirst: {
-            backgroundColor: Color.disabledColor,
+            backgroundColor: Color.statusBarPrimaryColor,
             borderRadius: 20
         },
         checkIcon: {
@@ -149,9 +150,17 @@ const Buy = ({ navigation , ThemeStore }) => {
     const { t, i18n } = useTranslation();
 
 
+      useFocusEffect(
+        React.useCallback(() => {
+          
+          PlayerStore.hideBar();
+    
+          return () => {
+          };
+        }, []),
+      );
 
     useEffect(() => {
-        PlayerStore.hideBar();
         if (premium) {
             navigation.navigate('Home');
         }
@@ -229,8 +238,8 @@ const Buy = ({ navigation , ThemeStore }) => {
     return (
         <View style={styles.content}>
             <StatusBar
-            backgroundColor={currentMode === 'light' ? Color.white0 : Color.darkPrimaryColor}
-            barStyle={currentMode === 'light' ? 'dark-content' : 'light-content'}
+            backgroundColor={currentMode === 'light' ? Color.statusBarPrimaryColor : Color.darkPrimaryColor}
+            barStyle={'light-content'}
         />
             <View style={styles.header}>
                 <Pressable style={styles.closeButton} onPress={() => navigation.goBack()}>
@@ -239,9 +248,11 @@ const Buy = ({ navigation , ThemeStore }) => {
             </View>
             <View style={styles.headerContent}>
                 <Image source={require('../assets/buyicon.png')} style={styles.logo} />
-                <View >
+                <View style={{position : 'relative'}}>
                     <Text style={styles.unlockyText}>{t('pay.buyScreen.TitlefirstText')} <Text style={styles.appName}>{t('pay.buyScreen.TitlesecondText')}</Text></Text>
-                    <Image source={require('../assets/blue_line.png')} style={styles.line} />
+                   <View style={styles.line}>
+                   <Image source={require('../assets/blue_line.png')}  />
+                   </View>
                 </View>
             </View>
             <View style={styles.buyContent}>

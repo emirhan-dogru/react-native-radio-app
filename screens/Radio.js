@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -269,10 +269,10 @@ const FullScreenControls = ({ ThemeStore, DataStore, PlayerStore, SleepStore , P
                   style={[
                     style.icon,
                     {
-                      backgroundColor: theme === 'light' ? Color.primaryColor : '#000',
+                      backgroundColor: Color.primaryColor
                     },
                   ]}
-                  color={theme === 'light' ? '#fff' : '#d36c28'}
+                  color={'#fff'}
                 />
               ) : (
                 <MCIcon
@@ -281,10 +281,10 @@ const FullScreenControls = ({ ThemeStore, DataStore, PlayerStore, SleepStore , P
                   style={[
                     style.icon,
                     {
-                      backgroundColor: theme === 'light' ? Color.primaryColor : '#000',
+                      backgroundColor: Color.primaryColor
                     },
                   ]}
-                  color={theme === 'light' ? '#fff' : '#d36c28'}
+                  color={'#fff'}
                 />
               )}
             </Pressable>

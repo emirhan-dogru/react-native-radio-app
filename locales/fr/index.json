@@ -9,6 +9,7 @@
     "title": "Publicité"
   },
   "search": {
+    "title": "Rechercher",
     "inputPlaceholder": "Que voulez-vous écouter ?",
     "notFoundTitle": "Non trouvé",
     "notFoundDescription": "Réessayez avec une orthographe différente ou un mot-clé différent.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "Vous n'avez pas encore de favoris.",
     "notFoundDescription": "Vous pouvez ajouter vos stations de radio préférées avec les icônes de cœur dans la liste et y accéder facilement."
+  },
+  "Local": {
+    "radio_available": "1 radio disponible",
+    "radio_available_plural": "{{count}} radios disponibles"
   },
   "drawer": {
     "allChanellBtn": "Toutes les Radios",

@@ -9,6 +9,7 @@
     "title": "광고"
   },
   "search": {
+    "title": "검색",
     "inputPlaceholder": "무엇을 듣고 싶으세요?",
     "notFoundTitle": "찾을 수 없음",
     "notFoundDescription": "다른 철자나 키워드를 사용하여 다시 검색해보세요.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "아직 즐겨찾기가 없습니다.",
     "notFoundDescription": "하트 아이콘을 사용하여 즐겨찾는 라디오를 추가하고 여기에서 쉽게 찾을 수 있습니다."
+  },
+  "Local": {
+    "radio_available": "1 라디오 이용 가능",
+    "radio_available_plural": "{{count}} 라디오 이용 가능"
   },
   "drawer": {
     "allChanellBtn": "모든 라디오",

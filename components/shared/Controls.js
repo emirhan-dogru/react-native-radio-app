@@ -1,19 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
   Image,
-  TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
   Pressable,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
-import OIcon from 'react-native-vector-icons/Octicons';
+import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { convertFirstLetterToUpperCase } from '../../helper/helper';
 import { observer, inject } from 'mobx-react';
 import { navigate } from '../../helper/Navigation';
-import MusicControl, { Command } from 'react-native-music-control';
+import MusicControl from 'react-native-music-control';
 import { Color } from '../../GlobalStyles';
 
 const Controls = ({
@@ -21,7 +19,6 @@ const Controls = ({
   PlayerStore,
   data
 }) => {
-  const index = DataStore.favoriteChanells.findIndex(channel => channel.radio_id === data.radio_id);
   const pause = PlayerStore.getPause();
 
   // Basic Controls
@@ -108,14 +105,7 @@ MusicControl.enableControl('closeNotification', true, { when: 'never' })
       </View>
 
       <View style={style.left}>
-        <TouchableOpacity onPress={() => DataStore.updateFavorites(data)}>
-          <OIcon
-            name={index !== -1 ? 'star-fill' : 'star'}
-            color={index !== -1 ? Color.primaryColor : '#fff'}
-            size={22}
-          />
-        </TouchableOpacity>
-        {PlayerStore.isLoading() && <ActivityIndicator color={'#fff'} />}
+        {/* {PlayerStore.isLoading() && <ActivityIndicator color={'#fff'} />}
         {!PlayerStore.isLoading() && (
           <View style={style.playbar}>
             <TouchableOpacity onPress={() => {
@@ -128,7 +118,48 @@ MusicControl.enableControl('closeNotification', true, { when: 'never' })
               )}
             </TouchableOpacity>
           </View>
-        )}
+        )} */}
+        <View style={style.btnItem}>
+                    <Pressable
+                      android_ripple={{ color: '#ccc', borderless: true }}
+                      onPress={() => {
+                        PlayerStore.getPause() ? PlayerStore.Play() : PlayerStore.Pause()
+                      } }>
+                      {pause ? (
+                        <MCIcon
+                          name="play"
+                          size={25}
+                          style={[
+                            style.icon,
+                            {
+                              backgroundColor: Color.white0
+                            },
+                          ]}
+                          color={Color.primaryColor}
+                        />
+                      ) : (
+                        <MCIcon
+                          name="pause"
+                          size={25}
+                          style={[
+                            style.icon,
+                            {
+                              backgroundColor: Color.white0
+                            },
+                          ]}
+                          color={Color.primaryColor}
+                        />
+                      )}
+                    </Pressable>
+        
+                    {PlayerStore.isLoading() && (
+                      <ActivityIndicator
+                        color={'#fff'}
+                        size={45}
+                        style={style.indacator}
+                      />
+                    )}
+                  </View>
       </View>
     </Pressable>
   );
@@ -165,11 +196,22 @@ const style = StyleSheet.create({
   left: {
     flexDirection: 'row',
     flex: 1,
-    justifyContent: 'space-between',
-    marginRight: 15,
+    justifyContent: 'flex-end',
+    marginRight: 5,
     alignItems: 'center',
   },
   playbar: {},
+  icon: {
+    padding : 3,
+    borderRadius: 100,
+  },
+  indacator: {
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    position: 'absolute',
+  },
 });
 
 export default inject('DataStore', 'PlayerStore')(observer(Controls));

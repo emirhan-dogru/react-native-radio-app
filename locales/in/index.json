@@ -9,6 +9,7 @@
     "title": "Iklan"
   },
   "search": {
+    "title": "Cari",
     "inputPlaceholder": "Apa yang ingin Anda dengarkan?",
     "notFoundTitle": "Tidak Ditemukan",
     "notFoundDescription": "Coba lagi dengan ejaan yang berbeda atau kata kunci yang berbeda.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "Anda belum memiliki favorit.",
     "notFoundDescription": "Anda dapat menambahkan stasiun radio favorit Anda dengan ikon hati di daftar dan mengaksesnya dengan mudah."
+  },
+  "Local": {
+    "radio_available": "1 radio tersedia",
+    "radio_available_plural": "{{count}} radio tersedia"
   },
   "drawer": {
     "allChanellBtn": "Semua Stasiun Radio",
@@ -122,7 +127,7 @@
       "subdescription": "Selalu dapat Anda batalkan.",
       "button": "Lanjutkan"
     },
-    "paySuccess" : "Premium telah diaktifkan"
+    "paySuccess": "Premium telah diaktifkan"
   },
   "sleepModal": {
     "title": "Timer Tidur",

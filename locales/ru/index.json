@@ -9,6 +9,7 @@
     "title": "Реклама"
   },
   "search": {
+    "title": "Поиск",
     "inputPlaceholder": "Что вы хотите послушать?",
     "notFoundTitle": "Не найдено",
     "notFoundDescription": "Попробуйте снова с другим написанием или ключевым словом.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "У вас пока нет избранных.",
     "notFoundDescription": "Добавьте радиостанции в избранное, используя значок сердца, и легко найдите их здесь."
+  },
+  "Local": {
+    "radio_available": "1 радио доступно",
+    "radio_available_plural": "{{count}} радио доступно"
   },
   "drawer": {
     "allChanellBtn": "Все радиостанции",

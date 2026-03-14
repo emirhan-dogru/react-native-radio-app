@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { makeAutoObservable } from 'mobx'
 import { onDailyMessage } from '../bootstrapper/Notification';
+import { CLEANUP_VERSION } from '../env';
 
 class Data {
 
@@ -32,22 +33,33 @@ class Data {
   }
 
   getCountryId = async () => {
+    await this.IsstorageClear();
     const value = await AsyncStorage.getItem('current-country');
-    if (value !== null && value > 0) {
-      this.currentCountryId = value;
-    }
-    else {
+    if (value !== null && Number(value) > 0) { // value'yu Number ile sayıya dönüştür
+      this.currentCountryId = Number(value); // Sayıya dönüştürüp atama yap
+    } else {
       this.currentCountryId = 0;
     }
     return this.currentCountryId;
+  };
+
+  IsstorageClear = async () => {
+    const ClearFlag = await AsyncStorage.getItem('clear_flag');
+    if (!ClearFlag || ClearFlag != CLEANUP_VERSION) {
+      await AsyncStorage.removeItem('current-country');
+      await AsyncStorage.setItem('clear_flag', CLEANUP_VERSION);
+    }
   }
+
+  
 
   saveCountryId = id => {
     try {
-      AsyncStorage.setItem('current-country', id);
+      // Sayıyı string formatına çeviriyoruz
+      AsyncStorage.setItem('current-country', String(id)); 
       this.currentCountryId = id;
     } catch (e) {
-      // saving error
+      // Hata durumunda mesajı konsola yazdırıyoruz
       console.log(e.message);
     }
   };

@@ -46,16 +46,16 @@ const App = ({ navigation, ThemeStore, PlayerStore }) => {
 
         backIcon: {
             textAlign: 'center',
-            fontSize: FontSize.size_13xl,
+            fontSize: 20,
             color: '#fff',
             fontFamily: FontFamily.circularStd,
+            paddingVertical: 5,
         },
         headerTitle: {
-            marginLeft: 20,
-            fontSize: 22,
+            marginLeft: 10,
+            fontSize: 20,
             fontFamily: FontFamily.circularStd,
             color: '#fff',
-            textTransform: 'uppercase'
         },
         languages: {
             // marginTop: 10,
@@ -120,9 +120,9 @@ const App = ({ navigation, ThemeStore, PlayerStore }) => {
 
     return <>
          <StatusBar
-        backgroundColor={'#222E35'}
-        barStyle={'light-content'}
-      />
+                         backgroundColor={currentMode === 'light' ? Color.statusBarPrimaryColor : '#222E35'}
+                         barStyle={'light-content'}
+                       />
         <View style={styles.header}>
             <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
                 <IonIcon name={'arrow-back'} style={styles.backIcon} />

@@ -9,6 +9,7 @@
     "title": "广告"
   },
   "search": {
+    "title": "搜索",
     "inputPlaceholder": "您想听什么？",
     "notFoundTitle": "未找到",
     "notFoundDescription": "请尝试使用不同的拼写或关键字再次搜索。",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "您还没有收藏。",
     "notFoundDescription": "使用心形图标将广播电台添加到收藏夹，并在这里轻松找到它们。"
+  },
+  "Local": {
+    "radio_available": "1 个电台可用",
+    "radio_available_plural": "{{count}} 个电台可用"
   },
   "drawer": {
     "allChanellBtn": "所有广播",
@@ -122,7 +127,7 @@
       "subdescription": "随时可取消。",
       "button": "继续"
     },
-    "paySuccess" : "高级版已激活"
+    "paySuccess": "高级版已激活"
   },
   "sleepModal": {
     "title": "睡眠定时器",

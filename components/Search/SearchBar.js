@@ -6,7 +6,7 @@ import {
   Pressable,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome5';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { ThemeStore } from '../../store/Theme';
 import { Color } from '../../GlobalStyles';
@@ -14,7 +14,6 @@ import { Color } from '../../GlobalStyles';
 const SearchFilter = props => {
   const theme = ThemeStore.currentMode;
   const { t } = useTranslation();
-  const navigation = useNavigation();
   const [inputData, setInputData] = useState('');
 
   const handleSendData = () => {

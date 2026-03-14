@@ -46,26 +46,32 @@ export const selectedChanellItem = (id, stations, setStations) => {
 };
 
 // data çekme işlemi
-export const fetchInitialData = async (Data, currentPage, setChanells, setLoading, getPaginatedData, ITEMS_PER_PAGE , paginate = true) => {
+export const fetchInitialData = async (
+  Data, 
+  currentPage, 
+  setChanells, 
+  setLoading, 
+  getPaginatedData, 
+  ITEMS_PER_PAGE, 
+  paginate = true
+) => {
   try {
-    // DataStore'dan veriyi al
-    const allData = Data;
+    // Veriyi alfabetik olarak sıralıyoruz
+    const allData = [...Data]
+      .filter(item => item?.radio_name) // `radio_name` olmayanları çıkar
+      .sort((a, b) => a.radio_name.localeCompare(b.radio_name));
 
-   
-
-    // İlk sayfa verisi
     let firstPageData;
     if (paginate) {
-       firstPageData = getPaginatedData(currentPage, allData, ITEMS_PER_PAGE);
-    }
-    else {
+      firstPageData = getPaginatedData(currentPage, allData, ITEMS_PER_PAGE);
+    } else {
       firstPageData = allData;
     }
-    
+
     setChanells(firstPageData);
     setLoading(false);
   } catch (error) {
     console.error("Veri alınırken bir hata oluştu:", error);
-    setLoading(false); // Hata durumunda loading durumunu güncelleyin
+    setLoading(false);
   }
 };

@@ -9,6 +9,7 @@
     "title": "Publicidade"
   },
   "search": {
+    "title": "Pesquisar",
     "inputPlaceholder": "O que você quer ouvir?",
     "notFoundTitle": "Não encontrado",
     "notFoundDescription": "Tente novamente com uma grafia ou palavra-chave diferente.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "Ainda não há favoritos.",
     "notFoundDescription": "Adicione estações de rádio aos seus favoritos usando o ícone de coração e encontre-os facilmente aqui."
+  },
+  "Local": {
+    "radio_available": "1 rádio disponível",
+    "radio_available_plural": "{{count}} rádios disponíveis"
   },
   "drawer": {
     "allChanellBtn": "Todas as rádios",
@@ -122,7 +127,7 @@
       "subdescription": "Sempre cancelável.",
       "button": "Continuar"
     },
-    "paySuccess" : "Premium ativado"
+    "paySuccess": "Premium ativado"
   },
   "sleepModal": {
     "title": "Timer de Sono",

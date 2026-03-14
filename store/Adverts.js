@@ -5,7 +5,7 @@ import { PremiumStore } from './Premium';
 
 class Adverts {
 
-  ads = 5;
+  ads = 10;
   adsInterval;
   adsCounter = 600;
   counting = false;

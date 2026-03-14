@@ -34,6 +34,7 @@ const Settings = ({ navigation, ThemeStore }) => {
     React.useEffect(() => {
         Adverts("ca-app-pub-7806664132415144/6964721722");
         PlayerStore.hideBar();
+        console.log(DataStore.currentCountryId)
         setCountry(getCountryNameById(DataStore.currentCountryId))
         const unsubscribe = navigation.addListener('focus', () => {
             Adverts("ca-app-pub-7806664132415144/5142600099");
@@ -255,8 +256,8 @@ const Settings = ({ navigation, ThemeStore }) => {
     
     return (<>
      <StatusBar
-        backgroundColor={curretMode === 'light' ? Color.white0 : Color.darkPrimaryColor}
-        barStyle={curretMode === 'light' ? 'dark-content' : 'light-content'}
+        backgroundColor={curretMode === 'light' ? Color.statusBarPrimaryColor : Color.darkPrimaryColor}
+        barStyle={'light-content'}
       />
         <ScrollView>
             <View style={styles.content}>

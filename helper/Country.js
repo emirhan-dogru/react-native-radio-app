@@ -1315,20 +1315,46 @@ export const country = {
   }
 }
 
+// Levenshtein mesafesi hesaplayan fonksiyon
+function levenshtein(a, b) {
+  const tmp = [];
+  let i, j, alen = a.length, blen = b.length, res;
+
+  for (i = 0; i <= alen; i++) {
+      tmp[i] = [i];
+  }
+
+  for (j = 0; j <= blen; j++) {
+      tmp[0][j] = j;
+  }
+
+  for (i = 1; i <= alen; i++) {
+      for (j = 1; j <= blen; j++) {
+          res = a[i - 1] === b[j - 1] ? 0 : 1;
+          tmp[i][j] = Math.min(tmp[i - 1][j] + 1, tmp[i][j - 1] + 1, tmp[i - 1][j - 1] + res);
+      }
+  }
+
+  return tmp[alen][blen];
+}
+
 export function getCountryIdbyName(countryName) {
+  let closestCountryName = null;
+  let minDistance = Infinity;
 
+  // Tüm ülkeleri dolaş ve en yakın eşleşmeyi bul
+  for (let key in country) {
+      const distance = levenshtein(countryName.toLowerCase(), key.toLowerCase());
+      
+      if (distance < minDistance) {
+          minDistance = distance;
+          closestCountryName = key;
+      }
+  }
 
-    // İlgili ülkenin detaylarını al
-    const countryDetails = country[countryName];
-    
-    // Eğer ülke detayları bulunamazsa null döndür
-    if (!countryDetails) {
-        return 27;
-    }
-    
-    // Ülke ID'sini döndür
-    return countryDetails.country_id;
-    
+  // En yakın eşleşen ülkenin ID'sini döndür
+  const countryDetails = country[closestCountryName];
+  return countryDetails ? countryDetails.country_id : null;
 }
 
 export function getCountryNameById(countryId) {
@@ -1338,11 +1364,10 @@ export function getCountryNameById(countryId) {
       if (!country.hasOwnProperty(key)) continue;
       
       // Eğer ülke ID'si eşleşirse ilgili ülkenin adını döndür
-      if (country[key].country_id === countryId) {
+      if (country[key].country_id === String(countryId)) {
           return country[key].country_name;
       }
   }
-  
   // Eğer belirtilen ID'ye sahip bir ülke bulunamazsa null döndür
   return null;
 }

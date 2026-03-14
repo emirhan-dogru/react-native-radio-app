@@ -9,6 +9,7 @@
     "title": "Reklam"
   },
   "search": {
+    "title": "Axtar",
     "inputPlaceholder": "Nə dinləmək istəyirsiniz?",
     "notFoundTitle": "Tapılmadı",
     "notFoundDescription": "Başqa bir yazılış və ya açar söz ilə yenidən axtarın.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "Hələ favoriləriniz yoxdur.",
     "notFoundDescription": "İstədiyiniz radioları favorilərə qələm simgələrindən istifadə edərək əlavə edə bilərsiniz və onlara asanlıqla daxil ola bilərsiniz."
+  },
+  "Local": {
+    "radio_available": "1 radio mövcuddur",
+    "radio_available_plural": "{{count}} radio mövcuddur"
   },
   "drawer": {
     "allChanellBtn": "Bütün radiolar",

@@ -1,15 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   StyleSheet,
   Text,
-  TouchableOpacity,
-  TextInput,
   Pressable,
-  Image,
 } from 'react-native';
 import Ionicon from 'react-native-vector-icons/Ionicons';
-import HeaderItem from '../shared/HeaderItem';
 import { ThemeStore } from '../../store/Theme';
 import { Color, FontFamily } from '../../GlobalStyles';
 import { useTranslation } from 'react-i18next';
@@ -52,7 +48,7 @@ const Header = (props) => {
     },
     
     titleContent: {
-      marginLeft: 20
+      marginLeft: 10
     },
     title: {
       color: Color.white0,
@@ -62,7 +58,7 @@ const Header = (props) => {
   });
 
   const backLocal = () => {
-    props.refreshChanells(true);
+    props.goBack(true);
   };
   const { t } = useTranslation();
 
@@ -78,10 +74,9 @@ const Header = (props) => {
               </Pressable>
 
               <View style={style.titleContent}>
-            <Text style={style.title}>{ t('app_title') }</Text>
+            <Text style={style.title}>{t('drawer.allChanellBtn')}</Text>
           </View>
         </View>
-       <HeaderItem />
       </View>
     </>
   );

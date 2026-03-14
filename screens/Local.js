@@ -8,8 +8,9 @@ import {
   ActivityIndicator,
   Pressable,
   StatusBar,
+  BackHandler,
 } from 'react-native';
-import Header from '../components/shared/Header';
+import AllSationHeader from '../components/Local/AllStationHeader';
 import CustomHeader from '../components/Local/Header';
 import { country } from '../helper/Country';
 import SmallBannerAds from '../components/Ads/SmallBannerAds';
@@ -19,11 +20,13 @@ import axios from 'axios';
 import RadioList from '../components/shared/RadioList';
 import { Color } from '../GlobalStyles';
 import Adverts from "../middleware/Adverts";
+import { useTranslation } from "react-i18next";
 import ConnectionModal from '../components/shared/ConnectionModal';
 import { fetchInitialData } from '../helper/helper';
 import { getPaginatedData, loadMoreData } from '../helper/Pagination';
 import { useFocusEffect } from '@react-navigation/core';
 import { FIREBASE_KEY } from '../env';
+import { PremiumStore } from '../store/Premium';
 
 const ITEMS_PER_PAGE = 30;
 
@@ -37,6 +40,10 @@ const Local = ({ navigation, ThemeStore }) => {
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [chanellsPageShow, setChanellsPage] = useState(false);
+    const [searchText, setSearchText] = useState("");
+    const [countryName, setCountryName] = useState("");
+      const premium = PremiumStore.premium;
+      const { t } = useTranslation();
 
   useEffect(() => {
     const unsubscribeFocus = navigation.addListener('focus', () => {
@@ -75,8 +82,12 @@ const Local = ({ navigation, ThemeStore }) => {
     setLoading(false);
   }, []);
 
-  const fetchData = async (data) => {
-    await fetchInitialData(data, currentPage, setChanells, setLoading, getPaginatedData, ITEMS_PER_PAGE);
+  const fetchData = async (data , defaultCurrentPage) => {
+    let page = currentPage;
+    if (defaultCurrentPage) {
+      page = defaultCurrentPage
+    }
+    await fetchInitialData(data, page, setChanells, setLoading, getPaginatedData, ITEMS_PER_PAGE);
   };
 
 
@@ -86,6 +97,28 @@ const Local = ({ navigation, ThemeStore }) => {
     loadMoreData(currentPage, setCurrentPage, setChanells, getPaginatedData, cacheChanells);
   };
 
+    useEffect(() => {
+      fetchSearchData();
+    }, [searchText]);
+
+      const fetchSearchData = async () => {
+        setLoading(true);
+      
+        if (searchText.length > 0) {
+          let filteredData = cacheChanells
+          .filter(channel =>
+            channel.radio_name.toLowerCase().includes(searchText.toLowerCase())
+          )
+          .sort((a, b) => a.radio_name.localeCompare(b.radio_name));
+    
+        setChanells(filteredData);
+        } else {
+          setCurrentPage(1)
+          await fetchInitialData(cacheChanells, 1, setChanells, setLoading, getPaginatedData, ITEMS_PER_PAGE);
+        }
+      
+        setLoading(false);
+      };
 
 
 
@@ -162,16 +195,45 @@ const Local = ({ navigation, ThemeStore }) => {
     },
   });
 
-  const chanceCountry = async (id) => {
+  const chanceCountry = async (id , name) => {
     setLoading(true)
     Adverts("ca-app-pub-7806664132415144/2672121482");
+    setCurrentPage(1)
     const response = await axios.get(`${FIREBASE_KEY}/category/${id}/stations.json`);
     const data = Object.values(response.data);
     setCacheChanells(data);
-    fetchData(data);
     setChanellsPage(true);
-    setLoading(false);
+    setCountryName(name);
+    
+    fetchData(data , 1).then(() => {
+      if (premium) {
+        setLoading(false);
+      }
+      else {
+        navigation.navigate('Buy');
+        refreshPage();
+      }
+     
+    })
+    
   }
+
+      useEffect(() => {
+        const backAction = () => {
+          if (chanellsPageShow) {
+           refreshPage()
+            return true;
+          }
+          return false;
+        };
+    
+        const backHandler = BackHandler.addEventListener(
+          "hardwareBackPress",
+          backAction
+        );
+    
+        return () => backHandler.remove();
+      }, [chanellsPageShow]);
 
 
 
@@ -200,7 +262,7 @@ const Local = ({ navigation, ThemeStore }) => {
         <Pressable
           style={styles.section_item}
           android_ripple={{ color: '#ccc' }}
-          onPress={() => chanceCountry(item.country_id)}>
+          onPress={() => chanceCountry(item.country_id , item.country_name)}>
           <View style={style.left}>
             <View>
               <Image
@@ -213,14 +275,10 @@ const Local = ({ navigation, ThemeStore }) => {
             <View style={style.description_area}>
               <Text style={style.description_title}>{item.country_name}</Text>
               <Text style={style.description_subtitle}>
-                <Text>
-                  {item.total_radios} radyo mevcuttur
-                </Text>
+              {t("Local.radio_available", { count: Number(item.total_radios) || 0 })}
               </Text>
             </View>
           </View>
-
-
         </Pressable>
       </>
     )
@@ -230,10 +288,16 @@ const Local = ({ navigation, ThemeStore }) => {
     return <RadioList item={item} index={index} length={chanells.length} />;
   };
 
+  const goBack = () => {
+    navigation.goBack()
+  };
+
   const refreshPage = () => {
     setLoading(true)
     Adverts("ca-app-pub-7806664132415144/2672121482");
     setChanellsPage(false)
+    setChanells([])
+    setCacheChanells([])
     setTimeout(() => {
       setLoading(false)
     }, 500);
@@ -243,14 +307,14 @@ const Local = ({ navigation, ThemeStore }) => {
   return (
     <>
       <StatusBar
-        backgroundColor={theme === 'light' ? Color.primaryColor : '#222E35'}
+        backgroundColor={theme === 'light' ? Color.statusBarPrimaryColor : '#222E35'}
         barStyle={'light-content'}
       />
       {
         !chanellsPageShow ? (
-          <Header />
+          <CustomHeader goBack={() => goBack()} />
         ) : (
-          <CustomHeader refreshChanells={() => refreshPage()} />
+          <AllSationHeader refreshChanells={() => refreshPage()} setSearchText={setSearchText} title={countryName} />
         )
       }
       {loading ? (

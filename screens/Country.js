@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useEffect, useState } from "react"
 import { ActivityIndicator, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native"
 import { Color, FontFamily, FontSize } from "../GlobalStyles"
 import IonIcon from 'react-native-vector-icons/Ionicons'
@@ -12,6 +12,7 @@ import axios from "axios"
 import { FIREBASE_KEY } from "../env"
 import {observer, inject} from 'mobx-react';
 import { PlayerStore } from "../store/Player"
+import { PremiumStore } from '../store/Premium';
 
 const App = ({ navigation , ThemeStore }) => {
 
@@ -24,6 +25,7 @@ const App = ({ navigation , ThemeStore }) => {
     }, [navigation]);
 
     const {currentMode} = ThemeStore;
+    const premium = PremiumStore.premium;
 
     const styles = StyleSheet.create({
         content: {
@@ -42,7 +44,7 @@ const App = ({ navigation , ThemeStore }) => {
             paddingBottom: 10,
             borderBottomColor: '#000',
             borderBottomWidth: 0.3,
-            backgroundColor: currentMode === 'light' ? '#fff' : Color.darkPrimaryColor,
+            backgroundColor: currentMode === 'light' ? Color.primaryColor : Color.darkPrimaryColor,
         },
         backButton: {
             flexDirection: 'row',
@@ -52,16 +54,16 @@ const App = ({ navigation , ThemeStore }) => {
 
         backIcon: {
             textAlign: 'center',
-            fontSize: FontSize.size_13xl,
-            color: currentMode === 'light' ? '#000' : '#fff',
+            fontSize: 20,
+            color: '#fff',
             fontFamily: FontFamily.circularStd,
+            paddingVertical: 5,
         },
         headerTitle: {
             marginLeft: 10,
-            fontSize: 22,
+            fontSize: 20,
             fontFamily: FontFamily.circularStd,
-            color: currentMode === 'light' ? '#000' : '#fff',
-            textTransform: 'uppercase'
+            color: '#fff',
         },
         languages: {
             marginTop: 10,
@@ -118,18 +120,23 @@ const App = ({ navigation , ThemeStore }) => {
     
 
     const handleCountryPress = async(CountryId) => {
+        if (premium || DataStore.currentCountryId == CountryId) {
         DataStore.saveCountryId(CountryId)
         DataStore.refreshhomepageChanells = true;
         const response = await axios.get(`${FIREBASE_KEY}/category/${CountryId}/stations.json`);
         const data = Object.values(response.data);
         DataStore.homepageChanells = data;
         navigation.navigate('Home');
+        }
+        else {
+            navigation.navigate('Buy');
+        }
     };
 
     return <>
     <StatusBar
-        backgroundColor={currentMode === 'light' ? Color.white0 : Color.darkPrimaryColor}
-        barStyle={currentMode === 'light' ? 'dark-content' : 'light-content'}
+        backgroundColor={currentMode === 'light' ? Color.statusBarPrimaryColor : Color.darkPrimaryColor}
+        barStyle={'light-content'}
       />
         <View style={styles.header}>
             <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
@@ -149,7 +156,7 @@ const App = ({ navigation , ThemeStore }) => {
                             {CountryCodes.map(CountryCode => (
                                 <View key={country[CountryCode].country_id} >
                                     <Pressable key={country[CountryCode].country_id} style={styles.languagesBtn} onPress={() => handleCountryPress(country[CountryCode].country_id)} android_ripple={{ color: '#ccc' }}>
-                                    {DataStore.currentCountryId === country[CountryCode].country_id ? <MaterialIcons name='radio-button-checked' style={styles.checkIcon} /> : <MaterialIcons name='radio-button-off' style={styles.checkIcon} />}
+                                    {DataStore.currentCountryId == country[CountryCode].country_id ? <MaterialIcons name='radio-button-checked' style={styles.checkIcon} /> : <MaterialIcons name='radio-button-off' style={styles.checkIcon} />}
                                         <Text key={country[CountryCode].country_id} style={styles.languagesTitle}>{country[CountryCode].country_name}</Text>                                     
                                     </Pressable>
                                 </View>

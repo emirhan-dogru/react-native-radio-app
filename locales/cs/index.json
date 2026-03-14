@@ -9,6 +9,7 @@
     "title": "Reklamy"
   },
   "search": {
+    "title": "Hledat",
     "inputPlaceholder": "Co chcete poslouchat?",
     "notFoundTitle": "Nenalezeno",
     "notFoundDescription": "Zkuste znovu hledat s jiným pravopisem nebo klíčovým slovem.",
@@ -19,6 +20,10 @@
   "favorite": {
     "notFoundTitle": "Ještě nemáte žádné oblíbené.",
     "notFoundDescription": "Pomocí srdcových ikon v seznamu můžete přidat svá oblíbená rádia do oblíbených a snadno k nim přistupovat."
+  },
+  "Local": {
+    "radio_available": "1 rádio je k dispozici",
+    "radio_available_plural": "{{count}} rádií je k dispozici"
   },
   "drawer": {
     "allChanellBtn": "Všechna rádia",
@@ -122,7 +127,7 @@
       "subdescription": "Můžete kdykoli zrušit.",
       "button": "Pokračovat"
     },
-    "paySuccess" : "Prémiová služba aktivována"
+    "paySuccess": "Prémiová služba aktivována"
   },
   "sleepModal": {
     "title": "Časovač spánku",
