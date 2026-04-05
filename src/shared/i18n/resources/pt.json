@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Início",
+    "explore": "Explorar",
+    "favorites": "Favoritos",
+    "settings": "Configurações"
+  },
+  "home": {
+    "trending": "Em alta",
+    "popular": "Populares",
+    "yourCountry": "Seu país",
+    "seeAll": "Ver tudo"
+  },
+  "explore": {
+    "title": "Explorar",
+    "countries": "Países",
+    "genres": "Gêneros",
+    "languages": "Idiomas",
+    "stations": "{{count}} estações",
+    "searchCountries": "Pesquisar países"
+  },
+  "search": {
+    "title": "Pesquisar",
+    "placeholder": "Pesquisar estações, gêneros ou países",
+    "recent": "Pesquisas recentes",
+    "clearAll": "Limpar tudo",
+    "noResults": "Sem resultados",
+    "noResultsDesc": "Tente com um termo de pesquisa diferente",
+    "minChars": "Digite pelo menos 2 caracteres"
+  },
+  "favorites": {
+    "title": "Favoritos",
+    "empty": "Sem favoritos",
+    "emptyDesc": "Adicione estações aos seus favoritos para encontrá-las aqui",
+    "explore": "Explorar estações",
+    "removed": "Removido dos favoritos"
+  },
+  "player": {
+    "liveStream": "Ao vivo",
+    "nowPlaying": "Reproduzindo agora",
+    "sleepTimer": "Timer de sono",
+    "share": "Compartilhar",
+    "cast": "Transmitir",
+    "errorTitle": "Erro de reprodução",
+    "errorDesc": "Não foi possível reproduzir esta estação. Por favor, tente novamente mais tarde.",
+    "retry": "Tentar novamente"
+  },
+  "settings": {
+    "title": "Configurações",
+    "appearance": "Aparência",
+    "theme": "Tema",
+    "language": "Idioma",
+    "general": "Geral",
+    "defaultCountry": "País padrão",
+    "about": "Sobre",
+    "version": "Versão",
+    "privacy": "Privacidade",
+    "terms": "Termos de uso",
+    "rateUs": "Avalie-nos",
+    "feedback": "Feedback",
+    "premium": "Premium",
+    "restorePurchases": "Restaurar compras"
+  },
+  "theme": {
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Escuro"
+  },
+  "premium": {
+    "title": "Premium",
+    "subtitle": "Desbloqueie todos os recursos",
+    "feature1": "Sem anúncios",
+    "feature1Desc": "Aproveite uma experiência sem publicidade",
+    "feature2": "Timer de sono",
+    "feature2Desc": "Defina um timer para parar a reprodução automaticamente",
+    "feature3": "Alta qualidade",
+    "feature3Desc": "Ouça com a melhor qualidade disponível",
+    "feature4": "Favoritos ilimitados",
+    "feature4Desc": "Salve quantas estações quiser",
+    "feature5": "Conteúdo exclusivo",
+    "feature5Desc": "Acesse estações e recursos exclusivos",
+    "monthly": "Mensal",
+    "yearly": "Anual",
+    "subscribe": "Assinar",
+    "restore": "Restaurar compras",
+    "termsNote": "A assinatura é renovada automaticamente. Você pode cancelar a qualquer momento nas configurações."
+  },
+  "onboarding": {
+    "selectLanguage": "Escolha seu idioma",
+    "selectLanguageDesc": "Selecione o idioma que deseja usar no aplicativo",
+    "selectCountry": "De onde você é?",
+    "selectCountryDesc": "Primeiro mostraremos estações de rádio do seu país",
+    "continue": "Continuar",
+    "skip": "Pular",
+    "unlockPremium": "Desbloquear Premium",
+    "premiumDesc": "Obtenha a melhor experiência de rádio com recursos premium",
+    "specialOffer": "Oferta por tempo limitado - 7 dias grátis",
+    "tryPremium": "Experimente Premium gratuitamente",
+    "continueFree": "Continuar com versão gratuita"
+  },
+  "sleepTimer": {
+    "title": "Timer de sono",
+    "addMinutes": "+{{count}} min",
+    "cancel": "Cancelar",
+    "remaining": "Restante"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancelar",
+    "retry": "Tentar novamente",
+    "loading": "Carregando...",
+    "error": "Erro",
+    "noConnection": "Sem conexão",
+    "noConnectionDesc": "Verifique sua conexão com a Internet e tente novamente."
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "Reproduzindo agora no seu rádio"
+    },
+    "discover": {
+      "title": "Descubra novidades",
+      "description": "Descubra novas estações e gêneros que podem ser do seu interesse"
+    }
+  }
+}

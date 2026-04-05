@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "G\u0142\u00f3wna",
+    "explore": "Eksploruj",
+    "favorites": "Ulubione",
+    "settings": "Ustawienia"
+  },
+  "home": {
+    "trending": "Na czasie",
+    "popular": "Popularne",
+    "yourCountry": "Tw\u00f3j kraj",
+    "seeAll": "Zobacz wszystko"
+  },
+  "explore": {
+    "title": "Eksploruj",
+    "countries": "Kraje",
+    "genres": "Gatunki",
+    "languages": "J\u0119zyki",
+    "stations": "{{count}} stacji",
+    "searchCountries": "Szukaj kraj\u00f3w"
+  },
+  "search": {
+    "title": "Szukaj",
+    "placeholder": "Szukaj stacji radiowych...",
+    "recent": "Ostatnie",
+    "clearAll": "Wyczy\u015b\u0107 wszystko",
+    "noResults": "Brak wynik\u00f3w",
+    "noResultsDesc": "Spr\u00f3buj zmieni\u0107 wyszukiwane has\u0142o",
+    "minChars": "Wpisz co najmniej 2 znaki"
+  },
+  "favorites": {
+    "title": "Ulubione",
+    "empty": "Brak ulubionych",
+    "emptyDesc": "Dodaj stacje do ulubionych, a pojawi\u0105 si\u0119 tutaj",
+    "explore": "Eksploruj",
+    "removed": "Usuni\u0119to z ulubionych"
+  },
+  "player": {
+    "liveStream": "Na \u017cywo",
+    "nowPlaying": "Teraz odtwarzane",
+    "sleepTimer": "Wy\u0142\u0105cznik czasowy",
+    "share": "Udost\u0119pnij",
+    "cast": "Przesy\u0142aj",
+    "errorTitle": "B\u0142\u0105d odtwarzania",
+    "errorDesc": "Nie mo\u017cna odtworzy\u0107 tej stacji",
+    "retry": "Pon\u00f3w"
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "appearance": "Wygl\u0105d",
+    "theme": "Motyw",
+    "language": "J\u0119zyk",
+    "general": "Og\u00f3lne",
+    "defaultCountry": "Domy\u015blny kraj",
+    "about": "O aplikacji",
+    "version": "Wersja",
+    "privacy": "Polityka prywatno\u015bci",
+    "terms": "Regulamin",
+    "rateUs": "Oce\u0144 nas",
+    "feedback": "Opinia",
+    "premium": "Premium",
+    "restorePurchases": "Przywr\u00f3\u0107 zakupy"
+  },
+  "theme": {
+    "system": "Systemowy",
+    "light": "Jasny",
+    "dark": "Ciemny"
+  },
+  "premium": {
+    "title": "Premium",
+    "subtitle": "Odblokuj wszystkie funkcje",
+    "feature1": "Bez reklam",
+    "feature1Desc": "S\u0142uchaj radia bez reklam",
+    "feature2": "Wysoka jako\u015b\u0107 d\u017awi\u0119ku",
+    "feature2Desc": "S\u0142uchaj w najlepszej jako\u015bci",
+    "feature3": "Wy\u0142\u0105cznik czasowy",
+    "feature3Desc": "Zasypiaj przy ulubionym radiu",
+    "feature4": "Nielimitowane ulubione",
+    "feature4Desc": "Zapisuj dowoln\u0105 liczb\u0119 stacji",
+    "feature5": "Ekskluzywne tre\u015bci",
+    "feature5Desc": "Dost\u0119p do stacji premium",
+    "monthly": "Miesi\u0119czny",
+    "yearly": "Roczny",
+    "subscribe": "Subskrybuj",
+    "restore": "Przywr\u00f3\u0107 zakupy",
+    "termsNote": "Subskrypcja odnawia si\u0119 automatycznie. Mo\u017cna anulowa\u0107 w dowolnym momencie."
+  },
+  "onboarding": {
+    "selectLanguage": "Wybierz sw\u00f3j j\u0119zyk",
+    "selectLanguageDesc": "Wybierz j\u0119zyk, kt\u00f3rego chcesz u\u017cywa\u0107 w aplikacji",
+    "selectCountry": "Sk\u0105d jeste\u015b?",
+    "selectCountryDesc": "Najpierw poka\u017cemy Ci stacje radiowe z Twojego kraju",
+    "continue": "Dalej",
+    "skip": "Pomi\u0144",
+    "unlockPremium": "Odblokuj Premium",
+    "premiumDesc": "Uzyskaj najlepsze do\u015bwiadczenie radiowe z funkcjami premium",
+    "specialOffer": "Ograniczona oferta - 7 dni za darmo",
+    "tryPremium": "Spr\u00f3buj Premium za darmo",
+    "continueFree": "Kontynuuj wersj\u0119 darmo w\u0105"
+  },
+  "sleepTimer": {
+    "title": "Wy\u0142\u0105cznik czasowy",
+    "addMinutes": "+{{count}} min",
+    "cancel": "Anuluj",
+    "remaining": "Pozosta\u0142o"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Anuluj",
+    "retry": "Pon\u00f3w",
+    "loading": "\u0141adowanie...",
+    "error": "B\u0142\u0105d",
+    "noConnection": "Brak po\u0142\u0105czenia",
+    "noConnectionDesc": "Sprawd\u017a po\u0142\u0105czenie z internetem i spr\u00f3buj ponownie"
+  },
+  "notifications": {
+    "radio": {
+      "title": "\ud83c\udfb5 {{channelName}}",
+      "description": "W\u0142a\u015bnie nadaje"
+    },
+    "discover": {
+      "title": "Nowe odkrycia",
+      "description": "Odkryj nowe stacje radiowe"
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Ana Sayfa",
+    "explore": "Keşfet",
+    "favorites": "Favoriler",
+    "settings": "Ayarlar"
+  },
+  "home": {
+    "trending": "Trend",
+    "popular": "En Popüler",
+    "yourCountry": "Ülkeniz",
+    "seeAll": "Tümünü Gör"
+  },
+  "explore": {
+    "title": "Keşfet",
+    "countries": "Ülkeler",
+    "genres": "Türler",
+    "languages": "Diller",
+    "stations": "{{count}} istasyon",
+    "searchCountries": "Ülke ara..."
+  },
+  "search": {
+    "title": "Ara",
+    "placeholder": "Radyo istasyonu ara...",
+    "recent": "Son Aramalar",
+    "clearAll": "Tümünü Temizle",
+    "noResults": "İstasyon bulunamadı",
+    "noResultsDesc": "Farklı bir arama terimi deneyin",
+    "minChars": "En az 2 karakter girin"
+  },
+  "favorites": {
+    "title": "Favoriler",
+    "empty": "Henüz favori yok",
+    "emptyDesc": "Keşfetmeye başlayın ve favori istasyonlarınızı ekleyin",
+    "explore": "İstasyonları Keşfet",
+    "removed": "Favorilerden kaldırıldı"
+  },
+  "player": {
+    "liveStream": "Canlı Yayın",
+    "nowPlaying": "Şimdi Çalıyor",
+    "sleepTimer": "Uyku Zamanlayıcı",
+    "share": "Paylaş",
+    "cast": "Cast",
+    "errorTitle": "Oynatma Hatası",
+    "errorDesc": "Bu istasyon oynatılamıyor. Lütfen başka birini deneyin.",
+    "retry": "Tekrar Dene"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "appearance": "Görünüm",
+    "theme": "Tema",
+    "language": "Dil",
+    "general": "Genel",
+    "defaultCountry": "Varsayılan Ülke",
+    "about": "Hakkında",
+    "version": "Sürüm",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Şartları",
+    "rateUs": "Bizi Değerlendirin",
+    "feedback": "Geri Bildirim Gönder",
+    "premium": "Premium",
+    "restorePurchases": "Satın Alımları Geri Yükle"
+  },
+  "theme": {
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu"
+  },
+  "premium": {
+    "title": "Premium'a Geç",
+    "subtitle": "Tüm özelliklerin kilidini aç",
+    "feature1": "Arka Planda Çalma",
+    "feature1Desc": "Uygulamadan çıktığınızda dinlemeye devam edin",
+    "feature2": "Reklamsız",
+    "feature2Desc": "Kesintisiz dinlemenin keyfini çıkarın",
+    "feature3": "Uyku Zamanlayıcı",
+    "feature3Desc": "Otomatik durdurma zamanlayıcısı ayarlayın",
+    "feature4": "Tüm Ülkeler",
+    "feature4Desc": "Her ülkeden istasyonlara erişin",
+    "feature5": "Chromecast",
+    "feature5Desc": "TV veya hoparlörünüze aktarın",
+    "monthly": "Aylık",
+    "yearly": "Yıllık",
+    "subscribe": "Abone Ol",
+    "restore": "Satın Alımları Geri Yükle",
+    "termsNote": "Abone olarak Kullanım Şartlarımızı kabul etmiş olursunuz"
+  },
+  "onboarding": {
+    "selectLanguage": "Dilinizi Seçin",
+    "selectLanguageDesc": "Uygulamada kullanmak istediğiniz dili seçin",
+    "selectCountry": "Nerelisiniz?",
+    "selectCountryDesc": "Size önce ülkenizdeki radyo istasyonlarını göstereceğiz",
+    "continue": "Devam",
+    "skip": "Atla",
+    "unlockPremium": "Premium'un Kilidini Açın",
+    "premiumDesc": "Premium özelliklerle en iyi radyo deneyimini yaşayın",
+    "specialOffer": "Sınırlı Süre - 7 Gün Ücretsiz Deneme",
+    "tryPremium": "Premium'u Ücretsiz Dene",
+    "continueFree": "Ücretsiz Sürümle Devam Et"
+  },
+  "sleepTimer": {
+    "title": "Uyku Zamanlayıcı",
+    "addMinutes": "+{{count}} dk",
+    "cancel": "Zamanlayıcıyı İptal Et",
+    "remaining": "Kalan"
+  },
+  "common": {
+    "ok": "Tamam",
+    "cancel": "İptal",
+    "retry": "Tekrar Dene",
+    "loading": "Yükleniyor...",
+    "error": "Bir şeyler ters gitti",
+    "noConnection": "İnternet Bağlantısı Yok",
+    "noConnectionDesc": "Lütfen bağlantınızı kontrol edip tekrar deneyin"
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}} dinle",
+      "description": "Kaldığın yerden devam et"
+    },
+    "discover": {
+      "title": "🌍 Yeni İstasyonlar Keşfet",
+      "description": "Dünyanın her yerinden binlerce radyo istasyonunu keşfedin"
+    }
+  }
+}

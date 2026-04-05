@@ -1,0 +1,45 @@
+import {spacing, radii, fontSizes, fontWeights, shadows} from './tokens';
+import type {AppTheme} from './lightTheme';
+
+export const darkTheme: AppTheme = {
+  dark: true,
+  colors: {
+    primary: '#60A5FA',
+    primaryDark: '#3B82F6',
+    primaryLight: '#1E3A5F',
+    secondary: '#A78BFA',
+    accent: '#FBBF24',
+    background: '#0F172A',
+    surface: '#1E293B',
+    surfaceVariant: '#334155',
+    card: '#1E293B',
+    text: '#F1F5F9',
+    textSecondary: '#94A3B8',
+    textTertiary: '#64748B',
+    border: '#334155',
+    borderLight: '#1E293B',
+    error: '#F87171',
+    success: '#4ADE80',
+    warning: '#FBBF24',
+    skeleton: '#334155',
+    playerBar: '#1E293B',
+    playerBarText: '#F1F5F9',
+    playerBarTextSecondary: '#64748B',
+    tabBar: '#0F172A',
+    tabBarBorder: '#1E293B',
+    overlay: 'rgba(0,0,0,0.7)',
+    gradient: {
+      start: '#3B82F6',
+      end: '#7C3AED',
+    },
+    premium: {
+      start: '#FBBF24',
+      end: '#F87171',
+    },
+  },
+  spacing,
+  radii,
+  fontSizes,
+  fontWeights,
+  shadows,
+};

@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Ana Səhifə",
+    "explore": "Kəşf Et",
+    "favorites": "Sevimlilər",
+    "settings": "Parametrlər"
+  },
+  "home": {
+    "trending": "Trend Olanlar",
+    "popular": "Ən Populyar",
+    "yourCountry": "Sizin Ölkəniz",
+    "seeAll": "Hamısına Bax"
+  },
+  "explore": {
+    "title": "Kəşf Et",
+    "countries": "Ölkələr",
+    "genres": "Janrlar",
+    "languages": "Dillər",
+    "stations": "{{count}} stansiya",
+    "searchCountries": "Ölkələrdə axtar..."
+  },
+  "search": {
+    "title": "Axtar",
+    "placeholder": "Radio stansiyalarını axtar...",
+    "recent": "Son Axtarışlar",
+    "clearAll": "Hamısını Sil",
+    "noResults": "Stansiya tapılmadı",
+    "noResultsDesc": "Başqa axtarış sözü yoxlayın",
+    "minChars": "Ən azı 2 simvol daxil edin"
+  },
+  "favorites": {
+    "title": "Sevimlilər",
+    "empty": "Hələ sevimli yoxdur",
+    "emptyDesc": "Kəşf etməyə başlayın və stansiyaları sevimlilərinizə əlavə edin",
+    "explore": "Stansiyaları Kəşf Et",
+    "removed": "Sevimlilərdən silindi"
+  },
+  "player": {
+    "liveStream": "Canlı Yayım",
+    "nowPlaying": "İndi Oxuyur",
+    "sleepTimer": "Yuxu Taymerı",
+    "share": "Paylaş",
+    "cast": "Yayımla",
+    "errorTitle": "Oxutma Xətası",
+    "errorDesc": "Bu stansiyanı oxutmaq mümkün olmadı. Zəhmət olmasa başqasını yoxlayın.",
+    "retry": "Yenidən Cəhd Et"
+  },
+  "settings": {
+    "title": "Parametrlər",
+    "appearance": "Görünüş",
+    "theme": "Tema",
+    "language": "Dil",
+    "general": "Ümumi",
+    "defaultCountry": "Standart Ölkə",
+    "about": "Haqqında",
+    "version": "Versiya",
+    "privacy": "Məxfilik Siyasəti",
+    "terms": "İstifadə Şərtləri",
+    "rateUs": "Bizi Qiymətləndirin",
+    "feedback": "Rəy Göndərin",
+    "premium": "Premium",
+    "restorePurchases": "Alışları Bərpa Et"
+  },
+  "theme": {
+    "system": "Sistem",
+    "light": "İşıqlı",
+    "dark": "Qaranlıq"
+  },
+  "premium": {
+    "title": "Premium Keçin",
+    "subtitle": "Bütün xüsusiyyətləri açın",
+    "feature1": "Arxa Fon Oxutması",
+    "feature1Desc": "Tətbiqdən çıxanda dinləməyə davam edin",
+    "feature2": "Reklamsız",
+    "feature2Desc": "Fasiləsiz dinləmənin dadını çıxarın",
+    "feature3": "Yuxu Taymerı",
+    "feature3Desc": "Oxutmanı avtomatik dayandırmaq üçün taymer qurun",
+    "feature4": "Bütün Ölkələr",
+    "feature4Desc": "Hər ölkədən stansiyalara daxil olun",
+    "feature5": "Chromecast",
+    "feature5Desc": "Televizora və ya dinamiklərə yayımlayın",
+    "monthly": "Aylıq",
+    "yearly": "İllik",
+    "subscribe": "Abunə Ol",
+    "restore": "Alışları Bərpa Et",
+    "termsNote": "Abunə olaraq İstifadə Şərtlərimizi qəbul edirsiniz"
+  },
+  "onboarding": {
+    "selectLanguage": "Dilinizi Seçin",
+    "selectLanguageDesc": "Tətbiqində istifadə etmək istədiyiniz dili seçin",
+    "selectCountry": "Siz Haradan Sınız?",
+    "selectCountryDesc": "Sizə əvvəlcə ülkənizdəki radio stansiyalarını göstərəcəyik",
+    "continue": "Davam Et",
+    "skip": "Keç",
+    "unlockPremium": "Premium Açın",
+    "premiumDesc": "Premium xüsusiyyətlərlə mükəmməl radio təcrübəsi alın",
+    "specialOffer": "Məhdud Müddət - 7 Gün Pulsuz Sınaq",
+    "tryPremium": "Premium Pulsuz Sınayın",
+    "continueFree": "Pulsuz Versiya ilə Davam Et"
+  },
+  "sleepTimer": {
+    "title": "Yuxu Taymerı",
+    "addMinutes": "+{{count}} dəq",
+    "cancel": "Taymeri Ləğv Et",
+    "remaining": "Qalan"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Ləğv Et",
+    "retry": "Yenidən Cəhd Et",
+    "loading": "Yüklənir...",
+    "error": "Xəta baş verdi",
+    "noConnection": "İnternet Bağlantısı Yoxdur",
+    "noConnectionDesc": "Zəhmət olmasa bağlantınızı yoxlayın və yenidən cəhd edin"
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "Qaldığınız yerdən davam edin"
+    },
+    "discover": {
+      "title": "🌍 Yeni Stansiyalar Kəşf Edin",
+      "description": "Dünyanın hər yerindən minlərlə radio stansiyasını kəşf edin"
+    }
+  }
+}

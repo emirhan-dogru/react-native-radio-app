@@ -1,0 +1,14 @@
+diff --git a/node_modules/react-native-worklets/android/build.gradle b/node_modules/react-native-worklets/android/build.gradle
+index 61c565b..0c15d48 100644
+--- a/node_modules/react-native-worklets/android/build.gradle
++++ b/node_modules/react-native-worklets/android/build.gradle
+@@ -210,8 +210,8 @@ android {
+     }
+     externalNativeBuild {
+         cmake {
+-            version = System.getenv("CMAKE_VERSION") ?: "3.22.1"
+             path "CMakeLists.txt"
++            version "3.31.6"
+         }
+     }
+     buildTypes {

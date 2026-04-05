@@ -64,3 +64,18 @@ yarn-error.log
 
 # # testing
 # /coverage
+
+# Gradle
+.gradle/
+**/build/
+android/.gradle/
+android/build/
+android/app/build/
+
+# Android build
+android/build/
+android/app/build/
+
+# Native build (C++)
+android/.cxx/
+**/.cxx/

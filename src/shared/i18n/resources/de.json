@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Startseite",
+    "explore": "Entdecken",
+    "favorites": "Favoriten",
+    "settings": "Einstellungen"
+  },
+  "home": {
+    "trending": "Im Trend",
+    "popular": "Beliebt",
+    "yourCountry": "Dein Land",
+    "seeAll": "Alle anzeigen"
+  },
+  "explore": {
+    "title": "Entdecken",
+    "countries": "Länder",
+    "genres": "Genres",
+    "languages": "Sprachen",
+    "stations": "{{count}} Sender",
+    "searchCountries": "Länder durchsuchen"
+  },
+  "search": {
+    "title": "Suche",
+    "placeholder": "Sender, Genres oder Länder suchen",
+    "recent": "Zuletzt gesucht",
+    "clearAll": "Alle löschen",
+    "noResults": "Keine Ergebnisse",
+    "noResultsDesc": "Versuche es mit einem anderen Suchbegriff",
+    "minChars": "Gib mindestens 2 Zeichen ein"
+  },
+  "favorites": {
+    "title": "Favoriten",
+    "empty": "Keine Favoriten",
+    "emptyDesc": "Füge Sender zu deinen Favoriten hinzu, um sie hier zu sehen",
+    "explore": "Sender entdecken",
+    "removed": "Aus Favoriten entfernt"
+  },
+  "player": {
+    "liveStream": "Livestream",
+    "nowPlaying": "Läuft gerade",
+    "sleepTimer": "Schlaf-Timer",
+    "share": "Teilen",
+    "cast": "Übertragen",
+    "errorTitle": "Wiedergabefehler",
+    "errorDesc": "Dieser Sender kann nicht wiedergegeben werden. Bitte versuche es später erneut.",
+    "retry": "Erneut versuchen"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "appearance": "Erscheinungsbild",
+    "theme": "Design",
+    "language": "Sprache",
+    "general": "Allgemein",
+    "defaultCountry": "Standardland",
+    "about": "Über",
+    "version": "Version",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "rateUs": "Bewerte uns",
+    "feedback": "Feedback",
+    "premium": "Premium",
+    "restorePurchases": "Käufe wiederherstellen"
+  },
+  "theme": {
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "premium": {
+    "title": "Premium",
+    "subtitle": "Schalte alle Funktionen frei",
+    "feature1": "Keine Werbung",
+    "feature1Desc": "Genieße ein werbefreies Erlebnis",
+    "feature2": "Schlaf-Timer",
+    "feature2Desc": "Stelle einen Timer zum automatischen Stoppen ein",
+    "feature3": "Hohe Qualität",
+    "feature3Desc": "Höre in der besten verfügbaren Qualität",
+    "feature4": "Unbegrenzte Favoriten",
+    "feature4Desc": "Speichere so viele Sender wie du möchtest",
+    "feature5": "Exklusive Inhalte",
+    "feature5Desc": "Zugang zu exklusiven Sendern und Funktionen",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "subscribe": "Abonnieren",
+    "restore": "Käufe wiederherstellen",
+    "termsNote": "Das Abonnement verlängert sich automatisch. Du kannst jederzeit in den Einstellungen kündigen."
+  },
+  "onboarding": {
+    "selectLanguage": "Wähle Deine Sprache",
+    "selectLanguageDesc": "Wähle die Sprache, die du in der App verwenden möchtest",
+    "selectCountry": "Woher kommst du?",
+    "selectCountryDesc": "Wir zeigen dir zuerst Sender aus deinem Land",
+    "continue": "Weiter",
+    "skip": "Überspringen",
+    "unlockPremium": "Premium freischalten",
+    "premiumDesc": "Erlebe ultimatives Radio mit Premium-Funktionen",
+    "specialOffer": "Begrenzte Zeit - 7 Tage kostenlos",
+    "tryPremium": "Premium kostenlos testen",
+    "continueFree": "Mit kostenloser Version fortfahren"
+  },
+  "sleepTimer": {
+    "title": "Schlaf-Timer",
+    "addMinutes": "+{{count}} Min.",
+    "cancel": "Abbrechen",
+    "remaining": "Verbleibend"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Abbrechen",
+    "retry": "Erneut versuchen",
+    "loading": "Wird geladen...",
+    "error": "Fehler",
+    "noConnection": "Keine Verbindung",
+    "noConnectionDesc": "Bitte überprüfe deine Internetverbindung und versuche es erneut."
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "Läuft gerade auf deinem Radio"
+    },
+    "discover": {
+      "title": "Neues entdecken",
+      "description": "Entdecke neue Sender und Genres, die dir gefallen könnten"
+    }
+  }
+}

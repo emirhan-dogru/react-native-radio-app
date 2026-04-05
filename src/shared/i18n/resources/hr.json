@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Početna",
+    "explore": "Istraži",
+    "favorites": "Favoriti",
+    "settings": "Postavke"
+  },
+  "home": {
+    "trending": "U trendu",
+    "popular": "Najpopularnije",
+    "yourCountry": "Vaša zemlja",
+    "seeAll": "Prikaži sve"
+  },
+  "explore": {
+    "title": "Istraži",
+    "countries": "Države",
+    "genres": "Žanrovi",
+    "languages": "Jezici",
+    "stations": "{{count}} postaja",
+    "searchCountries": "Pretraži države..."
+  },
+  "search": {
+    "title": "Pretraži",
+    "placeholder": "Pretraži radio postaje...",
+    "recent": "Nedavna pretraživanja",
+    "clearAll": "Obriši sve",
+    "noResults": "Nema pronađenih postaja",
+    "noResultsDesc": "Pokušajte s drugim pojmom za pretraživanje",
+    "minChars": "Unesite najmanje 2 znaka"
+  },
+  "favorites": {
+    "title": "Favoriti",
+    "empty": "Još nema favorita",
+    "emptyDesc": "Počnite istraživati i dodajte postaje u favorite",
+    "explore": "Istraži postaje",
+    "removed": "Uklonjeno iz favorita"
+  },
+  "player": {
+    "liveStream": "Prijenos uživo",
+    "nowPlaying": "Trenutno svira",
+    "sleepTimer": "Mjerač za spavanje",
+    "share": "Podijeli",
+    "cast": "Emitiraj",
+    "errorTitle": "Greška reprodukcije",
+    "errorDesc": "Nije moguće reproducirati ovu postaju. Molimo pokušajte drugu.",
+    "retry": "Pokušaj ponovo"
+  },
+  "settings": {
+    "title": "Postavke",
+    "appearance": "Izgled",
+    "theme": "Tema",
+    "language": "Jezik",
+    "general": "Općenito",
+    "defaultCountry": "Zadana država",
+    "about": "O aplikaciji",
+    "version": "Verzija",
+    "privacy": "Pravila privatnosti",
+    "terms": "Uvjeti korištenja",
+    "rateUs": "Ocijenite nas",
+    "feedback": "Pošaljite povratne informacije",
+    "premium": "Premium",
+    "restorePurchases": "Vrati kupnje"
+  },
+  "theme": {
+    "system": "Sustavna",
+    "light": "Svijetla",
+    "dark": "Tamna"
+  },
+  "premium": {
+    "title": "Nadogradite na Premium",
+    "subtitle": "Otključajte sve značajke",
+    "feature1": "Reprodukcija u pozadini",
+    "feature1Desc": "Nastavite slušati kada napustite aplikaciju",
+    "feature2": "Bez reklama",
+    "feature2Desc": "Uživajte u neprekinutom slušanju",
+    "feature3": "Mjerač za spavanje",
+    "feature3Desc": "Postavite mjerač za automatsko zaustavljanje reprodukcije",
+    "feature4": "Sve države",
+    "feature4Desc": "Pristupite postajama iz svih država",
+    "feature5": "Chromecast",
+    "feature5Desc": "Emitirajte na televizor ili zvučnike",
+    "monthly": "Mjesečno",
+    "yearly": "Godišnje",
+    "subscribe": "Pretplatite se",
+    "restore": "Vrati kupnje",
+    "termsNote": "Pretplatom prihvaćate naše Uvjete korištenja"
+  },
+  "onboarding": {
+    "selectLanguage": "Odaberite svoj jezik",
+    "selectLanguageDesc": "Odaberite jezik koji želite koristiti u aplikaciji",
+    "selectCountry": "Odakle ste?",
+    "selectCountryDesc": "Prvo ćemo vam pokazati radio postaje iz vaše zemlje",
+    "continue": "Nastavi",
+    "skip": "Preskoči",
+    "unlockPremium": "Otključajte Premium",
+    "premiumDesc": "Doživite najbolje radio iskustvo s premium značajkama",
+    "specialOffer": "Ograničena ponuda - 7 dana besplatno",
+    "tryPremium": "Pokušajte Premium besplatno",
+    "continueFree": "Nastavi s besplatnom verzijom"
+  },
+  "sleepTimer": {
+    "title": "Mjerač za spavanje",
+    "addMinutes": "+{{count}} min",
+    "cancel": "Otkaži mjerač",
+    "remaining": "Preostalo"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Otkaži",
+    "retry": "Pokušaj ponovo",
+    "loading": "Učitavanje...",
+    "error": "Nešto je pošlo po krivu",
+    "noConnection": "Nema internetske veze",
+    "noConnectionDesc": "Molimo provjerite vezu i pokušajte ponovo"
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "Nastavite gdje ste stali"
+    },
+    "discover": {
+      "title": "🌍 Otkrijte nove postaje",
+      "description": "Istražite tisuće radio postaja iz cijelog svijeta"
+    }
+  }
+}

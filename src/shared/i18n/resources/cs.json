@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Domů",
+    "explore": "Prozkoumat",
+    "favorites": "Oblíbené",
+    "settings": "Nastavení"
+  },
+  "home": {
+    "trending": "Právě populární",
+    "popular": "Nejoblíbenější",
+    "yourCountry": "Vaše země",
+    "seeAll": "Zobrazit vše"
+  },
+  "explore": {
+    "title": "Prozkoumat",
+    "countries": "Země",
+    "genres": "Žánry",
+    "languages": "Jazyky",
+    "stations": "{{count}} stanic",
+    "searchCountries": "Hledat země..."
+  },
+  "search": {
+    "title": "Hledat",
+    "placeholder": "Hledat rozhlasové stanice...",
+    "recent": "Nedávná hledání",
+    "clearAll": "Vymazat vše",
+    "noResults": "Žádné stanice nenalezeny",
+    "noResultsDesc": "Zkuste jiný hledaný výraz",
+    "minChars": "Zadejte alespoň 2 znaky"
+  },
+  "favorites": {
+    "title": "Oblíbené",
+    "empty": "Zatím žádné oblíbené",
+    "emptyDesc": "Začněte prozkoumávat a přidejte stanice do oblíbených",
+    "explore": "Prozkoumat stanice",
+    "removed": "Odebráno z oblíbených"
+  },
+  "player": {
+    "liveStream": "Živé vysílání",
+    "nowPlaying": "Právě hraje",
+    "sleepTimer": "Časovač vypnutí",
+    "share": "Sdílet",
+    "cast": "Přenášet",
+    "errorTitle": "Chyba přehrávání",
+    "errorDesc": "Tuto stanici nelze přehrát. Zkuste prosím jinou.",
+    "retry": "Zkusit znovu"
+  },
+  "settings": {
+    "title": "Nastavení",
+    "appearance": "Vzhled",
+    "theme": "Motiv",
+    "language": "Jazyk",
+    "general": "Obecné",
+    "defaultCountry": "Výchozí země",
+    "about": "O aplikaci",
+    "version": "Verze",
+    "privacy": "Zásady ochrany osobních údajů",
+    "terms": "Podmínky služby",
+    "rateUs": "Ohodnoťte nás",
+    "feedback": "Odeslat zpětnou vazbu",
+    "premium": "Premium",
+    "restorePurchases": "Obnovit nákupy"
+  },
+  "theme": {
+    "system": "Systémový",
+    "light": "Světlý",
+    "dark": "Tmavý"
+  },
+  "premium": {
+    "title": "Přejít na Premium",
+    "subtitle": "Odemkněte všechny funkce",
+    "feature1": "Přehrávání na pozadí",
+    "feature1Desc": "Poslouchejte i po opuštění aplikace",
+    "feature2": "Bez reklam",
+    "feature2Desc": "Užijte si nepřerušovaný poslech",
+    "feature3": "Časovač vypnutí",
+    "feature3Desc": "Nastavte časovač pro automatické zastavení přehrávání",
+    "feature4": "Všechny země",
+    "feature4Desc": "Přístup ke stanicím ze všech zemí",
+    "feature5": "Chromecast",
+    "feature5Desc": "Přenášejte na televizi nebo reproduktory",
+    "monthly": "Měsíční",
+    "yearly": "Roční",
+    "subscribe": "Předplatit",
+    "restore": "Obnovit nákupy",
+    "termsNote": "Přihlášením k odběru souhlasíte s našimi Podmínkami služby"
+  },
+  "onboarding": {
+    "selectLanguage": "Vyberte svůj jazyk",
+    "selectLanguageDesc": "Vyberte jazyk, který chcete v aplikaci používat",
+    "selectCountry": "Odkud jste?",
+    "selectCountryDesc": "Nejdříve vám ukážeme rozhlasové stanice z vaší země",
+    "continue": "Pokračovat",
+    "skip": "Přeskočit",
+    "unlockPremium": "Odemknout Premium",
+    "premiumDesc": "Získejte vrcholný zážitek z rádia s prémiovými funkcemi",
+    "specialOffer": "Omezená nabídka - 7 dní zdarma",
+    "tryPremium": "Vyzkoušejte Premium zdarma",
+    "continueFree": "Pokračovat s bezplatnou verzí"
+  },
+  "sleepTimer": {
+    "title": "Časovač vypnutí",
+    "addMinutes": "+{{count}} min",
+    "cancel": "Zrušit časovač",
+    "remaining": "Zbývá"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Zrušit",
+    "retry": "Zkusit znovu",
+    "loading": "Načítání...",
+    "error": "Něco se pokazilo",
+    "noConnection": "Žádné internetové připojení",
+    "noConnectionDesc": "Zkontrolujte prosím připojení a zkuste to znovu"
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "Pokračujte tam, kde jste skončili"
+    },
+    "discover": {
+      "title": "🌍 Objevte nové stanice",
+      "description": "Prozkoumejte tisíce rozhlasových stanic z celého světa"
+    }
+  }
+}

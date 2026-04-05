@@ -2,7 +2,6 @@
   "name": "RadioApp",
   "displayName": "RadioApp",
   "react-native-google-mobile-ads": {
-    "android_app_id": "ca-app-pub-7806664132415144~7943803779",
-    "ios_app_id": "ca-app-pub-xxxxxxxx~xxxxxxxx"
+    "android_app_id": "ca-app-pub-7806664132415144~7943803779"
   }
 }

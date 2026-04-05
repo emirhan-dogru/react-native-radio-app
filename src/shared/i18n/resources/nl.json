@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Home",
+    "explore": "Ontdekken",
+    "favorites": "Favorieten",
+    "settings": "Instellingen"
+  },
+  "home": {
+    "trending": "Trending",
+    "popular": "Meest populair",
+    "yourCountry": "Jouw land",
+    "seeAll": "Alles bekijken"
+  },
+  "explore": {
+    "title": "Ontdekken",
+    "countries": "Landen",
+    "genres": "Genres",
+    "languages": "Talen",
+    "stations": "{{count}} zenders",
+    "searchCountries": "Landen zoeken..."
+  },
+  "search": {
+    "title": "Zoeken",
+    "placeholder": "Radiozenders zoeken...",
+    "recent": "Recente zoekopdrachten",
+    "clearAll": "Alles wissen",
+    "noResults": "Geen zenders gevonden",
+    "noResultsDesc": "Probeer een andere zoekterm",
+    "minChars": "Typ minstens 2 tekens"
+  },
+  "favorites": {
+    "title": "Favorieten",
+    "empty": "Nog geen favorieten",
+    "emptyDesc": "Begin met ontdekken en voeg zenders toe aan je favorieten",
+    "explore": "Zenders ontdekken",
+    "removed": "Verwijderd uit favorieten"
+  },
+  "player": {
+    "liveStream": "Live-uitzending",
+    "nowPlaying": "Nu aan het spelen",
+    "sleepTimer": "Slaaptimer",
+    "share": "Delen",
+    "cast": "Casten",
+    "errorTitle": "Afspeelfout",
+    "errorDesc": "Kan deze zender niet afspelen. Probeer een andere.",
+    "retry": "Opnieuw proberen"
+  },
+  "settings": {
+    "title": "Instellingen",
+    "appearance": "Uiterlijk",
+    "theme": "Thema",
+    "language": "Taal",
+    "general": "Algemeen",
+    "defaultCountry": "Standaardland",
+    "about": "Over",
+    "version": "Versie",
+    "privacy": "Privacybeleid",
+    "terms": "Servicevoorwaarden",
+    "rateUs": "Beoordeel ons",
+    "feedback": "Feedback versturen",
+    "premium": "Premium",
+    "restorePurchases": "Aankopen herstellen"
+  },
+  "theme": {
+    "system": "Systeem",
+    "light": "Licht",
+    "dark": "Donker"
+  },
+  "premium": {
+    "title": "Ga Premium",
+    "subtitle": "Ontgrendel alle functies",
+    "feature1": "Afspelen op achtergrond",
+    "feature1Desc": "Blijf luisteren wanneer je de app verlaat",
+    "feature2": "Geen advertenties",
+    "feature2Desc": "Geniet van ononderbroken luisteren",
+    "feature3": "Slaaptimer",
+    "feature3Desc": "Stel een timer in om het afspelen automatisch te stoppen",
+    "feature4": "Alle landen",
+    "feature4Desc": "Toegang tot zenders uit elk land",
+    "feature5": "Chromecast",
+    "feature5Desc": "Cast naar je tv of speakers",
+    "monthly": "Maandelijks",
+    "yearly": "Jaarlijks",
+    "subscribe": "Abonneren",
+    "restore": "Aankopen herstellen",
+    "termsNote": "Door je te abonneren ga je akkoord met onze Servicevoorwaarden"
+  },
+  "onboarding": {
+    "selectLanguage": "Kies je taal",
+    "selectLanguageDesc": "Selecteer de taal die je in de app wilt gebruiken",
+    "selectCountry": "Waar kom je vandaan?",
+    "selectCountryDesc": "We tonen je eerst radiozenders uit jouw land",
+    "continue": "Doorgaan",
+    "skip": "Overslaan",
+    "unlockPremium": "Premium ontgrendelen",
+    "premiumDesc": "Krijg de ultieme radio-ervaring met premium functies",
+    "specialOffer": "Beperkt aanbod - 7 dagen gratis",
+    "tryPremium": "Probeer Premium gratis",
+    "continueFree": "Doorgaan met gratis versie"
+  },
+  "sleepTimer": {
+    "title": "Slaaptimer",
+    "addMinutes": "+{{count}} min",
+    "cancel": "Timer annuleren",
+    "remaining": "Resterend"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Annuleren",
+    "retry": "Opnieuw proberen",
+    "loading": "Laden...",
+    "error": "Er is iets misgegaan",
+    "noConnection": "Geen internetverbinding",
+    "noConnectionDesc": "Controleer je verbinding en probeer het opnieuw"
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "Ga verder waar je gebleven was"
+    },
+    "discover": {
+      "title": "🌍 Ontdek nieuwe zenders",
+      "description": "Verken duizenden radiozenders van over de hele wereld"
+    }
+  }
+}

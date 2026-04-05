@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "\u9996\u9875",
+    "explore": "\u63a2\u7d22",
+    "favorites": "\u6536\u85cf",
+    "settings": "\u8bbe\u7f6e"
+  },
+  "home": {
+    "trending": "\u70ed\u95e8\u8d8b\u52bf",
+    "popular": "\u70ed\u95e8",
+    "yourCountry": "\u4f60\u7684\u56fd\u5bb6",
+    "seeAll": "\u67e5\u770b\u5168\u90e8"
+  },
+  "explore": {
+    "title": "\u63a2\u7d22",
+    "countries": "\u56fd\u5bb6",
+    "genres": "\u6d41\u6d3e",
+    "languages": "\u8bed\u8a00",
+    "stations": "{{count}} \u4e2a\u7535\u53f0",
+    "searchCountries": "\u641c\u7d22\u56fd\u5bb6"
+  },
+  "search": {
+    "title": "\u641c\u7d22",
+    "placeholder": "\u641c\u7d22\u5e7f\u64ad\u7535\u53f0...",
+    "recent": "\u6700\u8fd1",
+    "clearAll": "\u6e05\u9664\u5168\u90e8",
+    "noResults": "\u65e0\u7ed3\u679c",
+    "noResultsDesc": "\u8bf7\u5c1d\u8bd5\u4e0d\u540c\u7684\u641c\u7d22\u5173\u952e\u8bcd",
+    "minChars": "\u8bf7\u8f93\u5165\u81f3\u5c112\u4e2a\u5b57\u7b26"
+  },
+  "favorites": {
+    "title": "\u6536\u85cf",
+    "empty": "\u6682\u65e0\u6536\u85cf",
+    "emptyDesc": "\u6dfb\u52a0\u6536\u85cf\u7684\u7535\u53f0\u5c06\u663e\u793a\u5728\u8fd9\u91cc",
+    "explore": "\u53bb\u63a2\u7d22",
+    "removed": "\u5df2\u4ece\u6536\u85cf\u4e2d\u79fb\u9664"
+  },
+  "player": {
+    "liveStream": "\u76f4\u64ad",
+    "nowPlaying": "\u6b63\u5728\u64ad\u653e",
+    "sleepTimer": "\u7761\u7720\u5b9a\u65f6\u5668",
+    "share": "\u5206\u4eab",
+    "cast": "\u6295\u5c4f",
+    "errorTitle": "\u64ad\u653e\u9519\u8bef",
+    "errorDesc": "\u65e0\u6cd5\u64ad\u653e\u6b64\u7535\u53f0",
+    "retry": "\u91cd\u8bd5"
+  },
+  "settings": {
+    "title": "\u8bbe\u7f6e",
+    "appearance": "\u5916\u89c2",
+    "theme": "\u4e3b\u9898",
+    "language": "\u8bed\u8a00",
+    "general": "\u901a\u7528",
+    "defaultCountry": "\u9ed8\u8ba4\u56fd\u5bb6",
+    "about": "\u5173\u4e8e",
+    "version": "\u7248\u672c",
+    "privacy": "\u9690\u79c1\u653f\u7b56",
+    "terms": "\u4f7f\u7528\u6761\u6b3e",
+    "rateUs": "\u7ed9\u6211\u4eec\u8bc4\u5206",
+    "feedback": "\u53cd\u9988",
+    "premium": "\u9ad8\u7ea7\u7248",
+    "restorePurchases": "\u6062\u590d\u8d2d\u4e70"
+  },
+  "theme": {
+    "system": "\u8ddf\u968f\u7cfb\u7edf",
+    "light": "\u6d45\u8272",
+    "dark": "\u6df1\u8272"
+  },
+  "premium": {
+    "title": "\u9ad8\u7ea7\u7248",
+    "subtitle": "\u89e3\u9501\u6240\u6709\u529f\u80fd",
+    "feature1": "\u65e0\u5e7f\u544a",
+    "feature1Desc": "\u65e0\u5e7f\u544a\u5e72\u6270\uff0c\u5c3d\u60c5\u4eab\u53d7\u5e7f\u64ad",
+    "feature2": "\u9ad8\u97f3\u8d28",
+    "feature2Desc": "\u4ee5\u6700\u4f73\u97f3\u8d28\u6536\u542c",
+    "feature3": "\u7761\u7720\u5b9a\u65f6\u5668",
+    "feature3Desc": "\u4f34\u7740\u559c\u6b22\u7684\u5e7f\u64ad\u5165\u7761",
+    "feature4": "\u65e0\u9650\u6536\u85cf",
+    "feature4Desc": "\u6536\u85cf\u4efb\u610f\u6570\u91cf\u7684\u7535\u53f0",
+    "feature5": "\u72ec\u5bb6\u5185\u5bb9",
+    "feature5Desc": "\u8bbf\u95ee\u9ad8\u7ea7\u7535\u53f0",
+    "monthly": "\u6708\u4ed8",
+    "yearly": "\u5e74\u4ed8",
+    "subscribe": "\u8ba2\u9605",
+    "restore": "\u6062\u590d\u8d2d\u4e70",
+    "termsNote": "\u8ba2\u9605\u5c06\u81ea\u52a8\u7eed\u671f\u3002\u60a8\u53ef\u4ee5\u968f\u65f6\u53d6\u6d88\u3002"
+  },
+  "onboarding": {
+    "selectLanguage": "\u9009\u62e9\u4f60\u7684\u8bed\u8a00",
+    "selectLanguageDesc": "\u4e0a\u4f20\u8bed\u8a00\uff0c\u4e3a\u5e94\u7528\u7a0b\u5e8f\u4f7f\u7528",
+    "selectCountry": "\u4f60\u6765\u81ea\u4f55\u5730\uff1f",
+    "selectCountryDesc": "\u6211\u4eec\u4f1a\u4f18\u5148\u663e\u793a\u4f60\u6240\u5728\u56fd\u5bb6\u7684\u7f51\u7edc\u7535\u53f0",
+    "continue": "\u7ee7\u7eed",
+    "skip": "\u8df3\u8fc7",
+    "unlockPremium": "\u89e3\u9501\u9ad8\u7ea7\u7248",
+    "premiumDesc": "\u4f7f\u7528\u9ad8\u7ea7\u6548\u80fd\u4f53\u9a13\u4e00\u6b21\u4e0d\u8cfc\u65e0\u5e73\u53f0\u7684\u5e7f\u64ad",
+    "specialOffer": "\u95f2\u6642\u63d0\u4f9b - 7 \u5929\u514d\u8cbb\u8bd5\u7528",
+    "tryPremium": "\u8bd5\u7528\u9ad8\u7ea7\u7248\uff08\u514d\u8cbb\uff09",
+    "continueFree": "\u9700\u6c42\u7387\u7684\u514d\u8cbb\u8f6f\u4ef6"
+  },
+  "sleepTimer": {
+    "title": "\u7761\u7720\u5b9a\u65f6\u5668",
+    "addMinutes": "+{{count}} \u5206\u949f",
+    "cancel": "\u53d6\u6d88",
+    "remaining": "\u5269\u4f59\u65f6\u95f4"
+  },
+  "common": {
+    "ok": "\u786e\u5b9a",
+    "cancel": "\u53d6\u6d88",
+    "retry": "\u91cd\u8bd5",
+    "loading": "\u52a0\u8f7d\u4e2d...",
+    "error": "\u9519\u8bef",
+    "noConnection": "\u65e0\u7f51\u7edc\u8fde\u63a5",
+    "noConnectionDesc": "\u8bf7\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u5e76\u91cd\u8bd5"
+  },
+  "notifications": {
+    "radio": {
+      "title": "\ud83c\udfb5 {{channelName}}",
+      "description": "\u6b63\u5728\u64ad\u51fa"
+    },
+    "discover": {
+      "title": "\u65b0\u53d1\u73b0",
+      "description": "\u53d1\u73b0\u65b0\u7684\u5e7f\u64ad\u7535\u53f0"
+    }
+  }
+}

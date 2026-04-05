@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Accueil",
+    "explore": "Explorer",
+    "favorites": "Favoris",
+    "settings": "Paramètres"
+  },
+  "home": {
+    "trending": "Tendances",
+    "popular": "Populaires",
+    "yourCountry": "Votre pays",
+    "seeAll": "Tout voir"
+  },
+  "explore": {
+    "title": "Explorer",
+    "countries": "Pays",
+    "genres": "Genres",
+    "languages": "Langues",
+    "stations": "{{count}} stations",
+    "searchCountries": "Rechercher des pays"
+  },
+  "search": {
+    "title": "Recherche",
+    "placeholder": "Rechercher des stations, genres ou pays",
+    "recent": "Recherches récentes",
+    "clearAll": "Tout effacer",
+    "noResults": "Aucun résultat",
+    "noResultsDesc": "Essayez avec un autre terme de recherche",
+    "minChars": "Saisissez au moins 2 caractères"
+  },
+  "favorites": {
+    "title": "Favoris",
+    "empty": "Aucun favori",
+    "emptyDesc": "Ajoutez des stations à vos favoris pour les retrouver ici",
+    "explore": "Explorer les stations",
+    "removed": "Retiré des favoris"
+  },
+  "player": {
+    "liveStream": "En direct",
+    "nowPlaying": "En cours de lecture",
+    "sleepTimer": "Minuterie de sommeil",
+    "share": "Partager",
+    "cast": "Diffuser",
+    "errorTitle": "Erreur de lecture",
+    "errorDesc": "Impossible de lire cette station. Veuillez réessayer plus tard.",
+    "retry": "Réessayer"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "appearance": "Apparence",
+    "theme": "Thème",
+    "language": "Langue",
+    "general": "Général",
+    "defaultCountry": "Pays par défaut",
+    "about": "À propos",
+    "version": "Version",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d'utilisation",
+    "rateUs": "Évaluez-nous",
+    "feedback": "Commentaires",
+    "premium": "Premium",
+    "restorePurchases": "Restaurer les achats"
+  },
+  "theme": {
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "premium": {
+    "title": "Premium",
+    "subtitle": "Débloquez toutes les fonctionnalités",
+    "feature1": "Sans publicité",
+    "feature1Desc": "Profitez d'une expérience sans publicité",
+    "feature2": "Minuterie de sommeil",
+    "feature2Desc": "Programmez un minuteur pour arrêter la lecture automatiquement",
+    "feature3": "Haute qualité",
+    "feature3Desc": "Écoutez avec la meilleure qualité disponible",
+    "feature4": "Favoris illimités",
+    "feature4Desc": "Enregistrez autant de stations que vous le souhaitez",
+    "feature5": "Contenu exclusif",
+    "feature5Desc": "Accédez à des stations et fonctionnalités exclusives",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "subscribe": "S'abonner",
+    "restore": "Restaurer les achats",
+    "termsNote": "L'abonnement se renouvelle automatiquement. Vous pouvez annuler à tout moment dans les paramètres."
+  },
+  "onboarding": {
+    "selectLanguage": "Choisissez votre langue",
+    "selectLanguageDesc": "Sélectionnez la langue que vous souhaitez utiliser dans l'application",
+    "selectCountry": "D'où venez-vous?",
+    "selectCountryDesc": "Nous vous montrerons d'abord les stations radio de votre pays",
+    "continue": "Continuer",
+    "skip": "Passer",
+    "unlockPremium": "Débloquer Premium",
+    "premiumDesc": "Obtenez l'expérience radio ultime avec les fonctionnalités premium",
+    "specialOffer": "Offre limitée - 7 jours gratuits",
+    "tryPremium": "Essayer Premium gratuitement",
+    "continueFree": "Continuer avec la version gratuite"
+  },
+  "sleepTimer": {
+    "title": "Minuterie de sommeil",
+    "addMinutes": "+{{count}} min",
+    "cancel": "Annuler",
+    "remaining": "Restant"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Annuler",
+    "retry": "Réessayer",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "noConnection": "Pas de connexion",
+    "noConnectionDesc": "Veuillez vérifier votre connexion Internet et réessayer."
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "En cours de lecture sur votre radio"
+    },
+    "discover": {
+      "title": "Découvrez des nouveautés",
+      "description": "Découvrez de nouvelles stations et genres qui pourraient vous plaire"
+    }
+  }
+}

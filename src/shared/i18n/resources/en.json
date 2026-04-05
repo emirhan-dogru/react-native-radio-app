@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Home",
+    "explore": "Explore",
+    "favorites": "Favorites",
+    "settings": "Settings"
+  },
+  "home": {
+    "trending": "Trending Now",
+    "popular": "Most Popular",
+    "yourCountry": "Your Country",
+    "seeAll": "See All"
+  },
+  "explore": {
+    "title": "Explore",
+    "countries": "Countries",
+    "genres": "Genres",
+    "languages": "Languages",
+    "stations": "{{count}} stations",
+    "searchCountries": "Search countries..."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search radio stations...",
+    "recent": "Recent Searches",
+    "clearAll": "Clear All",
+    "noResults": "No stations found",
+    "noResultsDesc": "Try a different search term",
+    "minChars": "Type at least 2 characters"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "empty": "No favorites yet",
+    "emptyDesc": "Start exploring and add stations to your favorites",
+    "explore": "Explore Stations",
+    "removed": "Removed from favorites"
+  },
+  "player": {
+    "liveStream": "Live Stream",
+    "nowPlaying": "Now Playing",
+    "sleepTimer": "Sleep Timer",
+    "share": "Share",
+    "cast": "Cast",
+    "errorTitle": "Playback Error",
+    "errorDesc": "Unable to play this station. Please try another one.",
+    "retry": "Retry"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "language": "Language",
+    "general": "General",
+    "defaultCountry": "Default Country",
+    "about": "About",
+    "version": "Version",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "rateUs": "Rate Us",
+    "feedback": "Send Feedback",
+    "premium": "Premium",
+    "restorePurchases": "Restore Purchases"
+  },
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "premium": {
+    "title": "Go Premium",
+    "subtitle": "Unlock all features",
+    "feature1": "Background Playback",
+    "feature1Desc": "Keep listening when you leave the app",
+    "feature2": "No Ads",
+    "feature2Desc": "Enjoy uninterrupted listening",
+    "feature3": "Sleep Timer",
+    "feature3Desc": "Set a timer to stop playback automatically",
+    "feature4": "All Countries",
+    "feature4Desc": "Access stations from every country",
+    "feature5": "Chromecast",
+    "feature5Desc": "Cast to your TV or speakers",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "subscribe": "Subscribe",
+    "restore": "Restore Purchases",
+    "termsNote": "By subscribing, you agree to our Terms of Service"
+  },
+  "onboarding": {
+    "selectLanguage": "Choose Your Language",
+    "selectLanguageDesc": "Select the language you want to use in the app",
+    "selectCountry": "Where Are You From?",
+    "selectCountryDesc": "We'll show you radio stations from your country first",
+    "continue": "Continue",
+    "skip": "Skip",
+    "unlockPremium": "Unlock Premium",
+    "premiumDesc": "Get the ultimate radio experience with premium features",
+    "specialOffer": "Limited Time Offer - 7 Days Free Trial",
+    "tryPremium": "Try Premium Free",
+    "continueFree": "Continue with Free Version"
+  },
+  "sleepTimer": {
+    "title": "Sleep Timer",
+    "addMinutes": "+{{count}} min",
+    "cancel": "Cancel Timer",
+    "remaining": "Remaining"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "noConnection": "No Internet Connection",
+    "noConnectionDesc": "Please check your connection and try again"
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 Listen to {{channelName}}",
+      "description": "Continue where you left off"
+    },
+    "discover": {
+      "title": "🌍 Discover New Stations",
+      "description": "Explore thousands of radio stations from around the world"
+    }
+  }
+}

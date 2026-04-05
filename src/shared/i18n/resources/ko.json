@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "\ud648",
+    "explore": "\ud0d0\uc0c9",
+    "favorites": "\uc990\uaca8\ucc3e\uae30",
+    "settings": "\uc124\uc815"
+  },
+  "home": {
+    "trending": "\ud2b8\ub80c\ub4dc",
+    "popular": "\uc778\uae30",
+    "yourCountry": "\ub0b4 \ub098\ub77c",
+    "seeAll": "\ubaa8\ub450 \ubcf4\uae30"
+  },
+  "explore": {
+    "title": "\ud0d0\uc0c9",
+    "countries": "\uad6d\uac00",
+    "genres": "\uc7a5\ub974",
+    "languages": "\uc5b8\uc5b4",
+    "stations": "{{count}}\uac1c \ubc29\uc1a1\uad6d",
+    "searchCountries": "\uad6d\uac00 \uac80\uc0c9"
+  },
+  "search": {
+    "title": "\uac80\uc0c9",
+    "placeholder": "\ub77c\ub514\uc624 \ubc29\uc1a1\uad6d \uac80\uc0c9...",
+    "recent": "\ucd5c\uadfc",
+    "clearAll": "\ubaa8\ub450 \uc0ad\uc81c",
+    "noResults": "\uacb0\uacfc \uc5c6\uc74c",
+    "noResultsDesc": "\ub2e4\ub978 \uac80\uc0c9\uc5b4\ub85c \uc2dc\ub3c4\ud574 \ubcf4\uc138\uc694",
+    "minChars": "2\uc790 \uc774\uc0c1 \uc785\ub825\ud574 \uc8fc\uc138\uc694"
+  },
+  "favorites": {
+    "title": "\uc990\uaca8\ucc3e\uae30",
+    "empty": "\uc990\uaca8\ucc3e\uae30\uac00 \uc5c6\uc2b5\ub2c8\ub2e4",
+    "emptyDesc": "\uc990\uaca8\ucc3e\uae30\uc5d0 \ubc29\uc1a1\uad6d\uc744 \ucd94\uac00\ud558\uba74 \uc5ec\uae30\uc5d0 \ud45c\uc2dc\ub429\ub2c8\ub2e4",
+    "explore": "\ud0d0\uc0c9\ud558\uae30",
+    "removed": "\uc990\uaca8\ucc3e\uae30\uc5d0\uc11c \uc0ad\uc81c\ub428"
+  },
+  "player": {
+    "liveStream": "\ub77c\uc774\ube0c \ubc29\uc1a1",
+    "nowPlaying": "\ud604\uc7ac \uc7ac\uc0dd \uc911",
+    "sleepTimer": "\uc218\uba74 \ud0c0\uc774\uba38",
+    "share": "\uacf5\uc720",
+    "cast": "\uce90\uc2a4\ud2b8",
+    "errorTitle": "\uc7ac\uc0dd \uc624\ub958",
+    "errorDesc": "\uc774 \ubc29\uc1a1\uad6d\uc744 \uc7ac\uc0dd\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4",
+    "retry": "\uc7ac\uc2dc\ub3c4"
+  },
+  "settings": {
+    "title": "\uc124\uc815",
+    "appearance": "\uc678\uad00",
+    "theme": "\ud14c\ub9c8",
+    "language": "\uc5b8\uc5b4",
+    "general": "\uc77c\ubc18",
+    "defaultCountry": "\uae30\ubcf8 \uad6d\uac00",
+    "about": "\uc571 \uc815\ubcf4",
+    "version": "\ubc84\uc804",
+    "privacy": "\uac1c\uc778\uc815\ubcf4 \ucc98\ub9ac\ubc29\uce68",
+    "terms": "\uc774\uc6a9 \uc57d\uad00",
+    "rateUs": "\uc571 \ud3c9\uac00",
+    "feedback": "\ud53c\ub4dc\ubc31",
+    "premium": "\ud504\ub9ac\ubbf8\uc5c4",
+    "restorePurchases": "\uad6c\ub9e4 \ubcf5\uc6d0"
+  },
+  "theme": {
+    "system": "\uc2dc\uc2a4\ud15c",
+    "light": "\ub77c\uc774\ud2b8",
+    "dark": "\ub2e4\ud06c"
+  },
+  "premium": {
+    "title": "\ud504\ub9ac\ubbf8\uc5c4",
+    "subtitle": "\ubaa8\ub4e0 \uae30\ub2a5\uc744 \uc7a0\uae08 \ud574\uc81c\ud558\uc138\uc694",
+    "feature1": "\uad11\uace0 \uc5c6\uc74c",
+    "feature1Desc": "\uad11\uace0 \uc5c6\uc774 \ub77c\ub514\uc624\ub97c \uc990\uae30\uc138\uc694",
+    "feature2": "\uace0\uc74c\uc9c8",
+    "feature2Desc": "\ucd5c\uace0\uc758 \uc74c\uc9c8\ub85c \uccad\ucde8\ud558\uc138\uc694",
+    "feature3": "\uc218\uba74 \ud0c0\uc774\uba38",
+    "feature3Desc": "\uc88b\uc544\ud558\ub294 \ub77c\ub514\uc624\uc640 \ud568\uaed8 \uc7a0\ub4e4\uc138\uc694",
+    "feature4": "\ubb34\uc81c\ud55c \uc990\uaca8\ucc3e\uae30",
+    "feature4Desc": "\uc6d0\ud558\ub294 \ub9cc\ud07c \ubc29\uc1a1\uad6d\uc744 \uc800\uc7a5\ud558\uc138\uc694",
+    "feature5": "\ub3c5\uc810 \ucf58\ud150\uce20",
+    "feature5Desc": "\ud504\ub9ac\ubbf8\uc5c4 \ubc29\uc1a1\uad6d\uc5d0 \uc561\uc138\uc2a4",
+    "monthly": "\uc6d4\uac04",
+    "yearly": "\uc5f0\uac04",
+    "subscribe": "\uad6c\ub3c5\ud558\uae30",
+    "restore": "\uad6c\ub9e4 \ubcf5\uc6d0",
+    "termsNote": "\uad6c\ub3c5\uc740 \uc790\ub3d9\uc73c\ub85c \uac31\uc2e0\ub429\ub2c8\ub2e4. \uc5b8\uc81c\ub4e0\uc9c0 \ucde8\uc18c\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4."
+  },
+  "onboarding": {
+    "selectLanguage": "\ub2f5\ubcc0\uc744 \uc120\ud0dd\ud558\uc138\uc694",
+    "selectLanguageDesc": "\uc55a\uc744 \uc0ac\uc6a9\ud560 \uc5b8\uc5b4\ub97c \uc120\ud0dd\ud558\uc138\uc694",
+    "selectCountry": "\uc5b4\ub290 \ub098\ub77c\uc5d0\uc11c \uc625\ub2c8\uae4c?",
+    "selectCountryDesc": "\uba3c0\uc800 \ub2f9\uc2e0\ub098\ub77c\uc758 \ub77c\ub514\uc624 \ubc29\uc1a1\uad6d\uc744 \ubcf4\uc5ec\ub4dc\ub9b4\uac8c\uc694",
+    "continue": "\uacc4\uc18d",
+    "skip": "\uac74\ub108\ub6f0\uae30",
+    "unlockPremium": "\ud504\ub9ac\ubbf8\uc5c4 \uc7a0\uae08 \ud574\uc81c",
+    "premiumDesc": "\ud504\ub9ac\ubbf8\uc5c4 \uae30\ub2a5\uc73c\ub85c \ucd5c\uace0\uc758 \ub77c\ub514\uc624 \uacbd\ud5d8\uc744 \ub290\ub098\ubcf4\uc138\uc694",
+    "specialOffer": "\uae30\uac04 \uc81c\ud55c \uc81c\uc548 - 7\uc77c \ubb34\ub8cc \uc2dc\ub3c4",
+    "tryPremium": "\ud504\ub9ac\ubbf8\uc5c4 \ubb34\ub8cc\ub85c \ube0c\ub798\ub2e4",
+    "continueFree": "\ubb34\ub8cc \ubc84\uc804\uc73c\ub85c \uacc4\uc18d"
+  },
+  "sleepTimer": {
+    "title": "\uc218\uba74 \ud0c0\uc774\uba38",
+    "addMinutes": "+{{count}}\ubd84",
+    "cancel": "\ucde8\uc18c",
+    "remaining": "\ub0a8\uc740 \uc2dc\uac04"
+  },
+  "common": {
+    "ok": "\ud655\uc778",
+    "cancel": "\ucde8\uc18c",
+    "retry": "\uc7ac\uc2dc\ub3c4",
+    "loading": "\ub85c\ub529 \uc911...",
+    "error": "\uc624\ub958",
+    "noConnection": "\uc5f0\uacb0 \uc5c6\uc74c",
+    "noConnectionDesc": "\uc778\ud130\ub137 \uc5f0\uacb0\uc744 \ud655\uc778\ud558\uace0 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694"
+  },
+  "notifications": {
+    "radio": {
+      "title": "\ud83c\udfb5 {{channelName}}",
+      "description": "\ud604\uc7ac \ubc29\uc1a1 \uc911"
+    },
+    "discover": {
+      "title": "\uc0c8\ub85c\uc6b4 \ubc1c\uacac",
+      "description": "\uc0c8\ub85c\uc6b4 \ub77c\ub514\uc624 \ubc29\uc1a1\uad6d\uc744 \ucc3e\uc544\ubcf4\uc138\uc694"
+    }
+  }
+}

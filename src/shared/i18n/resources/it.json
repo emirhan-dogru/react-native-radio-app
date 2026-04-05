@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Home",
+    "explore": "Esplora",
+    "favorites": "Preferiti",
+    "settings": "Impostazioni"
+  },
+  "home": {
+    "trending": "Di tendenza",
+    "popular": "Popolari",
+    "yourCountry": "Il tuo paese",
+    "seeAll": "Vedi tutto"
+  },
+  "explore": {
+    "title": "Esplora",
+    "countries": "Paesi",
+    "genres": "Generi",
+    "languages": "Lingue",
+    "stations": "{{count}} stazioni",
+    "searchCountries": "Cerca paesi"
+  },
+  "search": {
+    "title": "Cerca",
+    "placeholder": "Cerca stazioni, generi o paesi",
+    "recent": "Ricerche recenti",
+    "clearAll": "Cancella tutto",
+    "noResults": "Nessun risultato",
+    "noResultsDesc": "Prova con un termine di ricerca diverso",
+    "minChars": "Inserisci almeno 2 caratteri"
+  },
+  "favorites": {
+    "title": "Preferiti",
+    "empty": "Nessun preferito",
+    "emptyDesc": "Aggiungi stazioni ai tuoi preferiti per trovarle qui",
+    "explore": "Esplora le stazioni",
+    "removed": "Rimosso dai preferiti"
+  },
+  "player": {
+    "liveStream": "In diretta",
+    "nowPlaying": "In riproduzione",
+    "sleepTimer": "Timer di spegnimento",
+    "share": "Condividi",
+    "cast": "Trasmetti",
+    "errorTitle": "Errore di riproduzione",
+    "errorDesc": "Impossibile riprodurre questa stazione. Riprova più tardi.",
+    "retry": "Riprova"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "appearance": "Aspetto",
+    "theme": "Tema",
+    "language": "Lingua",
+    "general": "Generale",
+    "defaultCountry": "Paese predefinito",
+    "about": "Informazioni",
+    "version": "Versione",
+    "privacy": "Privacy",
+    "terms": "Termini di utilizzo",
+    "rateUs": "Valutaci",
+    "feedback": "Feedback",
+    "premium": "Premium",
+    "restorePurchases": "Ripristina acquisti"
+  },
+  "theme": {
+    "system": "Sistema",
+    "light": "Chiaro",
+    "dark": "Scuro"
+  },
+  "premium": {
+    "title": "Premium",
+    "subtitle": "Sblocca tutte le funzionalità",
+    "feature1": "Senza pubblicità",
+    "feature1Desc": "Goditi un'esperienza senza pubblicità",
+    "feature2": "Timer di spegnimento",
+    "feature2Desc": "Imposta un timer per interrompere la riproduzione automaticamente",
+    "feature3": "Alta qualità",
+    "feature3Desc": "Ascolta con la migliore qualità disponibile",
+    "feature4": "Preferiti illimitati",
+    "feature4Desc": "Salva tutte le stazioni che vuoi",
+    "feature5": "Contenuti esclusivi",
+    "feature5Desc": "Accedi a stazioni e funzionalità esclusive",
+    "monthly": "Mensile",
+    "yearly": "Annuale",
+    "subscribe": "Abbonati",
+    "restore": "Ripristina acquisti",
+    "termsNote": "L'abbonamento si rinnova automaticamente. Puoi annullare in qualsiasi momento dalle impostazioni."
+  },
+  "onboarding": {
+    "selectLanguage": "Scegli la tua lingua",
+    "selectLanguageDesc": "Seleziona la lingua che desideri utilizzare nell'app",
+    "selectCountry": "Da dove vieni?",
+    "selectCountryDesc": "Ti mostreremo prima le stazioni radio del tuo paese",
+    "continue": "Continua",
+    "skip": "Salta",
+    "unlockPremium": "Sblocca Premium",
+    "premiumDesc": "Ottieni l'esperienza radio definitiva con le funzioni premium",
+    "specialOffer": "Offerta a tempo limitato - 7 giorni gratis",
+    "tryPremium": "Prova Premium gratis",
+    "continueFree": "Continua con versione gratuita"
+  },
+  "sleepTimer": {
+    "title": "Timer di spegnimento",
+    "addMinutes": "+{{count}} min",
+    "cancel": "Annulla",
+    "remaining": "Rimanente"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Annulla",
+    "retry": "Riprova",
+    "loading": "Caricamento...",
+    "error": "Errore",
+    "noConnection": "Nessuna connessione",
+    "noConnectionDesc": "Controlla la tua connessione a Internet e riprova."
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "In riproduzione sulla tua radio"
+    },
+    "discover": {
+      "title": "Scopri novità",
+      "description": "Scopri nuove stazioni e generi che potrebbero piacerti"
+    }
+  }
+}

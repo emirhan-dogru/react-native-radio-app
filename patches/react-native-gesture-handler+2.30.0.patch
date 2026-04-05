@@ -1,0 +1,12 @@
+diff --git a/node_modules/react-native-gesture-handler/android/build.gradle b/node_modules/react-native-gesture-handler/android/build.gradle
+index 6348d17..224d66d 100644
+--- a/node_modules/react-native-gesture-handler/android/build.gradle
++++ b/node_modules/react-native-gesture-handler/android/build.gradle
+@@ -173,6 +173,7 @@ android {
+         externalNativeBuild {
+             cmake {
+                 path "src/main/jni/CMakeLists.txt"
++                version "3.31.6"
+             }
+         }
+     }

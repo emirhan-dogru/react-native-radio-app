@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Inicio",
+    "explore": "Explorar",
+    "favorites": "Favoritos",
+    "settings": "Ajustes"
+  },
+  "home": {
+    "trending": "Tendencias",
+    "popular": "Populares",
+    "yourCountry": "Tu país",
+    "seeAll": "Ver todo"
+  },
+  "explore": {
+    "title": "Explorar",
+    "countries": "Países",
+    "genres": "Géneros",
+    "languages": "Idiomas",
+    "stations": "{{count}} emisoras",
+    "searchCountries": "Buscar países"
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar emisoras, géneros o países",
+    "recent": "Búsquedas recientes",
+    "clearAll": "Borrar todo",
+    "noResults": "Sin resultados",
+    "noResultsDesc": "Intenta con un término de búsqueda diferente",
+    "minChars": "Escribe al menos 2 caracteres"
+  },
+  "favorites": {
+    "title": "Favoritos",
+    "empty": "Sin favoritos",
+    "emptyDesc": "Añade emisoras a tus favoritos para verlas aquí",
+    "explore": "Explorar emisoras",
+    "removed": "Eliminado de favoritos"
+  },
+  "player": {
+    "liveStream": "En directo",
+    "nowPlaying": "Reproduciendo ahora",
+    "sleepTimer": "Temporizador de sueño",
+    "share": "Compartir",
+    "cast": "Transmitir",
+    "errorTitle": "Error de reproducción",
+    "errorDesc": "No se puede reproducir esta emisora. Por favor, inténtalo de nuevo más tarde.",
+    "retry": "Reintentar"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "appearance": "Apariencia",
+    "theme": "Tema",
+    "language": "Idioma",
+    "general": "General",
+    "defaultCountry": "País predeterminado",
+    "about": "Acerca de",
+    "version": "Versión",
+    "privacy": "Privacidad",
+    "terms": "Términos de uso",
+    "rateUs": "Califícanos",
+    "feedback": "Comentarios",
+    "premium": "Premium",
+    "restorePurchases": "Restaurar compras"
+  },
+  "theme": {
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "premium": {
+    "title": "Premium",
+    "subtitle": "Desbloquea todas las funciones",
+    "feature1": "Sin anuncios",
+    "feature1Desc": "Disfruta de una experiencia sin publicidad",
+    "feature2": "Temporizador de sueño",
+    "feature2Desc": "Configura un temporizador para detener la reproducción automáticamente",
+    "feature3": "Alta calidad",
+    "feature3Desc": "Escucha con la mejor calidad disponible",
+    "feature4": "Favoritos ilimitados",
+    "feature4Desc": "Guarda todas las emisoras que quieras",
+    "feature5": "Contenido exclusivo",
+    "feature5Desc": "Accede a emisoras y funciones exclusivas",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "subscribe": "Suscribirse",
+    "restore": "Restaurar compras",
+    "termsNote": "La suscripción se renueva automáticamente. Puedes cancelar en cualquier momento desde los ajustes."
+  },
+  "onboarding": {
+    "selectLanguage": "Elige tu idioma",
+    "selectLanguageDesc": "Selecciona el idioma que deseas usar en la aplicación",
+    "selectCountry": "¿De dónde eres?",
+    "selectCountryDesc": "Primero te mostraremos emisoras de radio de tu país",
+    "continue": "Continuar",
+    "skip": "Saltar",
+    "unlockPremium": "Desbloquear Premium",
+    "premiumDesc": "Obtén la mejor experiencia de radio con funciones premium",
+    "specialOffer": "Oferta limitada - 7 días gratis",
+    "tryPremium": "Prueba Premium gratis",
+    "continueFree": "Continuar con versión gratuita"
+  },
+  "sleepTimer": {
+    "title": "Temporizador de sueño",
+    "addMinutes": "+{{count}} min",
+    "cancel": "Cancelar",
+    "remaining": "Restante"
+  },
+  "common": {
+    "ok": "Aceptar",
+    "cancel": "Cancelar",
+    "retry": "Reintentar",
+    "loading": "Cargando...",
+    "error": "Error",
+    "noConnection": "Sin conexión",
+    "noConnectionDesc": "Por favor, comprueba tu conexión a Internet e inténtalo de nuevo."
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "Reproduciéndose ahora en tu radio"
+    },
+    "discover": {
+      "title": "Descubre novedades",
+      "description": "Descubre nuevas emisoras y géneros que podrían gustarte"
+    }
+  }
+}

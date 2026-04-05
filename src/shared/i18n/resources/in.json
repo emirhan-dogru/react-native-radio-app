@@ -1,0 +1,126 @@
+{
+  "tabs": {
+    "home": "Beranda",
+    "explore": "Jelajahi",
+    "favorites": "Favorit",
+    "settings": "Pengaturan"
+  },
+  "home": {
+    "trending": "Sedang Tren",
+    "popular": "Paling Populer",
+    "yourCountry": "Negara Anda",
+    "seeAll": "Lihat Semua"
+  },
+  "explore": {
+    "title": "Jelajahi",
+    "countries": "Negara",
+    "genres": "Genre",
+    "languages": "Bahasa",
+    "stations": "{{count}} stasiun",
+    "searchCountries": "Cari negara..."
+  },
+  "search": {
+    "title": "Cari",
+    "placeholder": "Cari stasiun radio...",
+    "recent": "Pencarian Terbaru",
+    "clearAll": "Hapus Semua",
+    "noResults": "Tidak ada stasiun ditemukan",
+    "noResultsDesc": "Coba kata pencarian yang berbeda",
+    "minChars": "Ketik minimal 2 karakter"
+  },
+  "favorites": {
+    "title": "Favorit",
+    "empty": "Belum ada favorit",
+    "emptyDesc": "Mulai jelajahi dan tambahkan stasiun ke favorit Anda",
+    "explore": "Jelajahi Stasiun",
+    "removed": "Dihapus dari favorit"
+  },
+  "player": {
+    "liveStream": "Siaran Langsung",
+    "nowPlaying": "Sedang Diputar",
+    "sleepTimer": "Timer Tidur",
+    "share": "Bagikan",
+    "cast": "Cast",
+    "errorTitle": "Kesalahan Pemutaran",
+    "errorDesc": "Tidak dapat memutar stasiun ini. Silakan coba yang lain.",
+    "retry": "Coba Lagi"
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "appearance": "Tampilan",
+    "theme": "Tema",
+    "language": "Bahasa",
+    "general": "Umum",
+    "defaultCountry": "Negara Default",
+    "about": "Tentang",
+    "version": "Versi",
+    "privacy": "Kebijakan Privasi",
+    "terms": "Ketentuan Layanan",
+    "rateUs": "Beri Nilai",
+    "feedback": "Kirim Masukan",
+    "premium": "Premium",
+    "restorePurchases": "Pulihkan Pembelian"
+  },
+  "theme": {
+    "system": "Sistem",
+    "light": "Terang",
+    "dark": "Gelap"
+  },
+  "premium": {
+    "title": "Upgrade ke Premium",
+    "subtitle": "Buka semua fitur",
+    "feature1": "Putar di Latar Belakang",
+    "feature1Desc": "Tetap mendengarkan saat Anda meninggalkan aplikasi",
+    "feature2": "Tanpa Iklan",
+    "feature2Desc": "Nikmati mendengarkan tanpa gangguan",
+    "feature3": "Timer Tidur",
+    "feature3Desc": "Atur timer untuk menghentikan pemutaran secara otomatis",
+    "feature4": "Semua Negara",
+    "feature4Desc": "Akses stasiun dari setiap negara",
+    "feature5": "Chromecast",
+    "feature5Desc": "Cast ke TV atau speaker Anda",
+    "monthly": "Bulanan",
+    "yearly": "Tahunan",
+    "subscribe": "Berlangganan",
+    "restore": "Pulihkan Pembelian",
+    "termsNote": "Dengan berlangganan, Anda menyetujui Ketentuan Layanan kami"
+  },
+  "onboarding": {
+    "selectLanguage": "Pilih Bahasa Anda",
+    "selectLanguageDesc": "Pilih bahasa yang ingin Anda gunakan di aplikasi",
+    "selectCountry": "Dari Mana Anda?",
+    "selectCountryDesc": "Kami akan menampilkan stasiun radio dari negara Anda terlebih dahulu",
+    "continue": "Lanjutkan",
+    "skip": "Lewati",
+    "unlockPremium": "Buka Premium",
+    "premiumDesc": "Dapatkan pengalaman radio terbaik dengan fitur premium",
+    "specialOffer": "Penawaran Terbatas - 7 Hari Coba Gratis",
+    "tryPremium": "Coba Premium Gratis",
+    "continueFree": "Lanjutkan dengan Versi Gratis"
+  },
+  "sleepTimer": {
+    "title": "Timer Tidur",
+    "addMinutes": "+{{count}} mnt",
+    "cancel": "Batalkan Timer",
+    "remaining": "Tersisa"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Batal",
+    "retry": "Coba Lagi",
+    "loading": "Memuat...",
+    "error": "Terjadi kesalahan",
+    "noConnection": "Tidak Ada Koneksi Internet",
+    "noConnectionDesc": "Silakan periksa koneksi Anda dan coba lagi"
+  },
+  "notifications": {
+    "radio": {
+      "title": "🎵 {{channelName}}",
+      "description": "Lanjutkan dari terakhir Anda mendengarkan"
+    },
+    "discover": {
+      "title": "🌍 Temukan Stasiun Baru",
+      "description": "Jelajahi ribuan stasiun radio dari seluruh dunia"
+    }
+  }
+}
